@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   version:
-    name: "Bump version number"
+    name: "Bump build number"
     if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-latest
     steps:
@@ -26,7 +26,7 @@ jobs:
       - name: Bump version
         uses: stikkyapp/update-pubspec-version@v2
         with:
-          strategy: 'patch'
+          strategy: 'none'
           bump-build: true
           path: './pubspec.yaml'
 
