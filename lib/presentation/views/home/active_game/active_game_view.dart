@@ -1,6 +1,7 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/adaptive_sheet_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/core/common.dart';
 import 'package:cabo_counter/core/constants.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
@@ -220,6 +221,10 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                                 ? () => Navigator.push(
                                     context,
                                     adaptivePageRoute(
+                                      settings: RouteSettings(
+                                        name: AppRoutes.gameEvaluation,
+                                        arguments: gameSession.routeArguments,
+                                      ),
                                       builder: (_) => EvaluationView(
                                         gameSession: gameSession,
                                       ),
@@ -234,6 +239,10 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                                 ? () => Navigator.push(
                                     context,
                                     adaptivePageRoute(
+                                      settings: RouteSettings(
+                                        name: AppRoutes.gameGraph,
+                                        arguments: gameSession.routeArguments,
+                                      ),
                                       builder: (_) =>
                                           GraphView(gameSession: gameSession),
                                     ),
@@ -247,6 +256,10 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                                 ? () => Navigator.push(
                                     context,
                                     adaptivePageRoute(
+                                      settings: RouteSettings(
+                                        name: AppRoutes.gamePoints,
+                                        arguments: gameSession.routeArguments,
+                                      ),
                                       builder: (_) =>
                                           PointsView(gameSession: gameSession),
                                     ),
@@ -290,6 +303,10 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                               Navigator.push(
                                 context,
                                 adaptivePageRoute(
+                                  settings: RouteSettings(
+                                    name: AppRoutes.rematch,
+                                    arguments: gameSession.routeArguments,
+                                  ),
                                   builder: (_) => CreateGameView(
                                     gameTitle: gameSession.title,
                                     gameMode:
@@ -519,6 +536,14 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     final int? nextRoundNumber =
         await Navigator.of(context, rootNavigator: true).push(
           adaptiveSheetRoute(
+            settings: RouteSettings(
+              name: AppRoutes.gameRound,
+              arguments: {
+                ...gameSession.routeArguments,
+                'round': roundNumber,
+                'editing': roundNumber < gameSession.roundNumber,
+              },
+            ),
             builder: (context) => RoundView(
               gameSession: gameSession,
               roundNumber: roundNumber,

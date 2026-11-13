@@ -54,6 +54,8 @@ class GameSessionController extends ChangeNotifier {
 
   List<Round> get roundList => session.roundList;
 
+  Map<String, Object?> get routeArguments => session.routeArguments;
+
   List<int> getPlayerScoresAsList() => session.getScoresList;
 
   List<String> getPlayerNamesAsList() => session.getPlayerNamesList;

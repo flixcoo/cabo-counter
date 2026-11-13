@@ -51,6 +51,18 @@ class GameSession {
     'roundList': roundList.map((e) => e.toJson()).toList(),
   };
 
+  /// Non-personal metadata about this game, attached as route arguments to
+  /// navigations so it shows up in the navigation breadcrumbs of error
+  /// reports. Must not contain user-entered data like title or player names.
+  Map<String, Object?> get routeArguments => {
+    'id': id,
+    'finished': isGameFinished,
+    'rounds': roundList.length,
+    'players': players.length,
+    'pointLimit': pointLimit,
+    'caboPenalty': caboPenalty,
+  };
+
   /// Creates a GameSession object from a JSON map.
   GameSession.fromJson(Map<String, dynamic> json)
     : id = json['id'] ?? const Uuid().v4(),

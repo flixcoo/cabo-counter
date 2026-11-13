@@ -128,6 +128,7 @@ class _CaboCounterAppState extends State<CaboCounterApp>
           },
         ),
       ),
+      navigatorObservers: [SentryNavigatorObserver()],
       home: const CustomNavigationBar(),
     );
   }

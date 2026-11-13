@@ -1,5 +1,6 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/core/common.dart';
 import 'package:cabo_counter/core/constants.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
@@ -125,6 +126,9 @@ class _SettingsViewState extends State<SettingsView> {
                       final selectedMode = await Navigator.push(
                         context,
                         adaptivePageRoute(
+                          settings: const RouteSettings(
+                            name: AppRoutes.settingsDefaultMode,
+                          ),
                           builder: (context) => ModeSelectionView(
                             pointLimit: ConfigService.getPointLimit(),
                             showDeselection: true,
