@@ -45,7 +45,7 @@ jobs:
     name: "Generate OSS Licenses"
     runs-on: ubuntu-latest
     needs: build-number
-    if: ${{ always() && github.event.head_commit.author.email != 'actions@github.com' }}
+    if: ${{ !cancelled() && github.event.head_commit.author.email != 'actions@github.com' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -89,6 +89,7 @@ jobs:
     name: "Update localizations"
     runs-on: ubuntu-latest
     needs: licenses
+    if: ${{ !cancelled() && github.event.head_commit.author.email != 'actions@github.com' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
@@ -152,6 +153,7 @@ jobs:
     name: "Format code"
     runs-on: ubuntu-latest
     needs: localizations
+    if: ${{ !cancelled() && github.event.head_commit.author.email != 'actions@github.com' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
