@@ -193,7 +193,7 @@ class GameSessionController extends ChangeNotifier {
     /// List of the updates for every player score
     List<int> scoreUpdates = [...roundScores];
 
-    for (int i in winnerIndex) {
+    for (final int i in winnerIndex) {
       scoreUpdates[i] = 0;
     }
     if (loserIndex != null) {

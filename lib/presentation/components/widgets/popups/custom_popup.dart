@@ -44,37 +44,35 @@ class CustomPopup<T> extends StatelessWidget {
     required IconData icon,
     Color? iconColor,
     bool barrierDismissible = true,
-  }) {
-    return showGeneralDialog<T>(
-      context: context,
-      barrierDismissible: barrierDismissible,
-      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-      barrierColor: Colors.black.withAlpha(140),
-      transitionDuration: const Duration(milliseconds: 220),
-      pageBuilder: (context, _, _) => CustomPopup<T>(
-        title: title,
-        message: message,
-        content: content,
-        icon: icon,
-        iconColor: iconColor,
-        actions: actions,
-      ),
-      transitionBuilder: (context, animation, _, child) {
-        final curved = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOutBack,
-          reverseCurve: Curves.easeInCubic,
-        );
-        return FadeTransition(
-          opacity: animation,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.92, end: 1.0).animate(curved),
-            child: child,
-          ),
-        );
-      },
-    );
-  }
+  }) => showGeneralDialog<T>(
+    context: context,
+    barrierDismissible: barrierDismissible,
+    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+    barrierColor: Colors.black.withAlpha(140),
+    transitionDuration: const Duration(milliseconds: 220),
+    pageBuilder: (context, _, _) => CustomPopup<T>(
+      title: title,
+      message: message,
+      content: content,
+      icon: icon,
+      iconColor: iconColor,
+      actions: actions,
+    ),
+    transitionBuilder: (context, animation, _, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutBack,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: animation,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.92, end: 1.0).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
 
   @override
   Widget build(BuildContext context) {

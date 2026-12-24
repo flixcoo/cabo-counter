@@ -176,7 +176,7 @@ void main() {
 
         expect(fetchedSessions.length, expected.length);
 
-        for (var session in fetchedSessions) {
+        for (final session in fetchedSessions) {
           final expectedSession = expected[session.id];
           if (expectedSession == null) {
             fail('Unexpected game session ID: ${session.id}');

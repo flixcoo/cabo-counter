@@ -29,20 +29,18 @@ class OpacityButton extends StatefulWidget {
     double? darkenAmount,
     EdgeInsetsGeometry? padding,
     TextStyle? style,
-  }) {
-    return OpacityButton._(
-      key: key,
-      onPressed: onPressed,
-      darkenAmount: darkenAmount,
-      padding: padding,
-      isText: true,
-      isIcon: false,
-      child: Text(
-        text,
-        style: style ?? const TextStyle(color: CustomTheme.primaryColor),
-      ),
-    );
-  }
+  }) => OpacityButton._(
+    key: key,
+    onPressed: onPressed,
+    darkenAmount: darkenAmount,
+    padding: padding,
+    isText: true,
+    isIcon: false,
+    child: Text(
+      text,
+      style: style ?? const TextStyle(color: CustomTheme.primaryColor),
+    ),
+  );
 
   /// Creates an [OpacityButton] with an icon.
   factory OpacityButton.icon({
@@ -53,21 +51,15 @@ class OpacityButton extends StatefulWidget {
     EdgeInsetsGeometry? padding,
     double? size,
     Color? color,
-  }) {
-    return OpacityButton._(
-      key: key,
-      onPressed: onPressed,
-      darkenAmount: darkenAmount,
-      padding: padding,
-      isText: false,
-      isIcon: true,
-      child: AppIcon(
-        icon,
-        size: size,
-        color: color ?? CustomTheme.primaryColor,
-      ),
-    );
-  }
+  }) => OpacityButton._(
+    key: key,
+    onPressed: onPressed,
+    darkenAmount: darkenAmount,
+    padding: padding,
+    isText: false,
+    isIcon: true,
+    child: AppIcon(icon, size: size, color: color ?? CustomTheme.primaryColor),
+  );
 
   @override
   State<OpacityButton> createState() => _OpacityButtonState();

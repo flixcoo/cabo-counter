@@ -30,24 +30,22 @@ class LicenseView extends StatelessWidget {
           ),
           physics: const BouncingScrollPhysics(),
           itemCount: allDependencies.length,
-          itemBuilder: (_, index) {
-            return LicenseTile(
-              package: allDependencies[index],
-              onTap: () {
-                Navigator.push(
-                  context,
-                  adaptivePageRoute(
-                    settings: RouteSettings(
-                      name: AppRoutes.licenseDetail,
-                      arguments: {'package': allDependencies[index].name},
-                    ),
-                    builder: (_) =>
-                        LicenseDetailView(package: allDependencies[index]),
+          itemBuilder: (_, index) => LicenseTile(
+            package: allDependencies[index],
+            onTap: () {
+              Navigator.push(
+                context,
+                adaptivePageRoute(
+                  settings: RouteSettings(
+                    name: AppRoutes.licenseDetail,
+                    arguments: {'package': allDependencies[index].name},
                   ),
-                );
-              },
-            );
-          },
+                  builder: (_) =>
+                      LicenseDetailView(package: allDependencies[index]),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

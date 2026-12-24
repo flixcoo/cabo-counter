@@ -13,13 +13,11 @@ class HapticCloseButton extends StatefulWidget {
 
 class _HapticCloseButtonState extends State<HapticCloseButton> {
   @override
-  Widget build(BuildContext context) {
-    return AnimatedIconButton(
-      icon: AppIcons.close,
-      onPressed: () async {
-        VibrationService.selectionClick();
-        Navigator.of(context).maybePop();
-      },
-    );
-  }
+  Widget build(BuildContext context) => AnimatedIconButton(
+    icon: AppIcons.close,
+    onPressed: () async {
+      VibrationService.selectionClick();
+      Navigator.of(context).maybePop();
+    },
+  );
 }

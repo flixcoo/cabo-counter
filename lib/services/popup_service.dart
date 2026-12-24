@@ -55,17 +55,15 @@ class PopupService {
     required List<CustomPopupAction<T>> actions,
     required IconData icon,
     Color? iconColor,
-  }) async {
-    return await CustomPopup.show<T>(
-      context: context,
-      title: title,
-      message: message,
-      content: content,
-      icon: icon,
-      iconColor: iconColor,
-      actions: actions,
-    );
-  }
+  }) async => await CustomPopup.show<T>(
+    context: context,
+    title: title,
+    message: message,
+    content: content,
+    icon: icon,
+    iconColor: iconColor,
+    actions: actions,
+  );
 
   /// Shows a dialog asking the user if they like the app.
   /// Returns the user's decision as enum [PreRatingDialogDecision].

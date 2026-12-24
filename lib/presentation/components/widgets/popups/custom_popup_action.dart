@@ -94,52 +94,50 @@ class _CustomPopupActionState<T> extends State<CustomPopupAction<T>>
   }
 
   @override
-  Widget build(BuildContext context) {
-    return ScaleTransition(
-      scale: _scale,
-      child: GestureDetector(
-        onTapDown: (_) => _controller.forward(),
-        onTapUp: (_) async {
-          await _controller.reverse();
-          if (mounted) handleTap();
-        },
-        onTapCancel: () => _controller.reverse(),
-        child: Container(
-          decoration: BoxDecoration(
-            color: backgroundColor,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              width: 2,
-              color: borderColor,
-              strokeAlign: BorderSide.strokeAlignInside,
-            ),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (widget.icon != null) ...[
-                AppIcon(widget.icon!, color: foregroundColor, size: 20),
-                const SizedBox(width: 8),
-              ],
-              Flexible(
-                child: Text(
-                  widget.label,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: foregroundColor,
-                    fontSize: 16,
-                    fontWeight: widget.style == CustomPopupActionStyle.primary
-                        ? FontWeight.bold
-                        : FontWeight.w600,
-                  ),
-                ),
-              ),
-            ],
+  Widget build(BuildContext context) => ScaleTransition(
+    scale: _scale,
+    child: GestureDetector(
+      onTapDown: (_) => _controller.forward(),
+      onTapUp: (_) async {
+        await _controller.reverse();
+        if (mounted) handleTap();
+      },
+      onTapCancel: () => _controller.reverse(),
+      child: Container(
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            width: 2,
+            color: borderColor,
+            strokeAlign: BorderSide.strokeAlignInside,
           ),
         ),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (widget.icon != null) ...[
+              AppIcon(widget.icon!, color: foregroundColor, size: 20),
+              const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Text(
+                widget.label,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: foregroundColor,
+                  fontSize: 16,
+                  fontWeight: widget.style == CustomPopupActionStyle.primary
+                      ? FontWeight.bold
+                      : FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    );
-  }
+    ),
+  );
 }

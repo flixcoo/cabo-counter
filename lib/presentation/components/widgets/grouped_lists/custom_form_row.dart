@@ -28,56 +28,54 @@ class CustomFormRow extends StatefulWidget {
 
 class _CustomFormRowState extends State<CustomFormRow> {
   @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        if (widget.onPressed != null) {
-          VibrationService.selectionClick();
-          widget.onPressed!.call();
-        }
-      },
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width * 0.95,
-        height: MediaQuery.of(context).size.height * 0.06,
-        child: Padding(
-          padding: EdgeInsets.only(left: 8.0, right: widget.suffixPadding),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                spacing: 5,
-                children: [
-                  SizedBox(
-                    width: 40,
-                    child: Center(
-                      child: AppIcon(
-                        widget.prefixIcon,
-                        size: 22,
-                        color: CustomTheme.primaryColor,
-                      ),
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: () {
+      if (widget.onPressed != null) {
+        VibrationService.selectionClick();
+        widget.onPressed!.call();
+      }
+    },
+    child: SizedBox(
+      width: MediaQuery.of(context).size.width * 0.95,
+      height: MediaQuery.of(context).size.height * 0.06,
+      child: Padding(
+        padding: EdgeInsets.only(left: 8.0, right: widget.suffixPadding),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              spacing: 5,
+              children: [
+                SizedBox(
+                  width: 40,
+                  child: Center(
+                    child: AppIcon(
+                      widget.prefixIcon,
+                      size: 22,
+                      color: CustomTheme.primaryColor,
                     ),
                   ),
-                  Text(widget.prefixText, style: const TextStyle(fontSize: 16)),
+                ),
+                Text(widget.prefixText, style: const TextStyle(fontSize: 16)),
+              ],
+            ),
+            Row(
+              children: [
+                widget.suffixWidget ?? const SizedBox.shrink(),
+                if (widget.showChevron) ...[
+                  const SizedBox(width: 10),
+                  AppIcon(
+                    AppIcons.chevron,
+                    color: CustomTheme.hintTextColor,
+                    size: 17,
+                  ),
                 ],
-              ),
-              Row(
-                children: [
-                  widget.suffixWidget ?? const SizedBox.shrink(),
-                  if (widget.showChevron) ...[
-                    const SizedBox(width: 10),
-                    AppIcon(
-                      AppIcons.chevron,
-                      color: CustomTheme.hintTextColor,
-                      size: 17,
-                    ),
-                  ],
-                ],
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }

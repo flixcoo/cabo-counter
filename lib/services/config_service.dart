@@ -89,9 +89,7 @@ class ConfigService {
     prefs.setBool(_keyVibrationsEnabled, _vibrationsEnabled);
   }
 
-  static bool getVibrationsEnabled() {
-    return _vibrationsEnabled;
-  }
+  static bool getVibrationsEnabled() => _vibrationsEnabled;
 
   static Future<void> setVibrationsEnabled(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
@@ -175,9 +173,8 @@ class ConfigService {
   }
 
   /// Getter for the sorting option.
-  static SortOption getSortingOption() {
-    return _sortingOption == true ? SortOption.date : SortOption.title;
-  }
+  static SortOption getSortingOption() =>
+      _sortingOption == true ? SortOption.date : SortOption.title;
 
   /// Setter for the sorting option.
   /// [option] is the new value to be set.
@@ -189,11 +186,9 @@ class ConfigService {
   }
 
   /// Getter for the sorting direction.
-  static SortDirection getSortingDirection() {
-    return _sortingDirection == true
-        ? SortDirection.descending
-        : SortDirection.ascending;
-  }
+  static SortDirection getSortingDirection() => _sortingDirection == true
+      ? SortDirection.descending
+      : SortDirection.ascending;
 
   /// Setter for the sorting direction.
   /// [direction] is the new value to be set.

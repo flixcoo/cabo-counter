@@ -174,7 +174,7 @@ class _HomeViewState extends State<HomeView> {
                       child: Stack(
                         children: [
                           Positioned.fill(
-                            child: Container(
+                            child: DecoratedBox(
                               decoration: BoxDecoration(
                                 color: Colors.red,
                                 borderRadius: BorderRadius.circular(20),
@@ -194,12 +194,11 @@ class _HomeViewState extends State<HomeView> {
                           Dismissible(
                             key: Key(session.id),
                             direction: DismissDirection.endToStart,
-                            confirmDismiss: (direction) async {
-                              return await showDeleteGamePopup(
-                                context,
-                                session.title,
-                              );
-                            },
+                            confirmDismiss: (direction) async =>
+                                await showDeleteGamePopup(
+                                  context,
+                                  session.title,
+                                ),
                             onDismissed: (direction) {
                               setState(() {
                                 deleteSession(
@@ -435,23 +434,20 @@ class _HomeViewState extends State<HomeView> {
   }
 
   /// The sorting button shown in the navigation bar.
-  Widget sortingButton() {
-    return AnimatedIconButton(
-      onPressed: () {
-        VibrationService.selectionClick();
-        SortingSheet.show(
-          context,
-          currentSortOption: currentSortOption,
-          currentSortDirection: currentSortDirection,
-          showOnlyActiveGames: showOnlyActiveGames,
-          onOptionChanged: (newSortingOption) =>
-              setSortOption(newSortingOption),
-          onDirectionChanged: (newSortingDirection) =>
-              setSortDirection(newSortingDirection),
-          onFilterChanged: () => toggleShowOnlyActiveGames(),
-        );
-      },
-      icon: AppIcons.sort,
-    );
-  }
+  Widget sortingButton() => AnimatedIconButton(
+    onPressed: () {
+      VibrationService.selectionClick();
+      SortingSheet.show(
+        context,
+        currentSortOption: currentSortOption,
+        currentSortDirection: currentSortDirection,
+        showOnlyActiveGames: showOnlyActiveGames,
+        onOptionChanged: (newSortingOption) => setSortOption(newSortingOption),
+        onDirectionChanged: (newSortingDirection) =>
+            setSortDirection(newSortingDirection),
+        onFilterChanged: () => toggleShowOnlyActiveGames(),
+      );
+    },
+    icon: AppIcons.sort,
+  );
 }

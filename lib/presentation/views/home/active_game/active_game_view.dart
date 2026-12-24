@@ -532,7 +532,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   /// Recursively opens the RoundView for the specified round number.
   /// It starts with the given [roundNumber] and continues to open the next round
   /// until the user navigates back or the round number is invalid.
-  void openRoundView(BuildContext context, int roundNumber) async {
+  Future<void> openRoundView(BuildContext context, int roundNumber) async {
     final int? nextRoundNumber =
         await Navigator.of(context, rootNavigator: true).push(
           adaptiveSheetRoute(

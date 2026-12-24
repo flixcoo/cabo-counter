@@ -33,24 +33,23 @@ class CustomSnackBar extends SnackBar {
   static final _fade = CurveTween(curve: Curves.easeInOut);
 
   @override
-  SnackBar withAnimation(Animation<double> newAnimation, {Key? fallbackKey}) {
-    return SnackBar(
-      key: key ?? fallbackKey,
-      behavior: behavior,
-      backgroundColor: backgroundColor,
-      elevation: elevation,
-      clipBehavior: clipBehavior,
-      padding: padding,
-      margin: margin,
-      duration: duration,
-      persist: persist,
-      animation: kAlwaysCompleteAnimation,
-      content: FadeTransition(
-        opacity: newAnimation.drive(_fade),
-        child: content,
-      ),
-    );
-  }
+  SnackBar withAnimation(Animation<double> newAnimation, {Key? fallbackKey}) =>
+      SnackBar(
+        key: key ?? fallbackKey,
+        behavior: behavior,
+        backgroundColor: backgroundColor,
+        elevation: elevation,
+        clipBehavior: clipBehavior,
+        padding: padding,
+        margin: margin,
+        duration: duration,
+        persist: persist,
+        animation: kAlwaysCompleteAnimation,
+        content: FadeTransition(
+          opacity: newAnimation.drive(_fade),
+          child: content,
+        ),
+      );
 }
 
 class _SnackBarCard extends StatelessWidget {
@@ -60,34 +59,32 @@ class _SnackBarCard extends StatelessWidget {
   final SnackBarAction? action;
 
   @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () =>
-          ScaffoldMessenger.of(context)
-              .hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
-      child: Material(
-        color: CustomTheme.snackBarTheme.backgroundColor,
-        shape: CustomTheme.snackBarTheme.shape,
-        elevation: 6,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: action == null ? 14 : 6,
-            horizontal: 16,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  message,
-                  style: CustomTheme.snackBarTheme.contentTextStyle,
-                ),
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: () =>
+        ScaffoldMessenger.of(context)
+            .hideCurrentSnackBar(reason: SnackBarClosedReason.dismiss),
+    child: Material(
+      color: CustomTheme.snackBarTheme.backgroundColor,
+      shape: CustomTheme.snackBarTheme.shape,
+      elevation: 6,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: action == null ? 14 : 6,
+          horizontal: 16,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                message,
+                style: CustomTheme.snackBarTheme.contentTextStyle,
               ),
-              if (action != null) ...[const SizedBox(width: 12), action!],
-            ],
-          ),
+            ),
+            if (action != null) ...[const SizedBox(width: 12), action!],
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }

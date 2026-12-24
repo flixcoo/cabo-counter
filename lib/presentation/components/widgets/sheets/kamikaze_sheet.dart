@@ -21,16 +21,14 @@ class KamikazeSheet extends StatefulWidget {
   static Future<int?> show(
     BuildContext context,
     GameSessionController gameSession,
-  ) async {
-    return await showModalBottomSheet<int?>(
-      context: context,
-      isDismissible: true,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => KamikazeSheet(gameSession: gameSession),
-    );
-  }
+  ) async => await showModalBottomSheet<int?>(
+    context: context,
+    isDismissible: true,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    builder: (context) => KamikazeSheet(gameSession: gameSession),
+  );
 
   @override
   State<KamikazeSheet> createState() => _KamikazeSheetState();
@@ -117,10 +115,8 @@ class _KamikazeSheetState extends State<KamikazeSheet> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      ...widget.gameSession.players.asMap().entries.map((
-                        entry,
-                      ) {
-                        return SelectableTile(
+                      ...widget.gameSession.players.asMap().entries.map(
+                        (entry) => SelectableTile(
                           title: entry.value.name,
                           selectionColor: CustomTheme.kamikazeColor,
                           selected: selectedIndex == entry.key,
@@ -128,8 +124,8 @@ class _KamikazeSheetState extends State<KamikazeSheet> {
                             VibrationService.selectionClick();
                             setState(() => selectedIndex = entry.key);
                           },
-                        );
-                      }),
+                        ),
+                      ),
                     ],
                   ),
                 ),

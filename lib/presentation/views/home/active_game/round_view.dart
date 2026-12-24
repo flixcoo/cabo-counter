@@ -433,7 +433,7 @@ class _RoundViewState extends State<RoundView> {
   /// Checks if any of the text fields for the players points are empty.
   /// Returns true if any of the text fields is empty, false otherwise.
   bool areTextFieldsEmpty() {
-    for (TextEditingController t in scoreControllerList) {
+    for (final TextEditingController t in scoreControllerList) {
       if (t.text.isEmpty) {
         return true;
       }
@@ -454,7 +454,7 @@ class _RoundViewState extends State<RoundView> {
       );
     } else {
       List<int> roundScores = [];
-      for (TextEditingController c in scoreControllerList) {
+      for (final TextEditingController c in scoreControllerList) {
         if (c.text.isNotEmpty) roundScores.add(int.parse(c.text));
       }
       widget.gameSession.calculateScoredPoints(

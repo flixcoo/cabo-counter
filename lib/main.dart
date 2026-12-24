@@ -76,65 +76,63 @@ class _CaboCounterAppState extends State<CaboCounterApp>
   }
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      onGenerateTitle: (context) => AppLocalizations.of(context).app_name,
-      debugShowCheckedModeBanner: false,
-      navigatorKey: ErrorFeedbackService.navigatorKey,
-      scaffoldMessengerKey: ErrorFeedbackService.scaffoldMessengerKey,
+  Widget build(BuildContext context) => MaterialApp(
+    onGenerateTitle: (context) => AppLocalizations.of(context).app_name,
+    debugShowCheckedModeBanner: false,
+    navigatorKey: ErrorFeedbackService.navigatorKey,
+    scaffoldMessengerKey: ErrorFeedbackService.scaffoldMessengerKey,
 
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-        ...GlobalCupertinoLocalizations.delegates,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      localeResolutionCallback: (locale, supportedLocales) {
-        for (final loc in supportedLocales) {
-          if (loc.languageCode == locale?.languageCode) {
-            return loc;
-          }
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
+      ...GlobalCupertinoLocalizations.delegates,
+    ],
+    supportedLocales: AppLocalizations.supportedLocales,
+    localeResolutionCallback: (locale, supportedLocales) {
+      for (final loc in supportedLocales) {
+        if (loc.languageCode == locale?.languageCode) {
+          return loc;
         }
-        return supportedLocales.first;
-      },
+      }
+      return supportedLocales.first;
+    },
 
-      // Theme
-      themeMode: ThemeMode.dark,
-      theme: ThemeData(
+    // Theme
+    themeMode: ThemeMode.dark,
+    theme: ThemeData(
+      brightness: Brightness.dark,
+
+      // colors
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      hoverColor: Colors.transparent,
+      primaryColor: CustomTheme.primaryColor,
+      scaffoldBackgroundColor: CustomTheme.backgroundColor,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: CustomTheme.primaryColor,
         brightness: Brightness.dark,
-
-        // colors
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        hoverColor: Colors.transparent,
-        primaryColor: CustomTheme.primaryColor,
-        scaffoldBackgroundColor: CustomTheme.backgroundColor,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: CustomTheme.primaryColor,
-          brightness: Brightness.dark,
-          primary: CustomTheme.primaryColor,
-          onPrimary: CustomTheme.textColor,
-          surface: CustomTheme.backgroundColor,
-          onSurface: CustomTheme.textColor,
-        ),
-
-        // Component themes
-        iconButtonTheme: CustomTheme.iconButtonTheme,
-        actionIconTheme: CustomTheme.actionIconTheme,
-        textButtonTheme: CustomTheme.textButtonTheme,
-        textTheme: CustomTheme.textTheme,
-        appBarTheme: CustomTheme.appBarTheme,
-        snackBarTheme: CustomTheme.snackBarTheme,
-
-        pageTransitionsTheme: const PageTransitionsTheme(
-          builders: {
-            TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-            TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
-          },
-        ),
+        primary: CustomTheme.primaryColor,
+        onPrimary: CustomTheme.textColor,
+        surface: CustomTheme.backgroundColor,
+        onSurface: CustomTheme.textColor,
       ),
-      navigatorObservers: [SentryNavigatorObserver()],
-      home: const CustomNavigationBar(),
-    );
-  }
+
+      // Component themes
+      iconButtonTheme: CustomTheme.iconButtonTheme,
+      actionIconTheme: CustomTheme.actionIconTheme,
+      textButtonTheme: CustomTheme.textButtonTheme,
+      textTheme: CustomTheme.textTheme,
+      appBarTheme: CustomTheme.appBarTheme,
+      snackBarTheme: CustomTheme.snackBarTheme,
+
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+        },
+      ),
+    ),
+    navigatorObservers: [SentryNavigatorObserver()],
+    home: const CustomNavigationBar(),
+  );
 }

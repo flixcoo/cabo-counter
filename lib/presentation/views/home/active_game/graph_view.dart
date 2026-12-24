@@ -152,7 +152,7 @@ class _GraphViewState extends State<GraphView> {
     List<List<int>> cumulativeScores = List.generate(playerCount, (_) => []);
     List<int> runningTotals = List.filled(playerCount, 0);
 
-    for (var round in rounds) {
+    for (final round in rounds) {
       for (int i = 0; i < playerCount; i++) {
         runningTotals[i] += round.scoreUpdates[i];
         cumulativeScores[i].add(runningTotals[i]);
