@@ -14,10 +14,12 @@ This PR implements X by doing Y. The main change is in Z, which now handles ... 
 - Updated dependencies
 
 ## PR-Checklist
-<!-- Make sure all items are completed before submitting the pull request for review. -->
-- [ ] I have localized all strings (de/en)
+<!-- Check & mark if applicable -->
+- [ ] I have localized all new strings (de/en)
 - [ ] I have added tests for new database/DAO functions
-- [ ] I added user-relevant changes to the news
+- [ ] I have adjusted the JSON schema
+- [ ] I used the `adaptivePageRoute` for navigation
+- [ ] I have added os-specific icons if any new were added
 
 ## Additional Notes
 <!-- Is there any additional context, limitations, or information that reviewers should be aware of? -->
