@@ -104,21 +104,39 @@ class ErrorFeedbackService {
     }
   }
 
-  /// Sends the feedback. If an [eventId] is given, the feedback is linked to
-  /// that error.
-  static Future<void> sendFeedback({
+  /// Sends the feedback. Creates a message event when no [eventId] is given.
+  /// Returns whether the feedback was captured.
+  static Future<bool> sendFeedback({
     required String message,
     SentryId? eventId,
     String? name,
     String? email,
-  }) {
-    return Sentry.captureFeedback(
+  }) async {
+    final targetEventId = eventId ?? await _captureFeedbackEvent(message);
+    if (targetEventId == const SentryId.empty()) return false;
+
+    final feedbackId = await Sentry.captureFeedback(
       SentryFeedback(
         message: message,
-        name: name,
-        contactEmail: email,
-        associatedEventId: eventId,
+        name: name ?? 'Anonymous',
+        contactEmail: email ?? 'No email provided',
+        associatedEventId: targetEventId,
       ),
+    );
+    return feedbackId != const SentryId.empty();
+  }
+
+  static Future<SentryId> _captureFeedbackEvent(String message) {
+    final preview = message.replaceAll('\n', ' ').trim();
+    final title = preview.length > 40
+        ? '${preview.substring(0, 40)}...'
+        : preview;
+
+    return Sentry.captureMessage(
+      'Feedback: $title',
+      withScope: (scope) => scope.fingerprint = [
+        DateTime.now().microsecondsSinceEpoch.toString(),
+      ],
     );
   }
 }
