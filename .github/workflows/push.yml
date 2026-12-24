@@ -10,8 +10,8 @@ permissions:
   contents: write
 
 jobs:
-  version:
-    name: "Bump version number"
+  build-number:
+    name: "Bump build number"
     if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-latest
     steps:
@@ -23,12 +23,14 @@ jobs:
           persist-credentials: true
           token: ${{ secrets.ACTIONS_TOKEN }}
 
-      - name: Bump version
+      - name: Update build number
+        id: bump
         uses: stikkyapp/update-pubspec-version@v2
         with:
-          strategy: 'patch'
+          strategy: 'none'
           bump-build: true
           path: './pubspec.yaml'
+
 
       - name: Commit version bump
         run: |
@@ -42,7 +44,7 @@ jobs:
   licenses:
     name: "Generate OSS Licenses"
     runs-on: ubuntu-latest
-    needs: version
+    needs: build-number
     if: ${{ always() }}
     steps:
       - name: Checkout code
