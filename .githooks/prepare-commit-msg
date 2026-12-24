@@ -1,0 +1,43 @@
+#!/bin/sh
+# Adds "Refs: #<issue>" to the commit message footer, taken from the branch name
+# (e.g. feature/123-new-thing -> Refs: #123).
+
+msg_file="$1"
+source="$2"
+
+# Skip merges, squashes and amends/reused messages (-c/-C/--amend)
+case "$source" in
+  merge|squash|commit) exit 0 ;;
+esac
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null) || exit 0
+
+# Issue number: digits at the start of the last path segment, e.g. ".../123-foo"
+issue=$(printf '%s' "${branch##*/}" | sed -nE 's/^([0-9]+)([-_].*)?$/\1/p')
+[ -n "$issue" ] || exit 0
+
+# Message already references this issue
+grep -v '^#' "$msg_file" | grep -Eq "#$issue([^0-9]|$)" && exit 0
+
+tmp="$msg_file.tmp"
+awk -v trailer="Refs: #$issue" '
+  { lines[NR] = $0 }
+  END {
+    # Last non-empty line before git'\''s comment block
+    last = 0
+    for (i = 1; i <= NR; i++) {
+      if (lines[i] ~ /^#/) break
+      if (lines[i] != "") last = i
+    }
+    for (j = 1; j <= last; j++) print lines[j]
+    if (last == 0) {
+      # Empty message (editor opens): keep line 1 free for the subject
+      print ""; print ""
+    } else if (!(last > 1 && lines[last] ~ /^[A-Za-z-]+: /)) {
+      # Separate from subject/body unless a footer block already exists
+      print ""
+    }
+    print trailer
+    for (j = last + 1; j <= NR; j++) print lines[j]
+  }
+' "$msg_file" > "$tmp" && mv "$tmp" "$msg_file"
