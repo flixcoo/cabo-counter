@@ -39,7 +39,7 @@ class EmptyFilterPlaceholder extends StatelessWidget {
           ),
         ),
         OpacityButton.text(
-          onPressed: () => toggleShowOnlyActiveGames(),
+          onPressed: toggleShowOnlyActiveGames,
           text: loc.empty_filter_button,
         ),
       ],

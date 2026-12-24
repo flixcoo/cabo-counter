@@ -151,7 +151,7 @@ class _SettingsViewState extends State<SettingsView> {
                       onPressed: () => toggleShuffler(!rotateShuffler),
                       suffixWidget: AdaptiveSwitch(
                         value: rotateShuffler,
-                        onChanged: (bool value) => toggleShuffler(value),
+                        onChanged: toggleShuffler,
                       ),
                       showChevron: false,
                     ),
@@ -165,7 +165,7 @@ class _SettingsViewState extends State<SettingsView> {
                     CustomFormRow(
                       prefixText: loc.reset_to_default,
                       prefixIcon: AppIcons.reset,
-                      onPressed: () => showResetConfirmPopup(),
+                      onPressed: showResetConfirmPopup,
                     ),
                   ],
                 ),
@@ -201,7 +201,7 @@ class _SettingsViewState extends State<SettingsView> {
                   prefixText: loc.delete_data,
                   prefixIcon: AppIcons.delete,
                   showChevron: false,
-                  onPressed: () => showDeleteAllGamesPopup(),
+                  onPressed: showDeleteAllGamesPopup,
                 ),
               ],
             ),
@@ -214,7 +214,7 @@ class _SettingsViewState extends State<SettingsView> {
                 CustomFormRow(
                   prefixText: loc.give_feedback,
                   prefixIcon: AppIcons.give_feedback,
-                  onPressed: () => ErrorFeedbackService.openForm(),
+                  onPressed: ErrorFeedbackService.openForm,
                 ),
 
                 // Mail developer
@@ -247,7 +247,7 @@ class _SettingsViewState extends State<SettingsView> {
                   onPressed: () => toggleVibrations(!enableVibrations),
                   suffixWidget: AdaptiveSwitch(
                     value: enableVibrations,
-                    onChanged: (bool value) => toggleVibrations(value),
+                    onChanged: toggleVibrations,
                   ),
                 ),
 

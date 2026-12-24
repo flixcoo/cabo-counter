@@ -279,7 +279,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                               showChevron: true,
                               onTap:
                                   hasGameValues && !gameSession.isGameFinished
-                                  ? () => showEndGameDialog()
+                                  ? showEndGameDialog
                                   : null,
                             ),
                           ActiveGameListTile(

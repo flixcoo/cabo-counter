@@ -356,7 +356,8 @@ class _HomeViewState extends State<HomeView> {
         ? sessions.where((game) => !game.isGameFinished).toList()
         : List.from(sessions);
 
-    final compare = sortOption == SortOption.date
+    final int Function(GameSession, GameSession) compare =
+        sortOption == SortOption.date
         ? (a, b) => a.createdAt.compareTo(b.createdAt)
         : (a, b) {
             // Normalize strings for consistent comparison, handling special characters
@@ -371,8 +372,8 @@ class _HomeViewState extends State<HomeView> {
 
     displaySessions.sort(
       sortDirection == SortDirection.ascending
-          ? (GameSession a, GameSession b) => compare(a, b)
-          : (GameSession a, GameSession b) => compare(b, a),
+          ? compare
+          : (a, b) => compare(b, a),
     );
   }
 
@@ -442,10 +443,9 @@ class _HomeViewState extends State<HomeView> {
         currentSortOption: currentSortOption,
         currentSortDirection: currentSortDirection,
         showOnlyActiveGames: showOnlyActiveGames,
-        onOptionChanged: (newSortingOption) => setSortOption(newSortingOption),
-        onDirectionChanged: (newSortingDirection) =>
-            setSortDirection(newSortingDirection),
-        onFilterChanged: () => toggleShowOnlyActiveGames(),
+        onOptionChanged: setSortOption,
+        onDirectionChanged: setSortDirection,
+        onFilterChanged: toggleShowOnlyActiveGames,
       );
     },
     icon: AppIcons.sort,

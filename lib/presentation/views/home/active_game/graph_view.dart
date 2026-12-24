@@ -62,7 +62,7 @@ class _GraphViewState extends State<GraphView> {
             icon: AppIcons.reset,
           ),*/
           AnimatedIconButton(
-            onPressed: isGraphAvailable ? () => shareImage() : null,
+            onPressed: isGraphAvailable ? shareImage : null,
             icon: AppIcons.share,
           ),
         ],
