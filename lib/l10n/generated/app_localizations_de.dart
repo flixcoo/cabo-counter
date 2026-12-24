@@ -165,7 +165,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get error_feedback_description =>
-      'Wenn du einen Fehler entdeckt hast, kannst du Ihn hier melden. Eine genaue Fehlerbeschreibung hilft uns den Fehler selbst reproduzieren zu können. Falls du möchtest, kannst du deine Kontaktdaten hinterlassen, damit wir dich im Zweifellsfall noch einmal kontaktieren können, falls wir weitere Fragen haben.';
+      'Wenn du einen Fehler entdeckt hast, kannst du ihn hier melden. Eine genaue Fehlerbeschreibung hilft uns den Fehler selbst reproduzieren zu können. Falls du möchtest, kannst du deine Kontaktdaten hinterlassen, damit wir dich im Zweifelsfall noch einmal kontaktieren können, falls wir weitere Fragen haben.';
 
   @override
   String get error_feedback_email => 'E-Mail';
