@@ -5,6 +5,9 @@ abstract final class AppRoutes {
   static const settings = '/settings';
   static const settingsDefaultMode = '/settings/default-mode';
 
+  // Error feedback
+  static const errorFeedback = '/feedback';
+
   // News
   static const news = '/news';
 

@@ -3,6 +3,7 @@ import 'package:cabo_counter/data/db/database.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/custom_navigation_bar.dart';
 import 'package:cabo_counter/services/config_service.dart';
+import 'package:cabo_counter/services/error_feedback_service.dart';
 import 'package:cabo_counter/services/version_service.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
@@ -28,7 +29,8 @@ Future<void> main() async {
       // disabled because not supported by glitchtip
       options.enableAutoSessionTracking = false;
 
-      //options.beforeSend?.call();
+      // Offer the user to add feedback to reported errors
+      options.beforeSend = ErrorFeedbackService.beforeSend;
     },
     appRunner: () async {
       // Ensure the app runs in portrait mode only
@@ -78,6 +80,8 @@ class _CaboCounterAppState extends State<CaboCounterApp>
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).app_name,
       debugShowCheckedModeBanner: false,
+      navigatorKey: ErrorFeedbackService.navigatorKey,
+      scaffoldMessengerKey: ErrorFeedbackService.scaffoldMessengerKey,
 
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -120,6 +124,7 @@ class _CaboCounterAppState extends State<CaboCounterApp>
         textButtonTheme: CustomTheme.textButtonTheme,
         textTheme: CustomTheme.textTheme,
         appBarTheme: CustomTheme.appBarTheme,
+        snackBarTheme: CustomTheme.snackBarTheme,
 
         pageTransitionsTheme: const PageTransitionsTheme(
           builders: {

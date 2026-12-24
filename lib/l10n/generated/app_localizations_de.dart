@@ -158,6 +158,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String get end_of_game_title => 'Spiel beendet';
 
   @override
+  String get error_feedback_action => 'Melden';
+
+  @override
+  String get error_feedback_contact => 'Kontakt';
+
+  @override
+  String get error_feedback_description =>
+      'Wenn du einen Fehler entdeckt hast, kannst du Ihn hier melden. Eine genaue Fehlerbeschreibung hilft uns den Fehler selbst reproduzieren zu können. Falls du möchtest, kannst du deine Kontaktdaten hinterlassen, damit wir dich im Zweifellsfall noch einmal kontaktieren können, falls wir weitere Fragen haben.';
+
+  @override
+  String get error_feedback_email => 'E-Mail';
+
+  @override
+  String get error_feedback_email_hint => 'name@beispiel.de';
+
+  @override
+  String get error_feedback_email_invalid =>
+      'Bitte gib eine gültige E-Mail-Adresse ein.';
+
+  @override
+  String get error_feedback_message => 'Was ist passiert?';
+
+  @override
+  String get error_feedback_message_hint =>
+      'z. B. Ich wollte gerade eine Runde eintragen, als …';
+
+  @override
+  String get error_feedback_name_hint => 'Dein Name';
+
+  @override
+  String get error_feedback_optional => 'Optional';
+
+  @override
+  String get error_feedback_send => 'Feedback senden';
+
+  @override
+  String get error_feedback_snackbar => 'Ein Fehler ist aufgetreten.';
+
+  @override
+  String get error_feedback_thanks => 'Danke für dein Feedback!';
+
+  @override
+  String get error_feedback_title => 'Fehler melden';
+
+  @override
   String get export_data => 'Spieldaten exportieren';
 
   @override
