@@ -1,5 +1,6 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/core/common.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/core/enums.dart';
@@ -169,6 +170,9 @@ class _CreateGameViewState extends State<CreateGameView> {
                                 final result = await Navigator.push(
                                   context,
                                   adaptivePageRoute(
+                                    settings: const RouteSettings(
+                                      name: AppRoutes.createGameMode,
+                                    ),
                                     builder: (context) => ModeSelectionView(
                                       pointLimit: ConfigService.getPointLimit(),
                                       showDeselection: false,
@@ -495,6 +499,10 @@ class _CreateGameViewState extends State<CreateGameView> {
     Navigator.pushAndRemoveUntil(
       context,
       adaptivePageRoute(
+        settings: RouteSettings(
+          name: AppRoutes.game,
+          arguments: gameSession.routeArguments,
+        ),
         builder: (context) => ActiveGameView(
           gameSession: gameSession,
           onSessionsUpdated: widget.onSessionsUpdated,

@@ -1,5 +1,6 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/core/common.dart';
 import 'package:cabo_counter/core/constants.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
@@ -15,6 +16,7 @@ import 'package:cabo_counter/presentation/components/widgets/popups/custom_popup
 import 'package:cabo_counter/presentation/views/home/create_game/mode_selection_view.dart';
 import 'package:cabo_counter/services/config_service.dart';
 import 'package:cabo_counter/services/data_transfer_service.dart';
+import 'package:cabo_counter/services/error_feedback_service.dart';
 import 'package:cabo_counter/services/popup_service.dart';
 import 'package:cabo_counter/services/version_service.dart';
 import 'package:cabo_counter/services/vibration_service.dart';
@@ -62,205 +64,220 @@ class _SettingsViewState extends State<SettingsView> {
 
     return Scaffold(
       appBar: AppBar(title: Text(loc.settings)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.paddingOf(context).bottom,
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Points section
-              CustomFormSection(
-                title: loc.points,
-                infoText: loc.rotate_dealer_info,
-                rows: [
-                  // Cabo penalty
-                  CustomFormRow(
-                    prefixText: loc.cabo_penalty,
-                    prefixIcon: AppIcons.cabo_penalty,
-                    showChevron: false,
-                    suffixWidget: CustomStepper(
-                      key: stepperKey1,
-                      initialValue: ConfigService.getCaboPenalty(),
-                      minValue: 0,
-                      maxValue: 50,
-                      step: 1,
-                      onChanged: (newCaboPenalty) {
-                        setState(() {
-                          ConfigService.setCaboPenalty(newCaboPenalty);
-                        });
-                      },
+      body: SingleChildScrollView(
+        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+        child: Column(
+          spacing: 10,
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Column(
+              children: [
+                // Points section
+                CustomFormSection(
+                  title: loc.points,
+                  infoText: loc.rotate_dealer_info,
+                  rows: [
+                    // Cabo penalty
+                    CustomFormRow(
+                      prefixText: loc.cabo_penalty,
+                      prefixIcon: AppIcons.cabo_penalty,
+                      showChevron: false,
+                      suffixWidget: CustomStepper(
+                        key: stepperKey1,
+                        initialValue: ConfigService.getCaboPenalty(),
+                        minValue: 0,
+                        maxValue: 50,
+                        step: 1,
+                        onChanged: (newCaboPenalty) {
+                          setState(() {
+                            ConfigService.setCaboPenalty(newCaboPenalty);
+                          });
+                        },
+                      ),
                     ),
-                  ),
 
-                  // Point limit
-                  CustomFormRow(
-                    prefixText: loc.point_limit,
-                    prefixIcon: AppIcons.point_limit,
-                    showChevron: false,
-                    suffixWidget: CustomStepper(
-                      key: stepperKey2,
-                      initialValue: ConfigService.getPointLimit(),
-                      minValue: 30,
-                      maxValue: 1000,
-                      step: 10,
-                      onChanged: (newPointLimit) {
-                        setState(() => pointLimit = newPointLimit);
-                        ConfigService.setPointLimit(newPointLimit);
-                      },
+                    // Point limit
+                    CustomFormRow(
+                      prefixText: loc.point_limit,
+                      prefixIcon: AppIcons.point_limit,
+                      showChevron: false,
+                      suffixWidget: CustomStepper(
+                        key: stepperKey2,
+                        initialValue: ConfigService.getPointLimit(),
+                        minValue: 30,
+                        maxValue: 1000,
+                        step: 10,
+                        onChanged: (newPointLimit) {
+                          setState(() => pointLimit = newPointLimit);
+                          ConfigService.setPointLimit(newPointLimit);
+                        },
+                      ),
                     ),
-                  ),
 
-                  // Standard mode
-                  CustomFormRow(
-                    prefixText: loc.standard_mode,
-                    prefixIcon: AppIcons.mode,
-                    suffixWidget: Text(
-                      defaultModeString,
-                      style: const TextStyle(color: CustomTheme.primaryColor),
-                    ),
-                    onPressed: () async {
-                      final selectedMode = await Navigator.push(
-                        context,
-                        adaptivePageRoute(
-                          builder: (context) => ModeSelectionView(
-                            pointLimit: ConfigService.getPointLimit(),
-                            showDeselection: true,
-                            initialSelectedGameMode: defaultMode,
+                    // Standard mode
+                    CustomFormRow(
+                      prefixText: loc.standard_mode,
+                      prefixIcon: AppIcons.mode,
+                      suffixWidget: Text(
+                        defaultModeString,
+                        style: const TextStyle(color: CustomTheme.primaryColor),
+                      ),
+                      onPressed: () async {
+                        final selectedMode = await Navigator.push(
+                          context,
+                          adaptivePageRoute(
+                            settings: const RouteSettings(
+                              name: AppRoutes.settingsDefaultMode,
+                            ),
+                            builder: (context) => ModeSelectionView(
+                              pointLimit: ConfigService.getPointLimit(),
+                              showDeselection: true,
+                              initialSelectedGameMode: defaultMode,
+                            ),
                           ),
-                        ),
-                      );
-                      setState(() {
-                        defaultMode = selectedMode ?? GameMode.none;
-                      });
-                      ConfigService.setGameMode(defaultMode);
-                    },
-                  ),
-
-                  // Rotate dealer
-                  CustomFormRow(
-                    prefixText: loc.rotate_dealer,
-                    prefixIcon: AppIcons.shuffle_cards,
-                    onPressed: () => toggleShuffler(!rotateShuffler),
-                    suffixWidget: AdaptiveSwitch(
-                      value: rotateShuffler,
-                      onChanged: (bool value) => toggleShuffler(value),
+                        );
+                        setState(() {
+                          defaultMode = selectedMode ?? GameMode.none;
+                        });
+                        ConfigService.setGameMode(defaultMode);
+                      },
                     ),
-                    showChevron: false,
-                  ),
-                ],
-              ),
 
-              // Reset config
-              CustomFormSection(
-                infoText: loc.config_change_info,
-                rows: [
-                  CustomFormRow(
-                    prefixText: loc.reset_to_default,
-                    prefixIcon: AppIcons.reset,
-                    onPressed: () => showResetConfirmPopup(),
-                  ),
-                ],
-              ),
-
-              // Game data section
-              CustomFormSection(
-                title: loc.game_data,
-                rows: [
-                  // Export data
-                  CustomFormRow(
-                    prefixText: loc.export_data,
-                    prefixIcon: AppIcons.export,
-                    onPressed: () =>
-                        DataTransferService.exportGameData(context),
-                  ),
-
-                  // Import data
-                  CustomFormRow(
-                    prefixText: loc.import_data,
-                    prefixIcon: AppIcons.import,
-                    onPressed: () async {
-                      final result = await DataTransferService.importJsonFile(
-                        context,
-                      );
-                      widget.onSessionsUpdated.call();
-                      if (mounted) showImportFeedbackDialog(result);
-                    },
-                  ),
-
-                  // Delete data
-                  CustomFormRow(
-                    prefixText: loc.delete_data,
-                    prefixIcon: AppIcons.delete,
-                    showChevron: false,
-                    onPressed: () => showDeleteAllGamesPopup(),
-                  ),
-                ],
-              ),
-
-              // App section
-              CustomFormSection(
-                title: loc.app,
-                rows: [
-                  // Mail developer
-                  CustomFormRow(
-                    prefixText: loc.haptic_feedback,
-                    prefixIcon: AppIcons.vibration,
-                    showChevron: false,
-                    onPressed: () => toggleVibrations(!enableVibrations),
-                    suffixWidget: AdaptiveSwitch(
-                      value: enableVibrations,
-                      onChanged: (bool value) => toggleVibrations(value),
+                    // Rotate dealer
+                    CustomFormRow(
+                      prefixText: loc.rotate_dealer,
+                      prefixIcon: AppIcons.shuffle_cards,
+                      onPressed: () => toggleShuffler(!rotateShuffler),
+                      suffixWidget: AdaptiveSwitch(
+                        value: rotateShuffler,
+                        onChanged: (bool value) => toggleShuffler(value),
+                      ),
+                      showChevron: false,
                     ),
-                  ),
+                  ],
+                ),
 
-                  // Mail developer
-                  CustomFormRow(
-                    prefixText: loc.mail_developer,
-                    prefixIcon: AppIcons.e_mail,
-                    onPressed: () => launchUrl(
-                      Uri.parse('mailto:${Constants.CONTACT_EMAIL}'),
+                // Reset config
+                CustomFormSection(
+                  infoText: loc.config_change_info,
+                  rows: [
+                    CustomFormRow(
+                      prefixText: loc.reset_to_default,
+                      prefixIcon: AppIcons.reset,
+                      onPressed: () => showResetConfirmPopup(),
                     ),
-                  ),
+                  ],
+                ),
+              ],
+            ),
 
-                  // Report error
-                  CustomFormRow(
-                    prefixText: loc.report_error,
-                    prefixIcon: AppIcons.brand_github,
-                    onPressed: () =>
-                        launchUrl(Uri.parse(Constants.GITHUB_ISSUE_LINK)),
-                  ),
+            // Game data section
+            CustomFormSection(
+              title: loc.game_data,
+              rows: [
+                // Export data
+                CustomFormRow(
+                  prefixText: loc.export_data,
+                  prefixIcon: AppIcons.export,
+                  onPressed: () => DataTransferService.exportGameData(context),
+                ),
 
-                  // Version
-                  CustomFormRow(
-                    prefixText: loc.version,
-                    prefixIcon: AppIcons.version,
-                    suffixWidget: Text(
-                      VersionService.getVersion(),
-                      style: const TextStyle(color: CustomTheme.primaryColor),
-                    ),
-                    suffixPadding: 12,
-                    showChevron: false,
-                  ),
+                // Import data
+                CustomFormRow(
+                  prefixText: loc.import_data,
+                  prefixIcon: AppIcons.import,
+                  onPressed: () async {
+                    final result = await DataTransferService.importJsonFile(
+                      context,
+                    );
+                    widget.onSessionsUpdated.call();
+                    if (mounted) showImportFeedbackDialog(result);
+                  },
+                ),
 
-                  // Build number
-                  CustomFormRow(
-                    prefixText: loc.build,
-                    prefixIcon: AppIcons.number,
-                    onPressed: null,
-                    suffixWidget: Text(
-                      VersionService.getBuildNumber(),
-                      style: const TextStyle(color: CustomTheme.primaryColor),
-                    ),
-                    suffixPadding: 12,
-                    showChevron: false,
+                // Delete data
+                CustomFormRow(
+                  prefixText: loc.delete_data,
+                  prefixIcon: AppIcons.delete,
+                  showChevron: false,
+                  onPressed: () => showDeleteAllGamesPopup(),
+                ),
+              ],
+            ),
+
+            // Feedback section
+            CustomFormSection(
+              title: loc.feedback_and_contact,
+              rows: [
+                // Feedback form
+                CustomFormRow(
+                  prefixText: loc.give_feedback,
+                  prefixIcon: AppIcons.give_feedback,
+                  onPressed: () => ErrorFeedbackService.openForm(),
+                ),
+
+                // Mail developer
+                CustomFormRow(
+                  prefixText: loc.mail_developer,
+                  prefixIcon: AppIcons.e_mail,
+                  onPressed: () =>
+                      launchUrl(Uri.parse('mailto:${Constants.CONTACT_EMAIL}')),
+                ),
+
+                // Report error on GitHub
+                CustomFormRow(
+                  prefixText: loc.report_error,
+                  prefixIcon: AppIcons.brand_github,
+                  onPressed: () =>
+                      launchUrl(Uri.parse(Constants.GITHUB_ISSUE_LINK)),
+                ),
+              ],
+            ),
+
+            // App section
+            CustomFormSection(
+              title: loc.app,
+              rows: [
+                // Mail developer
+                CustomFormRow(
+                  prefixText: loc.haptic_feedback,
+                  prefixIcon: AppIcons.vibration,
+                  showChevron: false,
+                  onPressed: () => toggleVibrations(!enableVibrations),
+                  suffixWidget: AdaptiveSwitch(
+                    value: enableVibrations,
+                    onChanged: (bool value) => toggleVibrations(value),
                   ),
-                ],
-              ),
-            ],
-          ),
+                ),
+
+                // Version
+                CustomFormRow(
+                  prefixText: loc.version,
+                  prefixIcon: AppIcons.version,
+                  suffixWidget: Text(
+                    VersionService.getVersion(),
+                    style: const TextStyle(color: CustomTheme.primaryColor),
+                  ),
+                  suffixPadding: 12,
+                  showChevron: false,
+                ),
+
+                // Build number
+                CustomFormRow(
+                  prefixText: loc.build,
+                  prefixIcon: AppIcons.number,
+                  onPressed: null,
+                  suffixWidget: Text(
+                    VersionService.getBuildNumber(),
+                    style: const TextStyle(color: CustomTheme.primaryColor),
+                  ),
+                  suffixPadding: 12,
+                  showChevron: false,
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

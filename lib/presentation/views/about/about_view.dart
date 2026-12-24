@@ -1,5 +1,6 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/core/constants.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
@@ -76,7 +77,10 @@ class AboutView extends StatelessWidget {
                     prefixIcon: AppIcons.license,
                     onPressed: () => Navigator.push(
                       context,
-                      adaptivePageRoute(builder: (_) => const LicenseView()),
+                      adaptivePageRoute(
+                        settings: const RouteSettings(name: AppRoutes.licenses),
+                        builder: (_) => const LicenseView(),
+                      ),
                     ),
                   ),
 

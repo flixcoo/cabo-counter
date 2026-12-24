@@ -1,5 +1,5 @@
 name: cabo_counter
-version: 1.1.11+1368
+version: 1.1.9+1368
 publish_to: none
 
 environment:
@@ -28,6 +28,7 @@ dependencies:
   path_provider: ^2.1.6
   provider: ^6.1.5+1
   rate_my_app: ^2.4.2
+  sentry_flutter: ^10.4.0
   share_plus: ^13.3.1
   shared_preferences: ^2.5.6
   skeletonizer: ^3.0.0

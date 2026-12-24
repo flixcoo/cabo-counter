@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:cabo_counter/data/db/database.dart';
 import 'package:cabo_counter/data/models/game_session.dart';
 import 'package:cabo_counter/data/models/player.dart';
 import 'package:cabo_counter/data/models/round.dart';
 import 'package:flutter/foundation.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 /// Controller for a single [GameSession].
@@ -26,7 +29,10 @@ class GameSessionController extends ChangeNotifier {
       Object error,
       StackTrace stackTrace,
     ) {
-      debugPrint('GameSessionController database write failed: $error');
+      if (kDebugMode) {
+        debugPrint('GameSessionController database write failed: $error');
+      }
+      unawaited(Sentry.captureException(error, stackTrace: stackTrace));
     });
   }
 
@@ -53,6 +59,8 @@ class GameSessionController extends ChangeNotifier {
   int get roundNumber => session.roundNumber;
 
   List<Round> get roundList => session.roundList;
+
+  Map<String, Object?> get routeArguments => session.routeArguments;
 
   List<int> getPlayerScoresAsList() => session.getScoresList;
 

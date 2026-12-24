@@ -3,6 +3,7 @@ import 'dart:core';
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/adaptive_sheet_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/core/constants.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/core/enums.dart';
@@ -103,6 +104,7 @@ class _HomeViewState extends State<HomeView> {
             Navigator.push(
               context,
               adaptivePageRoute(
+                settings: const RouteSettings(name: AppRoutes.settings),
                 builder: (context) =>
                     SettingsView(onSessionsUpdated: loadSessions),
               ),
@@ -224,6 +226,10 @@ class _HomeViewState extends State<HomeView> {
                                   Navigator.push(
                                     context,
                                     adaptivePageRoute(
+                                      settings: RouteSettings(
+                                        name: AppRoutes.game,
+                                        arguments: session.routeArguments,
+                                      ),
                                       builder: (context) => ActiveGameView(
                                         gameSession: session,
                                         onSessionsUpdated: loadSessions,
@@ -255,6 +261,7 @@ class _HomeViewState extends State<HomeView> {
                 onPressed: () => Navigator.push(
                   context,
                   adaptivePageRoute(
+                    settings: const RouteSettings(name: AppRoutes.createGame),
                     builder: (context) => CreateGameView(
                       gameMode: ConfigService.getGameMode(),
                       onSessionsUpdated: loadSessions,
@@ -415,9 +422,12 @@ class _HomeViewState extends State<HomeView> {
           ),
           () {
             if (!context.mounted) return;
-            Navigator.of(
-              context,
-            ).push(adaptiveSheetRoute(builder: (context) => const NewsView()));
+            Navigator.of(context).push(
+              adaptiveSheetRoute(
+                settings: const RouteSettings(name: AppRoutes.news),
+                builder: (context) => const NewsView(),
+              ),
+            );
           },
         );
       },

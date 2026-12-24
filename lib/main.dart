@@ -3,29 +3,54 @@ import 'package:cabo_counter/data/db/database.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/custom_navigation_bar.dart';
 import 'package:cabo_counter/services/config_service.dart';
+import 'package:cabo_counter/services/error_feedback_service.dart';
 import 'package:cabo_counter/services/version_service.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Ensure the app runs in portrait mode only
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
-  // Initialize services
-  await ConfigService.initConfig();
-  await VersionService.init();
-  await ConfigService.setMigrationDone(false);
-  runApp(
-    Provider<AppDatabase>(
-      create: (context) => AppDatabase(),
-      child: const CaboCounterApp(),
-      dispose: (context, databaseInstance) => databaseInstance.close(),
-    ),
+
+  await SentryFlutter.init(
+    (options) {
+      options.dsn =
+          'https://1fdb08d0fe2e47ab8bfeafabcfdf9e3b@glitchtip.liquid-dev.de/4';
+
+      // Disable sending personal identfiable information
+      options.sendDefaultPii = false;
+      // TODO: Maybe decrease, lets see in production
+      options.tracesSampleRate = 1.0;
+      options.environment = kDebugMode ? 'development' : 'production';
+
+      // disabled because not supported by glitchtip
+      options.enableAutoSessionTracking = false;
+
+      // Offer the user to add feedback to reported errors
+      options.beforeSend = ErrorFeedbackService.beforeSend;
+    },
+    appRunner: () async {
+      // Ensure the app runs in portrait mode only
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]);
+      // Initialize services
+      await ConfigService.initConfig();
+      await VersionService.init();
+      await ConfigService.setMigrationDone(false);
+
+      runApp(
+        Provider<AppDatabase>(
+          create: (context) => AppDatabase(),
+          child: const CaboCounterApp(),
+          dispose: (context, databaseInstance) => databaseInstance.close(),
+        ),
+      );
+    },
   );
 }
 
@@ -55,6 +80,8 @@ class _CaboCounterAppState extends State<CaboCounterApp>
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).app_name,
       debugShowCheckedModeBanner: false,
+      navigatorKey: ErrorFeedbackService.navigatorKey,
+      scaffoldMessengerKey: ErrorFeedbackService.scaffoldMessengerKey,
 
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -97,6 +124,7 @@ class _CaboCounterAppState extends State<CaboCounterApp>
         textButtonTheme: CustomTheme.textButtonTheme,
         textTheme: CustomTheme.textTheme,
         appBarTheme: CustomTheme.appBarTheme,
+        snackBarTheme: CustomTheme.snackBarTheme,
 
         pageTransitionsTheme: const PageTransitionsTheme(
           builders: {
@@ -105,6 +133,7 @@ class _CaboCounterAppState extends State<CaboCounterApp>
           },
         ),
       ),
+      navigatorObservers: [SentryNavigatorObserver()],
       home: const CustomNavigationBar(),
     );
   }
