@@ -63,7 +63,7 @@ jobs:
             if [ "$PUBLISHING" = "true" ]; then
               echo "| Publishing | App Store (TestFlight + draft), GitHub release |"
             else
-              echo "| Publishing | **disabled** (\`STORE_DEPLOY_ENABLED\` is not \`true\`), build + GitHub release only |"
+              echo "| Publishing | GitHub release |"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
