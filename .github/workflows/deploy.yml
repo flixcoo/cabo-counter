@@ -9,7 +9,7 @@ on:
         required: true
   push:
     tags:
-      - "*"
+      - "v*"
 
 concurrency:
   group: release-${{ github.ref_name }}
