@@ -395,6 +395,12 @@ abstract class AppLocalizations {
   /// **'Feedback senden'**
   String get error_feedback_send;
 
+  /// No description provided for @error_feedback_send_failed.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Feedback konnte nicht gesendet werden. Bitte versuche es erneut.'**
+  String get error_feedback_send_failed;
+
   /// No description provided for @error_feedback_snackbar.
   ///
   /// In de, this message translates to:

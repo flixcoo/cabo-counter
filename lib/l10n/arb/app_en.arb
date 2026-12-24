@@ -85,6 +85,7 @@
   "error_feedback_name_hint": "Your name",
   "error_feedback_optional": "Optional",
   "error_feedback_send": "Send feedback",
+  "error_feedback_send_failed": "Your feedback couldn't be sent. Please try again.",
   "error_feedback_snackbar": "An error occurred.",
   "error_feedback_thanks": "Thanks for your feedback!",
   "error_feedback_title": "Report a bug",

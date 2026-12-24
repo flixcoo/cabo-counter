@@ -193,6 +193,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get error_feedback_send => 'Send feedback';
 
   @override
+  String get error_feedback_send_failed =>
+      'Your feedback couldn\'t be sent. Please try again.';
+
+  @override
   String get error_feedback_snackbar => 'An error occurred.';
 
   @override

@@ -36,6 +36,7 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
 
   bool isSending = false;
   bool showEmailError = false;
+  bool showSendError = false;
 
   String get name => nameController.text.trim();
   String get email => emailController.text.trim();
@@ -200,6 +201,24 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
 
             const Spacer(),
 
+            // Send error
+            if (showSendError)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    loc.error_feedback_send_failed,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: CustomTheme.red,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ),
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: AnimtedTextButton(
@@ -252,14 +271,25 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
       return;
     }
 
-    setState(() => isSending = true);
-    await ErrorFeedbackService.sendFeedback(
+    setState(() {
+      isSending = true;
+      showSendError = false;
+    });
+    final wasSent = await ErrorFeedbackService.sendFeedback(
       eventId: widget.eventId,
       message: message,
       name: name.isEmpty ? null : name,
       email: email.isEmpty ? null : email,
     );
     if (!mounted) return;
+    if (!wasSent) {
+      FocusScope.of(context).unfocus();
+      setState(() {
+        isSending = false;
+        showSendError = true;
+      });
+      return;
+    }
     if (ModalRoute.of(context)?.isCurrent == false) return;
     Navigator.of(context).pop(true);
   }
