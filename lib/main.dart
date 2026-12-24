@@ -22,7 +22,7 @@ Future<void> main() async {
 
       // Disable sending personal identfiable information
       options.sendDefaultPii = false;
-      // Decrease sampleRate in stable to avoid sending too many events
+      // TODO: Maybe decrease, lets see in production
       options.tracesSampleRate = 1.0;
       options.environment = kDebugMode ? 'development' : 'production';
 
