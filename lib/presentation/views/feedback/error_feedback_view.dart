@@ -259,6 +259,8 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
       name: name.isEmpty ? null : name,
       email: email.isEmpty ? null : email,
     );
-    if (mounted) Navigator.of(context).pop(true);
+    if (!mounted) return;
+    if (ModalRoute.of(context)?.isCurrent == false) return;
+    Navigator.of(context).pop(true);
   }
 }
