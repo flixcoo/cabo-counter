@@ -437,6 +437,30 @@ abstract class AppLocalizations {
   /// **'Spiel exportieren'**
   String get export_game;
 
+  /// No description provided for @feedback_and_contact.
+  ///
+  /// In de, this message translates to:
+  /// **'Feedback & Kontakt'**
+  String get feedback_and_contact;
+
+  /// No description provided for @feedback_description.
+  ///
+  /// In de, this message translates to:
+  /// **'Teile uns deine Ideen, Wünsche oder Probleme mit. Wenn du magst, hinterlasse deine Kontaktdaten für Rückfragen.'**
+  String get feedback_description;
+
+  /// No description provided for @feedback_message.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Feedback'**
+  String get feedback_message;
+
+  /// No description provided for @feedback_message_hint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. Ich würde mir wünschen, dass …'**
+  String get feedback_message_hint;
+
   /// No description provided for @filter.
   ///
   /// In de, this message translates to:
@@ -478,6 +502,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Spiele'**
   String get games;
+
+  /// No description provided for @give_feedback.
+  ///
+  /// In de, this message translates to:
+  /// **'Feedback geben'**
+  String get give_feedback;
 
   /// No description provided for @haptic_feedback.
   ///
@@ -618,7 +648,7 @@ abstract class AppLocalizations {
   /// No description provided for @mail_developer.
   ///
   /// In de, this message translates to:
-  /// **'E-Mail an Entwickler'**
+  /// **'Entwickler kontaktieren'**
   String get mail_developer;
 
   /// No description provided for @mode.
@@ -804,7 +834,7 @@ abstract class AppLocalizations {
   /// No description provided for @report_error.
   ///
   /// In de, this message translates to:
-  /// **'Fehler melden'**
+  /// **'Fehler auf GitHub melden'**
   String get report_error;
 
   /// No description provided for @reset.

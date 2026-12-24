@@ -64,7 +64,7 @@ class ErrorFeedbackService {
             duration: _snackbarDuration,
             action: SnackBarAction(
               label: loc.error_feedback_action,
-              onPressed: () => _openForm(eventId),
+              onPressed: () => openForm(eventId: eventId),
             ),
           ),
         )
@@ -72,16 +72,20 @@ class ErrorFeedbackService {
         .then((_) => _isSnackBarVisible = false);
   }
 
-  static Future<void> _openForm(SentryId eventId) async {
+  /// Opens the feedback form and thanks the user after sending.
+  ///
+  /// - [eventId]: Id of the reported error the feedback belongs to. Leave it out
+  ///   for general feedback.
+  static Future<void> openForm({SentryId? eventId}) async {
     final navigator = navigatorKey.currentState;
-    if (navigator == null) return;
+    if (navigator == null || _isFormOpen) return;
 
     _isFormOpen = true;
     final sent = await navigator.push<bool>(
       adaptiveSheetRoute(
         settings: RouteSettings(
           name: AppRoutes.errorFeedback,
-          arguments: {'eventId': eventId.toString()},
+          arguments: {if (eventId != null) 'eventId': eventId.toString()},
         ),
         builder: (_) => ErrorFeedbackView(eventId: eventId),
       ),
@@ -100,10 +104,11 @@ class ErrorFeedbackService {
     }
   }
 
-  /// Sends the feedback and links it to the error with [eventId].
+  /// Sends the feedback. If an [eventId] is given, the feedback is linked to
+  /// that error.
   static Future<void> sendFeedback({
-    required SentryId eventId,
     required String message,
+    SentryId? eventId,
     String? name,
     String? email,
   }) {

@@ -215,6 +215,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get export_game => 'Spiel exportieren';
 
   @override
+  String get feedback_and_contact => 'Feedback & Kontakt';
+
+  @override
+  String get feedback_description =>
+      'Teile uns deine Ideen, Wünsche oder Probleme mit. Wenn du magst, hinterlasse deine Kontaktdaten für Rückfragen.';
+
+  @override
+  String get feedback_message => 'Dein Feedback';
+
+  @override
+  String get feedback_message_hint => 'z. B. Ich würde mir wünschen, dass …';
+
+  @override
   String get filter => 'Filter';
 
   @override
@@ -234,6 +247,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get games => 'Spiele';
+
+  @override
+  String get give_feedback => 'Feedback geben';
 
   @override
   String get haptic_feedback => 'Haptisches Feedback';
@@ -337,7 +353,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Längste ununterbrochene Reihe gewonnener Runden';
 
   @override
-  String get mail_developer => 'E-Mail an Entwickler';
+  String get mail_developer => 'Entwickler kontaktieren';
 
   @override
   String get mode => 'Modus';
@@ -444,7 +460,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Über das ganze Spiel erhaltene Cabo-Strafen';
 
   @override
-  String get report_error => 'Fehler melden';
+  String get report_error => 'Fehler auf GitHub melden';
 
   @override
   String get reset => 'Zurücksetzen';

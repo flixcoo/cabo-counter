@@ -11,10 +11,11 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 class ErrorFeedbackView extends StatefulWidget {
   /// Form for optional user feedback.
   ///
-  /// - [eventId]: Id of the reported error the feedback belongs to.
-  const ErrorFeedbackView({super.key, required this.eventId});
+  /// - [eventId]: Id of the reported error the feedback belongs to, or null for
+  ///   general feedback.
+  const ErrorFeedbackView({super.key, this.eventId});
 
-  final SentryId eventId;
+  final SentryId? eventId;
 
   @override
   State<ErrorFeedbackView> createState() => _ErrorFeedbackViewState();
@@ -30,6 +31,8 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
   final nameFocusNode = FocusNode();
   final mailFocusNode = FocusNode();
   final messageFocusNode = FocusNode();
+
+  bool get isError => widget.eventId != null;
 
   bool isSending = false;
   bool showEmailError = false;
@@ -76,7 +79,7 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
       backgroundColor: CustomTheme.backgroundColor,
       appBar: AppBar(
         leading: const HapticCloseButton(),
-        title: Text(loc.error_feedback_title),
+        title: Text(isError ? loc.error_feedback_title : loc.give_feedback),
       ),
       body: SafeArea(
         child: Column(
@@ -89,7 +92,10 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
                 spacing: 10,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(loc.error_feedback_message, style: CustomTheme.rowTitle),
+                  Text(
+                    isError ? loc.error_feedback_message : loc.feedback_message,
+                    style: CustomTheme.rowTitle,
+                  ),
                   Container(
                     decoration: BoxDecoration(
                       color: CustomTheme.tileColor,
@@ -110,7 +116,9 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
                       decoration: InputDecoration(
                         counterText: '',
                         border: InputBorder.none,
-                        hintText: loc.error_feedback_message_hint,
+                        hintText: isError
+                            ? loc.error_feedback_message_hint
+                            : loc.feedback_message_hint,
                         hintStyle: TextStyle(color: CustomTheme.hintTextColor),
                       ),
                     ),
@@ -118,6 +126,8 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
                 ],
               ),
             ),
+
+            const SizedBox(height: 20),
 
             // Contact details
             ActiveGameListSet(
@@ -178,7 +188,9 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Text(
-                loc.error_feedback_description,
+                isError
+                    ? loc.error_feedback_description
+                    : loc.feedback_description,
                 style: const TextStyle(
                   color: CustomTheme.subtitleColor,
                   fontSize: 14,

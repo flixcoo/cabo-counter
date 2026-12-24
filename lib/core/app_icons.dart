@@ -56,6 +56,9 @@ abstract class AppIcons {
       ? SFIcons.sf_exclamationmark_bubble_fill
       : Icons.feedback_outlined;
 
+  static IconData get give_feedback =>
+      Platform.isIOS ? SFIcons.sf_text_bubble_fill : Icons.message;
+
   static IconData get home =>
       Platform.isIOS ? SFIcons.sf_house_fill : Icons.home;
 
@@ -107,8 +110,9 @@ abstract class AppIcons {
   static IconData get share =>
       Platform.isIOS ? SFIcons.sf_square_and_arrow_up_fill : Icons.share;
 
-  static IconData get shuffle_cards =>
-      Platform.isIOS ? SFIcons.sf_rectangle_on_rectangle_angled : Icons.casino;
+  static IconData get shuffle_cards => Platform.isIOS
+      ? SFIcons.sf_rectangle_fill_on_rectangle_angled_fill
+      : Icons.casino;
 
   static IconData get sort =>
       Platform.isIOS ? SFIcons.sf_arrow_up_arrow_down : Icons.swap_vert;

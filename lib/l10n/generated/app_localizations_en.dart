@@ -214,6 +214,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get export_game => 'Export Game';
 
   @override
+  String get feedback_and_contact => 'Feedback & Contact';
+
+  @override
+  String get feedback_description =>
+      'Share your ideas, wishes or problems with us. If you like, leave your contact details in case we have questions.';
+
+  @override
+  String get feedback_message => 'Your Feedback';
+
+  @override
+  String get feedback_message_hint => 'e.g. I would love to see …';
+
+  @override
   String get filter => 'Filter';
 
   @override
@@ -233,6 +246,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get games => 'Games';
+
+  @override
+  String get give_feedback => 'Give Feedback';
 
   @override
   String get haptic_feedback => 'Haptic Feedback';
@@ -335,7 +351,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Longest uninterrupted streak of won rounds';
 
   @override
-  String get mail_developer => 'E-Mail the Developer';
+  String get mail_developer => 'Contact the Developer';
 
   @override
   String get mode => 'Mode';
@@ -442,7 +458,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cabo penalties received throughout the game';
 
   @override
-  String get report_error => 'Report a bug';
+  String get report_error => 'Report a Bug on GitHub';
 
   @override
   String get reset => 'Reset';
