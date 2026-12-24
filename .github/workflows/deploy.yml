@@ -1,0 +1,237 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach artifacts to"
+        type: string
+        required: true
+  push:
+    tags:
+      - "*"
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  IOS_BUNDLE_ID: de.felixkirchner.cabocounter
+  IOS_TEAM_ID: RJB4MM6RVS
+  IOS_PROVISIONING_PROFILE_NAME: ${{ vars.IOS_PROVISIONING_PROFILE_NAME }}
+
+jobs:
+  meta:
+    name: Resolve version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Read version from pubspec.yaml
+        id: version
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | cut -d ' ' -f 2 | tr -d '\r')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: $VERSION, tag: $TAG"
+
+      - name: Summary
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          PUBLISHING: ${{ vars.STORE_DEPLOY_ENABLED == 'true' }}
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          NAME="${VERSION%%+*}"
+          BUILD="${VERSION##*+}"
+          {
+            echo "### Cabo Counter release build"
+            echo ""
+            echo "| Version | \`${NAME}\` |"
+            echo "| :--- | :--- |"
+            echo "| Build | \`${BUILD}\` |"
+            echo "| Tag | \`${TAG}\` |"
+            echo "| Trigger | \`${{ github.event_name }}\` |"
+            if [ "$PUBLISHING" = "true" ]; then
+              echo "| Publishing | App Store (TestFlight + draft), GitHub release |"
+            else
+              echo "| Publishing | **disabled** (\`STORE_DEPLOY_ENABLED\` is not \`true\`), build + GitHub release only |"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  build_ios:
+    name: Build iOS
+    runs-on: macos-latest
+    needs: meta
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Import signing certificate
+        uses: apple-actions/import-codesign-certs@v7
+        with:
+          p12-file-base64: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 }}
+          p12-password: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+
+      - name: Install provisioning profile
+        env:
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          echo "$IOS_PROVISIONING_PROFILE_BASE64" | base64 --decode > /tmp/cabo-counter.mobileprovision
+          UUID=$(security cms -D -i /tmp/cabo-counter.mobileprovision | plutil -extract UUID raw -)
+          cp /tmp/cabo-counter.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/${UUID}.mobileprovision"
+          echo "Installed provisioning profile $UUID"
+
+      - name: Write ExportOptions.plist
+        run: |
+          cat > ios/ExportOptions.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.plist">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>${IOS_TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>${IOS_BUNDLE_ID}</key>
+              <string>${IOS_PROVISIONING_PROFILE_NAME}</string>
+            </dict>
+            <key>uploadSymbols</key>
+            <true/>
+            <key>stripSwiftSymbols</key>
+            <true/>
+          </dict>
+          </plist>
+          EOF
+
+      - name: Configure manual signing
+        run: |
+          sed -i '' \
+            -e 's|CODE_SIGN_STYLE = Automatic;|CODE_SIGN_STYLE = Manual;|' \
+            -e 's|"Apple Development"|"Apple Distribution"|' \
+            -e 's|"iPhone Developer"|"Apple Distribution"|' \
+            -e "s|PROVISIONING_PROFILE_SPECIFIER = \"\";|PROVISIONING_PROFILE_SPECIFIER = \"${IOS_PROVISIONING_PROFILE_NAME}\";|" \
+            ios/Runner.xcodeproj/project.pbxproj
+
+      - name: Build IPA
+        run: flutter build ipa --release --export-options-plist=ios/ExportOptions.plist
+
+      - name: Collect artifact
+        run: |
+          VERSION="${{ needs.meta.outputs.version }}"
+          mkdir -p dist
+          cp build/ios/ipa/*.ipa "dist/cabo-counter-${VERSION}.ipa"
+          ls -lh dist
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/cabo-counter-*.ipa
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
+
+  attach_artifacts:
+    name: Attach artifacts to GitHub release
+    runs-on: ubuntu-latest
+    needs: [meta, build_ios]
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*.ipa'
+          path: dist
+          merge-multiple: true
+          skip-decompress: true
+
+      - name: Upload IPA to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.meta.outputs.tag }}
+        run: gh release upload "$TAG" dist/*.ipa --clobber
+
+  publish_appstore:
+    name: Upload to App Store (TestFlight + release draft)
+    runs-on: ubuntu-latest
+    needs: [meta, build_ios]
+    if: vars.STORE_DEPLOY_ENABLED == 'true'
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*.ipa'
+          path: dist
+          merge-multiple: true
+          skip-decompress: true
+
+      - name: Resolve IPA path
+        id: ipa
+        run: echo "path=$(ls dist/*.ipa | head -n 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload IPA to TestFlight
+        uses: apple-actions/upload-testflight-build@v5
+        with:
+          app-path: ${{ steps.ipa.outputs.path }}
+          issuer-id: ${{ secrets.APPSTORE_ISSUER_ID }}
+          api-key-id: ${{ secrets.APPSTORE_API_KEY_ID }}
+          api-private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+          wait-for-processing: 'true'
+
+      - name: Install App Store Connect CLI
+        uses: rudrankriyam/setup-asc@v1
+
+      - name: Stage App Store version
+        env:
+          ASC_BYPASS_KEYCHAIN: "1"
+          ASC_NO_UPDATE: "1"
+          ASC_TELEMETRY_DISABLED: "1"
+          ASC_APP_ID: ${{ vars.APPSTORE_APP_ID }}
+          ASC_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          APPSTORE_API_PRIVATE_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          export ASC_PRIVATE_KEY_B64="$(printf '%s' "$APPSTORE_API_PRIVATE_KEY" | base64 | tr -d '\n')"
+          APP_VERSION="${VERSION%%+*}"
+          BUILD_NUMBER="${VERSION##*+}"
+          echo "Staging App Store version ${APP_VERSION} with build ${BUILD_NUMBER}"
+
+          asc versions create \
+            --app "$ASC_APP_ID" \
+            --version "$APP_VERSION" \
+            --platform IOS \
+            --if-exists skip
+
+          asc versions attach-build \
+            --app "$ASC_APP_ID" \
+            --version "$APP_VERSION" \
+            --platform IOS \
+            --build-number "$BUILD_NUMBER" \
+            --wait \
+            --timeout 30m
