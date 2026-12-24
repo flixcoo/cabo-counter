@@ -139,7 +139,7 @@ class AboutView extends StatelessWidget {
                       AnimatedIconButton(
                         onPressed: () =>
                             launchUrl(Uri.parse(Constants.GITHUB_LINK)),
-                        icon: AppIcons.brand_github,
+                        icon: AppIcons.brandGithub,
                       ),
                     ],
                   ),

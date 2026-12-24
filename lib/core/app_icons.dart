@@ -11,7 +11,7 @@ abstract class AppIcons {
   static IconData get back =>
       Platform.isIOS ? SFIcons.sf_chevron_left : Icons.chevron_left;
 
-  static const IconData brand_github = IconData(
+  static const IconData brandGithub = IconData(
     0xf09b,
     fontFamily: 'FontAwesomeBrands',
     fontPackage: 'font_awesome_flutter',

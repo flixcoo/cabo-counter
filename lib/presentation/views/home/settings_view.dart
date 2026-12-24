@@ -228,7 +228,7 @@ class _SettingsViewState extends State<SettingsView> {
                 // Report error on GitHub
                 CustomFormRow(
                   prefixText: loc.report_error,
-                  prefixIcon: AppIcons.brand_github,
+                  prefixIcon: AppIcons.brandGithub,
                   onPressed: () =>
                       launchUrl(Uri.parse(Constants.GITHUB_ISSUE_LINK)),
                 ),
