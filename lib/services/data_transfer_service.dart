@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:cabo_counter/core/common.dart';
@@ -11,6 +12,7 @@ import 'package:file_saver/file_saver.dart';
 import 'package:flutter/services.dart';
 import 'package:json_schema/json_schema.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 class DataTransferService {
   /// Writes the game session list to a JSON file and returns it as string.
@@ -40,8 +42,7 @@ class DataTransferService {
       );
       return true;
     } catch (e, stack) {
-      print('[DataTransferService] $e');
-      print(stack);
+      unawaited(Sentry.captureException(e, stackTrace: stack));
       return false;
     }
   }
@@ -102,13 +103,10 @@ class DataTransferService {
       }
 
       return await importGameSessionsToDb(db, importedList);
-    } on FormatException catch (e, stack) {
-      print('[DataTransferService] $e');
-      print(stack);
+    } on FormatException catch (_) {
       return ImportResult(status: ImportStatus.formatError);
     } on Exception catch (e, stack) {
-      print('[DataTransferService] $e');
-      print(stack);
+      unawaited(Sentry.captureException(e, stackTrace: stack));
       return ImportResult(status: ImportStatus.genericError);
     }
   }
@@ -167,8 +165,7 @@ class DataTransferService {
       await db.gameSessionDao.replaceGameSessions(sessions);
       return true;
     } catch (e, stack) {
-      print('[DataTransferService] $e');
-      print(stack);
+      unawaited(Sentry.captureException(e, stackTrace: stack));
       return false;
     }
   }
@@ -226,9 +223,10 @@ class DataTransferService {
       final jsonData = json.decode(jsonString);
       final result = schema.validate(jsonData);
       return result.isValid;
+    } on FormatException catch (_) {
+      return false;
     } catch (e, stack) {
-      print('[DataTransferService] $e');
-      print(stack);
+      unawaited(Sentry.captureException(e, stackTrace: stack));
       return false;
     }
   }
