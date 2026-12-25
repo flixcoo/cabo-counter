@@ -3227,14 +3227,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''',
   );
 
-/// file_saver 0.7.0
+/// file_saver 0.9.1
 const _file_saver = Package(
     name: 'file_saver',
     description: 'Save files from bytes, paths, streams, and URLs across Android, iOS, Web, Windows, macOS, and Linux.',
     homepage: 'https://hassanansari.dev',
     repository: 'https://github.com/incrediblezayed/file_saver',
     authors: [],
-    version: '0.7.0',
+    version: '0.9.1',
     spdxIdentifiers: ['BSD-3-Clause'],
     isMarkdown: false,
     isSdk: false,
@@ -3402,18 +3402,18 @@ const _flutter_localizations = Package(
     devDependencies: [PackageRef('flutter_test')],
   );
 
-/// flutter_rating_bar 4.0.1
+/// flutter_rating_bar 5.0.0
 const _flutter_rating_bar = Package(
     name: 'flutter_rating_bar',
-    description: 'A simple yet fully customizable ratingbar for flutter which also include a rating bar indicator, supporting any fraction of rating.',
-    homepage: 'https://sarbagyastha.com.np',
+    description: 'Star rating bar for Flutter: half and fractional ratings, any icon, shape or widget, Material 3 Expressive morphing shapes, springs and glow, forms.',
+    homepage: 'https://rating.sarbagyastha.com.np/',
     repository: 'https://github.com/sarbagyastha/flutter_rating_bar',
     authors: [],
-    version: '4.0.1',
+    version: '5.0.0',
     spdxIdentifiers: ['MIT'],
     isMarkdown: false,
     isSdk: false,
-    dependencies: [PackageRef('flutter')],
+    dependencies: [PackageRef('flutter'), PackageRef('material_ui')],
     devDependencies: [PackageRef('flutter_test')],
     license: '''The MIT License (MIT)
 
@@ -6655,17 +6655,17 @@ const _quiver = Package(
    limitations under the License.''',
   );
 
-/// rate_my_app 2.4.2
+/// rate_my_app 3.0.0
 const _rate_my_app = Package(
     name: 'rate_my_app',
     description: 'Allows to kindly ask users to rate your app if custom conditions are met (eg. install time, number of launches, etc...).',
     homepage: 'https://github.com/Skyost/RateMyApp',
     authors: [],
-    version: '2.4.2',
+    version: '3.0.0',
     spdxIdentifiers: ['MIT'],
     isMarkdown: false,
     isSdk: false,
-    dependencies: [PackageRef('shared_preferences'), PackageRef('flutter_rating_bar'), PackageRef('flutter')],
+    dependencies: [PackageRef('shared_preferences'), PackageRef('flutter_rating_bar'), PackageRef('flutter'), PackageRef('material_ui')],
     devDependencies: [PackageRef('flutter_lints')],
     license: '''MIT License
 
@@ -41240,13 +41240,13 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// xml 7.2.0
+/// xml 7.4.0
 const _xml = Package(
     name: 'xml',
     description: 'Full-featured XML for Dart — DOM parsing, SAX streaming, XPath 3.1 querying, and a fluent builder API.',
     repository: 'https://github.com/renggli/dart-xml',
     authors: [],
-    version: '7.2.0',
+    version: '7.4.0',
     spdxIdentifiers: ['MIT'],
     isMarkdown: false,
     isSdk: false,
@@ -41350,12 +41350,12 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// cabo_counter 1.1.9+1372
+/// cabo_counter 1.1.9+1373
 const _cabo_counter = Package(
     name: 'cabo_counter',
     description: 'Mobile app for the card game Cabo',
     authors: [],
-    version: '1.1.9+1372',
+    version: '1.1.9+1373',
     spdxIdentifiers: ['LGPL-3.0'],
     isMarkdown: false,
     isSdk: false,
