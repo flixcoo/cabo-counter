@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 
@@ -155,6 +157,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get end_of_game_title => 'End of Game';
 
   @override
+  String get error_feedback_action => 'Report';
+
+  @override
+  String get error_feedback_contact => 'Contact';
+
+  @override
+  String get error_feedback_description =>
+      'If you\'ve found a bug, you can report it here. A detailed description of the bug helps us reproduce it ourselves. If you\'d like, you can leave your contact information so we can reach out to you again if we have any further questions.';
+
+  @override
+  String get error_feedback_email => 'Email';
+
+  @override
+  String get error_feedback_email_hint => 'name@example.com';
+
+  @override
+  String get error_feedback_email_invalid =>
+      'Please enter a valid email address.';
+
+  @override
+  String get error_feedback_message => 'What happened?';
+
+  @override
+  String get error_feedback_message_hint =>
+      'e.g. I was about to enter a round when …';
+
+  @override
+  String get error_feedback_name_hint => 'Your name';
+
+  @override
+  String get error_feedback_optional => 'Optional';
+
+  @override
+  String get error_feedback_send => 'Send feedback';
+
+  @override
+  String get error_feedback_send_failed =>
+      'Your feedback couldn\'t be sent. Please try again.';
+
+  @override
+  String get error_feedback_snackbar => 'An error occurred.';
+
+  @override
+  String get error_feedback_thanks => 'Thanks for your feedback!';
+
+  @override
+  String get error_feedback_title => 'Report a bug';
+
+  @override
   String get export_data => 'Export Data';
 
   @override
@@ -165,6 +216,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get export_game => 'Export Game';
+
+  @override
+  String get feedback_and_contact => 'Feedback & Contact';
+
+  @override
+  String get feedback_description =>
+      'Share your ideas, wishes or problems with us. If you like, leave your contact details in case we have questions.';
+
+  @override
+  String get feedback_message => 'Your Feedback';
+
+  @override
+  String get feedback_message_hint => 'e.g. I would love to see …';
 
   @override
   String get filter => 'Filter';
@@ -186,6 +250,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get games => 'Games';
+
+  @override
+  String get give_feedback => 'Give Feedback';
 
   @override
   String get haptic_feedback => 'Haptic Feedback';
@@ -288,7 +355,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Longest uninterrupted streak of won rounds';
 
   @override
-  String get mail_developer => 'E-Mail the Developer';
+  String get mail_developer => 'Contact the Developer';
 
   @override
   String get mode => 'Mode';
@@ -395,7 +462,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cabo penalties received throughout the game';
 
   @override
-  String get report_error => 'Report a bug';
+  String get report_error => 'Report a Bug on GitHub';
 
   @override
   String get reset => 'Reset';

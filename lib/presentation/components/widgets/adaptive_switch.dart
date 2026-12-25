@@ -17,12 +17,10 @@ class AdaptiveSwitch extends StatefulWidget {
 
 class _AdaptiveSwitchState extends State<AdaptiveSwitch> {
   @override
-  Widget build(BuildContext context) {
-    return Switch.adaptive(
-      activeTrackColor: CustomTheme.primaryColor,
-      inactiveThumbColor: Colors.white,
-      value: widget.value,
-      onChanged: widget.onChanged,
-    );
-  }
+  Widget build(BuildContext context) => Switch.adaptive(
+    activeTrackColor: CustomTheme.primaryColor,
+    inactiveThumbColor: Colors.white,
+    value: widget.value,
+    onChanged: widget.onChanged,
+  );
 }

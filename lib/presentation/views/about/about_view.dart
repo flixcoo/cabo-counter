@@ -1,7 +1,7 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/core/constants.dart';
-import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/widgets/buttons/animated_icon_button.dart';
 import 'package:cabo_counter/presentation/components/widgets/grouped_lists/custom_form_row.dart';
@@ -27,7 +27,6 @@ class AboutView extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             spacing: 16,
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Column(
                 children: [
@@ -66,8 +65,7 @@ class AboutView extends StatelessWidget {
                   CustomFormRow(
                     prefixText: loc.support_me,
                     prefixIcon: AppIcons.support,
-                    onPressed: () =>
-                        launchUrl(Uri.parse(Constants.DONATE_LINK)),
+                    onPressed: () => launchUrl(Uri.parse(Constants.donateLink)),
                   ),
 
                   // Licenses
@@ -76,7 +74,10 @@ class AboutView extends StatelessWidget {
                     prefixIcon: AppIcons.license,
                     onPressed: () => Navigator.push(
                       context,
-                      adaptivePageRoute(builder: (_) => const LicenseView()),
+                      adaptivePageRoute(
+                        settings: const RouteSettings(name: AppRoutes.licenses),
+                        builder: (_) => const LicenseView(),
+                      ),
                     ),
                   ),
 
@@ -86,7 +87,7 @@ class AboutView extends StatelessWidget {
                     prefixIcon: AppIcons.privacy,
                     onPressed: () => launchUrl(
                       Uri.parse(
-                        '${Constants.PRIVACY_POLICY_LINK}?lang=${loc.localeName}',
+                        '${Constants.privacyPolicyLink}?lang=${loc.localeName}',
                       ),
                     ),
                   ),
@@ -97,7 +98,7 @@ class AboutView extends StatelessWidget {
                     prefixIcon: AppIcons.legal,
                     onPressed: () => launchUrl(
                       Uri.parse(
-                        '${Constants.LEGAL_LINK}?lang=${loc.localeName}',
+                        '${Constants.legalLink}?lang=${loc.localeName}',
                       ),
                     ),
                   ),
@@ -117,25 +118,23 @@ class AboutView extends StatelessWidget {
                       // Website
                       AnimatedIconButton(
                         onPressed: () =>
-                            launchUrl(Uri.parse(Constants.WEBSITE_LINK)),
+                            launchUrl(Uri.parse(Constants.websiteLink)),
                         icon: AppIcons.website,
-                        color: CustomTheme.primaryColor,
                       ),
 
                       // Contact
                       AnimatedIconButton(
                         onPressed: () => launchUrl(
-                          Uri.parse('mailto:${Constants.CONTACT_EMAIL}'),
+                          Uri.parse('mailto:${Constants.contactEmail}'),
                         ),
                         icon: AppIcons.e_mail,
-                        color: CustomTheme.primaryColor,
                       ),
 
                       // Github
                       AnimatedIconButton(
                         onPressed: () =>
-                            launchUrl(Uri.parse(Constants.GITHUB_LINK)),
-                        icon: AppIcons.brand_github,
+                            launchUrl(Uri.parse(Constants.githubLink)),
+                        icon: AppIcons.brandGithub,
                       ),
                     ],
                   ),

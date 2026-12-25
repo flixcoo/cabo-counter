@@ -105,4 +105,12 @@ class CustomTheme {
   static const TextTheme textTheme = TextTheme(
     bodyMedium: TextStyle(fontSize: 16),
   );
+
+  static final snackBarTheme = SnackBarThemeData(
+    behavior: SnackBarBehavior.floating,
+    backgroundColor: buttonBackgroundColor,
+    contentTextStyle: const TextStyle(color: textColor, fontSize: 16),
+    actionTextColor: primaryColor,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+  );
 }

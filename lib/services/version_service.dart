@@ -11,9 +11,7 @@ class VersionService {
     _buildNumber = packageInfo.buildNumber;
   }
 
-  static String getVersionNumber() {
-    return _version;
-  }
+  static String getVersionNumber() => _version;
 
   static String getVersion() {
     if (_version == '-.-.-') {
@@ -22,11 +20,7 @@ class VersionService {
     return '${Constants.appDevPhase} $_version';
   }
 
-  static String getBuildNumber() {
-    return _buildNumber;
-  }
+  static String getBuildNumber() => _buildNumber;
 
-  static String getVersionWithBuild() {
-    return '$_version ($_buildNumber)';
-  }
+  static String getVersionWithBuild() => '$_version ($_buildNumber)';
 }

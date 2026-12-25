@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:cabo_counter/core/app_icons.dart';
@@ -106,9 +107,11 @@ class _RoundViewState extends State<RoundView> {
             onPressed: () async {
               if (await showKamikazeSheet(context)) {
                 if (!context.mounted) return;
-                endOfRoundNavigation(
-                  context: context,
-                  navigateToNextRound: true,
+                unawaited(
+                  endOfRoundNavigation(
+                    context: context,
+                    navigateToNextRound: true,
+                  ),
                 );
               }
             },
@@ -122,7 +125,6 @@ class _RoundViewState extends State<RoundView> {
               padding: EdgeInsets.only(bottom: 20 + bottomInset, top: 40),
               child: SafeArea(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     // Round number
                     Padding(
@@ -252,7 +254,6 @@ class _RoundViewState extends State<RoundView> {
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Row(
                 spacing: 10,
-                mainAxisSize: MainAxisSize.max,
                 children: [
                   Expanded(
                     child: AnimtedTextButton(
@@ -433,7 +434,7 @@ class _RoundViewState extends State<RoundView> {
   /// Checks if any of the text fields for the players points are empty.
   /// Returns true if any of the text fields is empty, false otherwise.
   bool areTextFieldsEmpty() {
-    for (TextEditingController t in scoreControllerList) {
+    for (final TextEditingController t in scoreControllerList) {
       if (t.text.isEmpty) {
         return true;
       }
@@ -454,7 +455,7 @@ class _RoundViewState extends State<RoundView> {
       );
     } else {
       List<int> roundScores = [];
-      for (TextEditingController c in scoreControllerList) {
+      for (final TextEditingController c in scoreControllerList) {
         if (c.text.isNotEmpty) roundScores.add(int.parse(c.text));
       }
       widget.gameSession.calculateScoredPoints(

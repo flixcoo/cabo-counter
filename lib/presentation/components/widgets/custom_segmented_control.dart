@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// A themed rebuild of Cupertino's segmented control.
 ///
-/// The whole control is painted in [borderColor]; the individual segments are
-/// laid on top with a [spacing] gap between them, so the transitions between
+/// The whole control is painted in the border color; the individual segments are
+/// laid on top with a small gap between them, so the transitions between
 /// segments are completely filled with color.
 class CustomSegmentedControl<T extends Object> extends StatelessWidget {
   CustomSegmentedControl({

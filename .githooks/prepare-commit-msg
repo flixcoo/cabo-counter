@@ -1,0 +1,45 @@
+#!/bin/sh
+# Adds "Refs: #<issue>" to the commit message footer, taken from the branch name
+# (e.g. feature/123-new-thing -> Refs: #123).
+
+msg_file="$1"
+source="$2"
+
+# Skip merges, squashes and amends/reused messages (-c/-C/--amend)
+case "$source" in
+  merge|squash|commit) exit 0 ;;
+esac
+
+# Skip cherry-picks: the commit keeps the issue reference of its original branch
+git rev-parse --verify --quiet CHERRY_PICK_HEAD >/dev/null && exit 0
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null) || exit 0
+
+# Issue number: digits at the start of the last path segment, e.g. ".../123-foo"
+issue=$(printf '%s' "${branch##*/}" | sed -nE 's/^([0-9]+)([-_].*)?$/\1/p')
+[ -n "$issue" ] || exit 0
+
+trailer="Refs: #$issue"
+
+if [ "$GIT_EDITOR" = ":" ]; then
+  # No editor (-m/-F): git keeps lines starting with "#", so they are content.
+  # Use a comment character that does not occur in messages.
+  comment_char=$(printf '\001')
+  content=$(cat "$msg_file")
+  set -- -c core.commentChar="$comment_char"
+else
+  # Ignore the diff below the scissors line (commit -v) and git's comments
+  content=$(sed '/^. -* >8 -*$/,$d' "$msg_file" | git stripspace --strip-comments)
+  set --
+fi
+
+# Message already references this issue
+printf '%s\n' "$content" | grep -Eq "#$issue([^0-9]|$)" && exit 0
+
+if [ -z "$content" ]; then
+  # Empty message (editor opens): keep line 1 free for the subject
+  tmp="$msg_file.tmp"
+  { printf '\n\n%s\n' "$trailer"; cat "$msg_file"; } > "$tmp" && mv "$tmp" "$msg_file"
+else
+  git "$@" interpret-trailers --in-place --no-divider --trailer "$trailer" "$msg_file"
+fi
