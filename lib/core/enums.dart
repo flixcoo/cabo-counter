@@ -49,5 +49,5 @@ enum ImportStatus {
   genericError,
 }
 
-/// Visual style of a [CustomPopupAction].
+/// Visual style of a CustomPopupAction.
 enum CustomPopupActionStyle { primary, secondary }

@@ -85,10 +85,10 @@ class _CreateGameViewState extends State<CreateGameView> {
   @override
   void dispose() {
     titleController.dispose();
-    for (var controller in playerNameControllers) {
+    for (final controller in playerNameControllers) {
       controller.dispose();
     }
-    for (var focusnode in playerNameFocusNodes) {
+    for (final focusnode in playerNameFocusNodes) {
       focusnode.dispose();
     }
 
@@ -122,7 +122,6 @@ class _CreateGameViewState extends State<CreateGameView> {
                     bottom: MediaQuery.of(context).viewInsets.bottom,
                   ),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 10),
@@ -218,144 +217,137 @@ class _CreateGameViewState extends State<CreateGameView> {
                             }
                           });
                         },
-                        itemBuilder: (context, index) {
-                          return Padding(
-                            key: ValueKey(index),
-                            padding: const EdgeInsets.symmetric(vertical: 5.0),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: CustomTheme.tileColor,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              child: Row(
-                                spacing: 4,
-                                children: [
-                                  // Remove button
-                                  AnimatedIconButton(
-                                    icon: AppIcons.remove_player,
-                                    color: CustomTheme.red,
-                                    onPressed: () =>
-                                        removePlayerTextfield(index),
-                                  ),
-
-                                  // Name field
-                                  Expanded(
-                                    child: TextField(
-                                      controller: playerNameControllers[index],
-                                      focusNode: playerNameFocusNodes[index],
-                                      maxLength: 12,
-                                      style: const TextStyle(
-                                        color: CustomTheme.textColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                      cursorColor: CustomTheme.primaryColor,
-                                      decoration: InputDecoration(
-                                        isCollapsed: true,
-                                        hint: Text(
-                                          '${loc.player} ${index + 1}',
-                                          style: TextStyle(
-                                            color: CustomTheme.hintTextColor,
-                                          ),
-                                        ),
-                                        counterText: '',
-                                        border: InputBorder.none,
-                                      ),
-                                      textInputAction:
-                                          index + 1 <
-                                              playerNameControllers.length
-                                          ? TextInputAction.next
-                                          : TextInputAction.done,
-                                      onSubmitted: (_) {
-                                        if (index + 1 <
-                                            playerNameFocusNodes.length) {
-                                          final nextNode =
-                                              playerNameFocusNodes[index + 1];
-                                          nextNode.requestFocus();
-                                          WidgetsBinding.instance
-                                              .addPostFrameCallback((_) {
-                                                final nextContext =
-                                                    nextNode.context;
-                                                if (nextContext != null) {
-                                                  Scrollable.ensureVisible(
-                                                    nextContext,
-                                                    alignment: 0.5,
-                                                    duration: const Duration(
-                                                      milliseconds: 200,
-                                                    ),
-                                                    curve: Curves.easeInOut,
-                                                  );
-                                                }
-                                              });
-                                        } else {
-                                          FocusScope.of(context).unfocus();
-                                        }
-                                      },
-                                    ),
-                                  ),
-
-                                  // Drag handle
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 6.0,
-                                    ),
-                                    child: ReorderableDragStartListener(
-                                      index: index,
-                                      child: AppIcon(
-                                        AppIcons.drag,
-                                        color: CustomTheme.subtitleColor,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                        itemBuilder: (context, index) => Padding(
+                          key: ValueKey(index),
+                          padding: const EdgeInsets.symmetric(vertical: 5.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: CustomTheme.tileColor,
+                              borderRadius: BorderRadius.circular(14),
                             ),
-                          );
-                        },
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Row(
+                              spacing: 4,
+                              children: [
+                                // Remove button
+                                AnimatedIconButton(
+                                  icon: AppIcons.remove_player,
+                                  color: CustomTheme.red,
+                                  onPressed: () => removePlayerTextfield(index),
+                                ),
+
+                                // Name field
+                                Expanded(
+                                  child: TextField(
+                                    controller: playerNameControllers[index],
+                                    focusNode: playerNameFocusNodes[index],
+                                    maxLength: 12,
+                                    style: const TextStyle(
+                                      color: CustomTheme.textColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    cursorColor: CustomTheme.primaryColor,
+                                    decoration: InputDecoration(
+                                      isCollapsed: true,
+                                      hint: Text(
+                                        '${loc.player} ${index + 1}',
+                                        style: TextStyle(
+                                          color: CustomTheme.hintTextColor,
+                                        ),
+                                      ),
+                                      counterText: '',
+                                      border: InputBorder.none,
+                                    ),
+                                    textInputAction:
+                                        index + 1 < playerNameControllers.length
+                                        ? TextInputAction.next
+                                        : TextInputAction.done,
+                                    onSubmitted: (_) {
+                                      if (index + 1 <
+                                          playerNameFocusNodes.length) {
+                                        final nextNode =
+                                            playerNameFocusNodes[index + 1];
+                                        nextNode.requestFocus();
+                                        WidgetsBinding.instance
+                                            .addPostFrameCallback((_) {
+                                              final nextContext =
+                                                  nextNode.context;
+                                              if (nextContext != null) {
+                                                Scrollable.ensureVisible(
+                                                  nextContext,
+                                                  alignment: 0.5,
+                                                  duration: const Duration(
+                                                    milliseconds: 200,
+                                                  ),
+                                                  curve: Curves.easeInOut,
+                                                );
+                                              }
+                                            });
+                                      } else {
+                                        FocusScope.of(context).unfocus();
+                                      }
+                                    },
+                                  ),
+                                ),
+
+                                // Drag handle
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6.0,
+                                  ),
+                                  child: ReorderableDragStartListener(
+                                    index: index,
+                                    child: AppIcon(
+                                      AppIcons.drag,
+                                      color: CustomTheme.subtitleColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                         proxyDecorator:
                             (
                               Widget child,
                               int index,
                               Animation<double> animation,
-                            ) {
-                              return AnimatedBuilder(
-                                animation: animation,
-                                builder: (context, _) {
-                                  final overlayOpacity = 0.08 * animation.value;
-                                  return Material(
-                                    color: Colors.transparent,
-                                    elevation: 6.0,
-                                    shadowColor: Colors.black,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                    ),
-                                    child: Stack(
-                                      children: [
-                                        child,
-                                        Positioned.fill(
-                                          child: IgnorePointer(
-                                            child: Container(
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                    vertical: 5.0,
-                                                  ),
-                                              decoration: BoxDecoration(
-                                                color: Colors.white.withValues(
-                                                  alpha: overlayOpacity,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(14),
+                            ) => AnimatedBuilder(
+                              animation: animation,
+                              builder: (context, _) {
+                                final overlayOpacity = 0.08 * animation.value;
+                                return Material(
+                                  color: Colors.transparent,
+                                  elevation: 6.0,
+                                  shadowColor: Colors.black,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Stack(
+                                    children: [
+                                      child,
+                                      Positioned.fill(
+                                        child: IgnorePointer(
+                                          child: Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              vertical: 5.0,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.white.withValues(
+                                                alpha: overlayOpacity,
                                               ),
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
                                             ),
                                           ),
                                         ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              );
-                            },
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
                       ),
                       hasReachedMaxPlayers
                           ? const SizedBox(width: double.infinity)
@@ -457,7 +449,7 @@ class _CreateGameViewState extends State<CreateGameView> {
 
     // Collect player names from the text controllers.
     List<String> playerNames = [];
-    for (var controller in playerNameControllers) {
+    for (final controller in playerNameControllers) {
       playerNames.add(controller.text.trim());
     }
 

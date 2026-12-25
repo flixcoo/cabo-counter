@@ -5,7 +5,7 @@ import 'package:cabo_counter/presentation/components/widgets/app_icon.dart';
 import 'package:cabo_counter/presentation/components/widgets/buttons/opacity_button.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
-/// A placeholder for the [MainMenuView] when the filter does not return any games
+/// A placeholder for the HomeView when the filter does not return any games
 class EmptyFilterPlaceholder extends StatelessWidget {
   final void Function() toggleShowOnlyActiveGames;
 
@@ -39,7 +39,7 @@ class EmptyFilterPlaceholder extends StatelessWidget {
           ),
         ),
         OpacityButton.text(
-          onPressed: () => toggleShowOnlyActiveGames(),
+          onPressed: toggleShowOnlyActiveGames,
           text: loc.empty_filter_button,
         ),
       ],

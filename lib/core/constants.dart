@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 
 /// A utility class that holds constant values and configuration settings
@@ -13,26 +12,26 @@ class Constants {
 
   /// Links to various social media profiles and resources related to the app.
   /// URL to my Instagram profile
-  static const String WEBSITE_LINK = 'https://felixkirchner.de';
+  static const String websiteLink = 'https://felixkirchner.de';
 
   /// URL to my GitHub profile
-  static const String GITHUB_LINK = 'https://github.felixkirchner.de';
+  static const String githubLink = 'https://github.felixkirchner.de';
 
   /// URL to the GitHub issues page for reporting bugs or requesting features.
-  static const String GITHUB_ISSUE_LINK =
+  static const String githubIssueLink =
       'https://github.com/flixcoo/cabo-counter/issues';
 
   /// Official email address for user inquiries and support.
-  static const String CONTACT_EMAIL = 'cabocounter@felixkirchner.de';
+  static const String contactEmail = 'cabocounter@felixkirchner.de';
 
   /// URL to the app's privacy policy page.
-  static const String PRIVACY_POLICY_LINK = 'https://cabocounter.app/privacy';
+  static const String privacyPolicyLink = 'https://cabocounter.app/privacy';
 
   /// URL to the app's imprint page, containing legal information.
-  static const String LEGAL_LINK = 'https://cabocounter.app/legal';
+  static const String legalLink = 'https://cabocounter.app/legal';
 
   /// URL to my PayPal donation page for users who wish to support the app.
-  static const String DONATE_LINK = 'https://www.paypal.me/flixcoo';
+  static const String donateLink = 'https://www.paypal.me/flixcoo';
 
   /// Instance of [RateMyApp] configured to prompt users for app store ratings.
   static RateMyApp rateMyApp = RateMyApp(
@@ -44,23 +43,11 @@ class Constants {
   );
 
   /// Delay in milliseconds before a pop-up appears.
-  static const int POP_UP_DELAY = 300;
+  static const int popUpDelay = 300;
 
   /// Delay in milliseconds before the round view appears after the previous one is closed.
-  static const int ROUND_VIEW_DELAY = 600;
-
-  /// Duration in milliseconds for the fade-in animation of texts.
-  static const int FADE_IN_DURATION = 300;
-
-  /// Duration in milliseconds for the keyboard to fully disappear.
-  static const int KEYBOARD_DELAY = 300;
+  static const int roundViewDelay = 600;
 
   /// Minimum duration in milliseconds that the skeleton screen should be displayed.
-  static const int MINIMUM_SKELETON_SCREEN_DURATION = 500;
-
-  /// Size of the icons used on the buttons in the nav bar.
-  static const double NAVBAR_ICON_SIZE = 28.0;
-
-  /// Standard divider widget for material bottom sheets.
-  static const Widget BOTTOM_SHEET_DIVIDER = Divider(indent: 10, endIndent: 10);
+  static const int minimumSkeletonScreenDuration = 500;
 }

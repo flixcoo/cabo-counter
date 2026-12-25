@@ -193,7 +193,7 @@ class GameSessionController extends ChangeNotifier {
     /// List of the updates for every player score
     List<int> scoreUpdates = [...roundScores];
 
-    for (int i in winnerIndex) {
+    for (final int i in winnerIndex) {
       scoreUpdates[i] = 0;
     }
     if (loserIndex != null) {
@@ -266,7 +266,7 @@ class GameSessionController extends ChangeNotifier {
   /// Afterwards it checks if any player has exceeded the point limit. If so,
   /// it sets isGameFinished to true.
   /// It returns a list of player indices who reached the point limit
-  /// (bonus players) in the current round for the [RoundView] to show a popup.
+  /// (bonus players) in the current round for the RoundView to show a popup.
   List<int> updatePoints() {
     List<int> bonusPlayers = [];
     _sumPoints();

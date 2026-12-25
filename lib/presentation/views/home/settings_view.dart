@@ -68,7 +68,6 @@ class _SettingsViewState extends State<SettingsView> {
         padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         child: Column(
           spacing: 10,
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Column(
@@ -81,7 +80,7 @@ class _SettingsViewState extends State<SettingsView> {
                     // Cabo penalty
                     CustomFormRow(
                       prefixText: loc.cabo_penalty,
-                      prefixIcon: AppIcons.cabo_penalty,
+                      prefixIcon: AppIcons.cabo_penalty_outlined,
                       showChevron: false,
                       suffixWidget: CustomStepper(
                         key: stepperKey1,
@@ -100,7 +99,7 @@ class _SettingsViewState extends State<SettingsView> {
                     // Point limit
                     CustomFormRow(
                       prefixText: loc.point_limit,
-                      prefixIcon: AppIcons.point_limit,
+                      prefixIcon: AppIcons.point_limit_outlined,
                       showChevron: false,
                       suffixWidget: CustomStepper(
                         key: stepperKey2,
@@ -140,7 +139,7 @@ class _SettingsViewState extends State<SettingsView> {
                         setState(() {
                           defaultMode = selectedMode ?? GameMode.none;
                         });
-                        ConfigService.setGameMode(defaultMode);
+                        await ConfigService.setGameMode(defaultMode);
                       },
                     ),
 
@@ -151,7 +150,7 @@ class _SettingsViewState extends State<SettingsView> {
                       onPressed: () => toggleShuffler(!rotateShuffler),
                       suffixWidget: AdaptiveSwitch(
                         value: rotateShuffler,
-                        onChanged: (bool value) => toggleShuffler(value),
+                        onChanged: toggleShuffler,
                       ),
                       showChevron: false,
                     ),
@@ -165,7 +164,7 @@ class _SettingsViewState extends State<SettingsView> {
                     CustomFormRow(
                       prefixText: loc.reset_to_default,
                       prefixIcon: AppIcons.reset,
-                      onPressed: () => showResetConfirmPopup(),
+                      onPressed: showResetConfirmPopup,
                     ),
                   ],
                 ),
@@ -199,9 +198,9 @@ class _SettingsViewState extends State<SettingsView> {
                 // Delete data
                 CustomFormRow(
                   prefixText: loc.delete_data,
-                  prefixIcon: AppIcons.delete,
+                  prefixIcon: AppIcons.delete_outlined,
                   showChevron: false,
-                  onPressed: () => showDeleteAllGamesPopup(),
+                  onPressed: showDeleteAllGamesPopup,
                 ),
               ],
             ),
@@ -214,23 +213,23 @@ class _SettingsViewState extends State<SettingsView> {
                 CustomFormRow(
                   prefixText: loc.give_feedback,
                   prefixIcon: AppIcons.give_feedback,
-                  onPressed: () => ErrorFeedbackService.openForm(),
+                  onPressed: ErrorFeedbackService.openForm,
                 ),
 
                 // Mail developer
                 CustomFormRow(
                   prefixText: loc.mail_developer,
-                  prefixIcon: AppIcons.e_mail,
+                  prefixIcon: AppIcons.e_mail_outlined,
                   onPressed: () =>
-                      launchUrl(Uri.parse('mailto:${Constants.CONTACT_EMAIL}')),
+                      launchUrl(Uri.parse('mailto:${Constants.contactEmail}')),
                 ),
 
                 // Report error on GitHub
                 CustomFormRow(
                   prefixText: loc.report_error,
-                  prefixIcon: AppIcons.brand_github,
+                  prefixIcon: AppIcons.brandGithub,
                   onPressed: () =>
-                      launchUrl(Uri.parse(Constants.GITHUB_ISSUE_LINK)),
+                      launchUrl(Uri.parse(Constants.githubIssueLink)),
                 ),
               ],
             ),
@@ -247,7 +246,7 @@ class _SettingsViewState extends State<SettingsView> {
                   onPressed: () => toggleVibrations(!enableVibrations),
                   suffixWidget: AdaptiveSwitch(
                     value: enableVibrations,
-                    onChanged: (bool value) => toggleVibrations(value),
+                    onChanged: toggleVibrations,
                   ),
                 ),
 
@@ -267,7 +266,6 @@ class _SettingsViewState extends State<SettingsView> {
                 CustomFormRow(
                   prefixText: loc.build,
                   prefixIcon: AppIcons.number,
-                  onPressed: null,
                   suffixWidget: Text(
                     VersionService.getBuildNumber(),
                     style: const TextStyle(color: CustomTheme.primaryColor),
@@ -290,7 +288,6 @@ class _SettingsViewState extends State<SettingsView> {
     final db = Provider.of<AppDatabase>(context, listen: false);
     final dialogActions = [
       CustomPopupAction<void>(
-        style: CustomPopupActionStyle.primary,
         isDestructive: true,
         onPressed: () async {
           await db.gameSessionDao.deleteAllGames();
@@ -383,8 +380,6 @@ class _SettingsViewState extends State<SettingsView> {
                 ),
               ),
               Column(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final game in result.duplicates.take(
@@ -476,7 +471,6 @@ class _SettingsViewState extends State<SettingsView> {
     final loc = AppLocalizations.of(context);
     final dialogActions = [
       CustomPopupAction<void>(
-        style: CustomPopupActionStyle.primary,
         label: loc.reset,
         onPressed: () {
           ConfigService.resetUserConfig();
@@ -484,6 +478,7 @@ class _SettingsViewState extends State<SettingsView> {
             stepperKey1 = UniqueKey();
             stepperKey2 = UniqueKey();
             defaultMode = ConfigService.getGameMode();
+            pointLimit = ConfigService.getPointLimit();
             rotateShuffler = ConfigService.getRotateShuffler();
           });
         },

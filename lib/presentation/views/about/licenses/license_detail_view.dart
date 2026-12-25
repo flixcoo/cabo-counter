@@ -29,7 +29,6 @@ class LicenseDetailView extends StatelessWidget {
         child: SizedBox(
           width: double.infinity,
           child: Column(
-            mainAxisSize: MainAxisSize.max,
             spacing: 10,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -125,7 +124,6 @@ class LicenseDetailView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
                   spacing: 10,
                   children: [
                     // Description

@@ -125,7 +125,7 @@ class DataTransferService {
     final duplicates = <GameSession>[];
     int identicalAmount = 0;
 
-    for (GameSession session in sessions) {
+    for (final GameSession session in sessions) {
       if (!seenIds.add(session.id)) continue;
       if (!localIds.contains(session.id)) {
         newSessions.add(session);
@@ -180,7 +180,7 @@ class DataTransferService {
   ///   existing player.
   @visibleForTesting
   static bool isValidContent(List<GameSession> sessions) {
-    for (GameSession session in sessions) {
+    for (final GameSession session in sessions) {
       final playerCount = session.players.length;
       bool isPlayerIndex(int index) => index >= 0 && index < playerCount;
 

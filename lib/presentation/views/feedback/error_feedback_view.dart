@@ -240,29 +240,27 @@ class _ErrorFeedbackViewState extends State<ErrorFeedbackView> {
     required List<String> autofillHints,
     FocusNode? focusNode,
     TextInputAction? textInputAction,
-  }) {
-    return SizedBox(
-      height: 30,
-      width: 220,
-      child: TextField(
-        controller: controller,
-        maxLength: maxLength,
-        textAlign: TextAlign.right,
-        focusNode: focusNode,
-        keyboardType: keyboardType,
-        textInputAction: textInputAction,
-        autofillHints: autofillHints,
-        autocorrect: false,
-        style: const TextStyle(color: CustomTheme.textColor),
-        decoration: InputDecoration(
-          counterText: '',
-          border: InputBorder.none,
-          hintText: hint,
-          hintStyle: TextStyle(color: CustomTheme.hintTextColor),
-        ),
+  }) => SizedBox(
+    height: 30,
+    width: 220,
+    child: TextField(
+      controller: controller,
+      maxLength: maxLength,
+      textAlign: TextAlign.right,
+      focusNode: focusNode,
+      keyboardType: keyboardType,
+      textInputAction: textInputAction,
+      autofillHints: autofillHints,
+      autocorrect: false,
+      style: const TextStyle(color: CustomTheme.textColor),
+      decoration: InputDecoration(
+        counterText: '',
+        border: InputBorder.none,
+        hintText: hint,
+        hintStyle: TextStyle(color: CustomTheme.hintTextColor),
       ),
-    );
-  }
+    ),
+  );
 
   Future<void> send() async {
     if (!isEmailValid) {

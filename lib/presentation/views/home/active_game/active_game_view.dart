@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/adaptive_sheet_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
@@ -203,9 +205,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                                         )),
                                 ],
                               ),
-                              onTap: () async {
-                                openRoundView(context, index + 1);
-                              },
+                              onTap: () => openRoundView(context, index + 1),
                             ),
                         ],
                       ),
@@ -279,7 +279,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                               showChevron: true,
                               onTap:
                                   hasGameValues && !gameSession.isGameFinished
-                                  ? () => showEndGameDialog()
+                                  ? showEndGameDialog
                                   : null,
                             ),
                           ActiveGameListTile(
@@ -332,14 +332,16 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                                     widget.gameSession,
                                   );
                               if (!success && context.mounted) {
-                                PopupService.showInfoPopup(
-                                  context: context,
-                                  icon: AppIcons.error,
-                                  iconColor: CustomTheme.red,
-                                  title: AppLocalizations.of(context)
-                                      .export_error_title,
-                                  message: AppLocalizations.of(context)
-                                      .export_error_message,
+                                unawaited(
+                                  PopupService.showInfoPopup(
+                                    context: context,
+                                    icon: AppIcons.error,
+                                    iconColor: CustomTheme.red,
+                                    title: AppLocalizations.of(context)
+                                        .export_error_title,
+                                    message: AppLocalizations.of(context)
+                                        .export_error_message,
+                                  ),
                                 );
                               }
                             },
@@ -354,15 +356,12 @@ class _ActiveGameViewState extends State<ActiveGameView> {
           },
         ),
         Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Center(
               child: ConfettiWidget(
                 blastDirectionality: BlastDirectionality.explosive,
                 particleDrag: 0.07,
                 emissionFrequency: 0.1,
-                numberOfParticles: 10,
                 minBlastForce: 5,
                 maxBlastForce: 20,
                 confettiController: confettiController,
@@ -380,7 +379,6 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     final loc = AppLocalizations.of(context);
 
     final endGameAction = CustomPopupAction<bool>(
-      style: CustomPopupActionStyle.primary,
       isDestructive: true,
       label: loc.end_game,
       returnValue: true,
@@ -408,9 +406,8 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     );
   }
 
-  /// Ends a game session if its in unlimited mode.
-  /// Takes a String [id] as input. It finds the index of the game
-  /// session with the matching ID marks it as finished,
+  /// Ends the current game session if it is in unlimited mode and marks it as
+  /// finished in the database.
   void endGame() {
     if (gameSession.isPointsLimitEnabled) return;
     gameSession.endGame();
@@ -462,7 +459,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   }
 
   /// Returns a text widget representing the placement text based on the given placement number.
-  /// [index] is the index of the player in [players] list,
+  /// [index] is the position of the player in the sorted ranking.
   Text getPlacementTextWidget(int index) {
     int placement = denseRanks[index];
     switch (placement) {
@@ -491,7 +488,6 @@ class _ActiveGameViewState extends State<ActiveGameView> {
           message: loc.delete_game_message(gameSession.title),
           actions: [
             CustomPopupAction(
-              style: CustomPopupActionStyle.primary,
               isDestructive: true,
               label: loc.delete,
               returnValue: true,
@@ -519,12 +515,14 @@ class _ActiveGameViewState extends State<ActiveGameView> {
       Navigator.pop(context);
     } else {
       final loc = AppLocalizations.of(context);
-      PopupService.showInfoPopup(
-        context: context,
-        icon: AppIcons.error,
-        iconColor: CustomTheme.red,
-        title: loc.id_error_title,
-        message: loc.id_error_message,
+      unawaited(
+        PopupService.showInfoPopup(
+          context: context,
+          icon: AppIcons.error,
+          iconColor: CustomTheme.red,
+          title: loc.id_error_title,
+          message: loc.id_error_message,
+        ),
       );
     }
   }
@@ -532,7 +530,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   /// Recursively opens the RoundView for the specified round number.
   /// It starts with the given [roundNumber] and continues to open the next round
   /// until the user navigates back or the round number is invalid.
-  void openRoundView(BuildContext context, int roundNumber) async {
+  Future<void> openRoundView(BuildContext context, int roundNumber) async {
     final int? nextRoundNumber =
         await Navigator.of(context, rootNavigator: true).push(
           adaptiveSheetRoute(
@@ -556,17 +554,17 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     if (nextRoundNumber == -1) return;
 
     if (widget.gameSession.isGameFinished && context.mounted) {
-      playFinishAnimation(context);
+      unawaited(playFinishAnimation(context));
     }
 
     // If the previous round was not the last one
     if (nextRoundNumber != null && nextRoundNumber >= 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await Future.delayed(
-          const Duration(milliseconds: Constants.ROUND_VIEW_DELAY),
+          const Duration(milliseconds: Constants.roundViewDelay),
         );
         if (context.mounted) {
-          openRoundView(context, nextRoundNumber);
+          unawaited(openRoundView(context, nextRoundNumber));
         }
       });
     }
@@ -586,23 +584,25 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     confettiController.play();
     VibrationService.successNotification();
 
-    await Future.delayed(const Duration(milliseconds: Constants.POP_UP_DELAY));
+    await Future.delayed(const Duration(milliseconds: Constants.popUpDelay));
 
     if (context.mounted) {
-      PopupService.showInfoPopup(
-        context: context,
-        icon: AppIcons.trophy,
-        iconColor: CustomTheme.kamikazeColor,
-        title: loc.end_of_game_title,
-        message: loc.end_of_game_message(
-          winnerCount,
-          winnerString,
-          winnerPoints,
+      unawaited(
+        PopupService.showInfoPopup(
+          context: context,
+          icon: AppIcons.trophy,
+          iconColor: CustomTheme.kamikazeColor,
+          title: loc.end_of_game_title,
+          message: loc.end_of_game_message(
+            winnerCount,
+            winnerString,
+            winnerPoints,
+          ),
+          onAfterPop: () {
+            confettiController.stop();
+            RatingService.maybeShowRatingDialog(context);
+          },
         ),
-        onAfterPop: () {
-          confettiController.stop();
-          RatingService.maybeShowRatingDialog(context);
-        },
       );
     }
   }

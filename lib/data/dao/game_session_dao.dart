@@ -163,7 +163,6 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
   /// Deletes all game sessions from the database.
   /// This method removes all entries from the [gameSessionTable].
   /// Returns `true` if any rows were deleted, `false` otherwise.
-  Future<bool> deleteAllGames() async {
-    return (await delete(gameSessionTable).go() > 0);
-  }
+  Future<bool> deleteAllGames() async =>
+      (await delete(gameSessionTable).go() > 0);
 }

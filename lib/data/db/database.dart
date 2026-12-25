@@ -26,12 +26,10 @@ class AppDatabase extends _$AppDatabase {
   @override
   MigrationStrategy get migration => migrationStrategy(this);
 
-  static QueryExecutor _openConnection() {
-    return driftDatabase(
-      name: 'cabo-counter_database',
-      native: const DriftNativeOptions(
-        databaseDirectory: getApplicationSupportDirectory,
-      ),
-    );
-  }
+  static QueryExecutor _openConnection() => driftDatabase(
+    name: 'cabo-counter_database',
+    native: const DriftNativeOptions(
+      databaseDirectory: getApplicationSupportDirectory,
+    ),
+  );
 }

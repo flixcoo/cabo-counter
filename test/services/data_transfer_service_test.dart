@@ -163,7 +163,9 @@ void main() {
       final roundMap = json.decode(
         json.encode(gameSession2.toJson()),
       ) as Map<String, dynamic>;
-      ((roundMap['roundList'] as List)[1]['scores'] as List)[1] = 'not-an-int';
+      final rounds = roundMap['roundList'] as List;
+      final secondRound = rounds[1] as Map<String, dynamic>;
+      (secondRound['scores'] as List)[1] = 'not-an-int';
       result = await DataTransferService.validateJsonSchema(
         json.encode(roundMap),
         false,

@@ -127,13 +127,7 @@ class _HomeViewState extends State<HomeView> {
                 duration: const Duration(milliseconds: 800),
               ),
               enableSwitchAnimation: true,
-              switchAnimationConfig: const SwitchAnimationConfig(
-                duration: Duration(milliseconds: 300),
-                switchInCurve: Curves.linear,
-                switchOutCurve: Curves.linear,
-                transitionBuilder: AnimatedSwitcher.defaultTransitionBuilder,
-                layoutBuilder: AnimatedSwitcher.defaultLayoutBuilder,
-              ),
+              switchAnimationConfig: const SwitchAnimationConfig(),
               child: ListView.builder(
                 padding: EdgeInsets.only(
                   bottom: MediaQuery.paddingOf(context).bottom + 80,
@@ -174,7 +168,7 @@ class _HomeViewState extends State<HomeView> {
                       child: Stack(
                         children: [
                           Positioned.fill(
-                            child: Container(
+                            child: DecoratedBox(
                               decoration: BoxDecoration(
                                 color: Colors.red,
                                 borderRadius: BorderRadius.circular(20),
@@ -194,12 +188,11 @@ class _HomeViewState extends State<HomeView> {
                           Dismissible(
                             key: Key(session.id),
                             direction: DismissDirection.endToStart,
-                            confirmDismiss: (direction) async {
-                              return await showDeleteGamePopup(
-                                context,
-                                session.title,
-                              );
-                            },
+                            confirmDismiss: (direction) async =>
+                                await showDeleteGamePopup(
+                                  context,
+                                  session.title,
+                                ),
                             onDismissed: (direction) {
                               setState(() {
                                 deleteSession(
@@ -287,9 +280,7 @@ class _HomeViewState extends State<HomeView> {
     Future.wait([
       db.gameSessionDao.getAllGameSessions(),
       Future.delayed(
-        const Duration(
-          milliseconds: Constants.MINIMUM_SKELETON_SCREEN_DURATION,
-        ),
+        const Duration(milliseconds: Constants.minimumSkeletonScreenDuration),
       ),
     ]).then((results) {
       final loadedSessions = results[0] as List<GameSession>;
@@ -330,7 +321,6 @@ class _HomeViewState extends State<HomeView> {
           iconColor: CustomTheme.red,
           actions: [
             CustomPopupAction(
-              style: CustomPopupActionStyle.primary,
               returnValue: true,
               isDestructive: true,
               label: loc.delete,
@@ -357,7 +347,8 @@ class _HomeViewState extends State<HomeView> {
         ? sessions.where((game) => !game.isGameFinished).toList()
         : List.from(sessions);
 
-    final compare = sortOption == SortOption.date
+    final int Function(GameSession, GameSession) compare =
+        sortOption == SortOption.date
         ? (a, b) => a.createdAt.compareTo(b.createdAt)
         : (a, b) {
             // Normalize strings for consistent comparison, handling special characters
@@ -372,8 +363,8 @@ class _HomeViewState extends State<HomeView> {
 
     displaySessions.sort(
       sortDirection == SortDirection.ascending
-          ? (GameSession a, GameSession b) => compare(a, b)
-          : (GameSession a, GameSession b) => compare(b, a),
+          ? compare
+          : (a, b) => compare(b, a),
     );
   }
 
@@ -417,8 +408,7 @@ class _HomeViewState extends State<HomeView> {
         Future.delayed(
           const Duration(
             milliseconds:
-                Constants.MINIMUM_SKELETON_SCREEN_DURATION +
-                Constants.POP_UP_DELAY,
+                Constants.minimumSkeletonScreenDuration + Constants.popUpDelay,
           ),
           () {
             if (!context.mounted) return;
@@ -435,23 +425,19 @@ class _HomeViewState extends State<HomeView> {
   }
 
   /// The sorting button shown in the navigation bar.
-  Widget sortingButton() {
-    return AnimatedIconButton(
-      onPressed: () {
-        VibrationService.selectionClick();
-        SortingSheet.show(
-          context,
-          currentSortOption: currentSortOption,
-          currentSortDirection: currentSortDirection,
-          showOnlyActiveGames: showOnlyActiveGames,
-          onOptionChanged: (newSortingOption) =>
-              setSortOption(newSortingOption),
-          onDirectionChanged: (newSortingDirection) =>
-              setSortDirection(newSortingDirection),
-          onFilterChanged: () => toggleShowOnlyActiveGames(),
-        );
-      },
-      icon: AppIcons.sort,
-    );
-  }
+  Widget sortingButton() => AnimatedIconButton(
+    onPressed: () {
+      VibrationService.selectionClick();
+      SortingSheet.show(
+        context,
+        currentSortOption: currentSortOption,
+        currentSortDirection: currentSortDirection,
+        showOnlyActiveGames: showOnlyActiveGames,
+        onOptionChanged: setSortOption,
+        onDirectionChanged: setSortDirection,
+        onFilterChanged: toggleShowOnlyActiveGames,
+      );
+    },
+    icon: AppIcons.sort,
+  );
 }
