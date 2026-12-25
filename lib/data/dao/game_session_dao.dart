@@ -125,7 +125,7 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
   /// last 30 days. Returns a map of player name to frequency.
   Future<Map<String, int>> getPlayerNamesFrequencyFromLast30Days() async {
     final players = db.playerTable;
-    final nameCount = players.name.count();
+    final nameCount = players.name.count(distinct: true);
 
     final lastGameIds = selectOnly(gameSessionTable)
       ..addColumns([gameSessionTable.id])
