@@ -8,7 +8,7 @@ header=$(grep -v '^#' "$msg_file" | head -n 1)
 
 # Allow git-generated messages (merges, reverts, fixup/squash for autosquash)
 case "$header" in
-  "Merge "*|"Revert \""*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+  "Merge "*|"Revert \""*|"Reapply \""*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
 esac
 
 types="feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert"
