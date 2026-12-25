@@ -230,18 +230,10 @@ class _CreateGameViewState extends State<CreateGameView> {
                               spacing: 4,
                               children: [
                                 // Remove button
-                                IgnorePointer(
-                                  ignoring: hasReachedMinPlayers,
-                                  child: AnimatedOpacity(
-                                    duration: const Duration(milliseconds: 200),
-                                    opacity: hasReachedMinPlayers ? 0.4 : 1.0,
-                                    child: AnimatedIconButton(
-                                      icon: AppIcons.remove_player,
-                                      color: CustomTheme.red,
-                                      onPressed: () =>
-                                          removePlayerTextfield(index),
-                                    ),
-                                  ),
+                                AnimatedIconButton(
+                                  icon: AppIcons.remove_player,
+                                  color: CustomTheme.red,
+                                  onPressed: () => removePlayerTextfield(index),
                                 ),
 
                                 // Name field
@@ -420,12 +412,16 @@ class _CreateGameViewState extends State<CreateGameView> {
   }
 
   void removePlayerTextfield(int index) {
-    setState(() {
-      playerNameControllers[index].dispose();
-      playerNameControllers.removeAt(index);
-      playerNameFocusNodes[index].dispose();
-      playerNameFocusNodes.removeAt(index);
-    });
+    if (hasReachedMinPlayers) {
+      playerNameControllers[index].clear();
+    } else {
+      setState(() {
+        playerNameControllers[index].dispose();
+        playerNameControllers.removeAt(index);
+        playerNameFocusNodes[index].dispose();
+        playerNameFocusNodes.removeAt(index);
+      });
+    }
   }
 
   /// Returns a widget that displays the currently selected game mode in the View.
