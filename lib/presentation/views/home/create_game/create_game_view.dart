@@ -52,6 +52,7 @@ class CreateGameView extends StatefulWidget {
 
 class _CreateGameViewState extends State<CreateGameView> {
   bool isLoading = false;
+  bool shouldFocusNewField = false;
 
   List<String> suggestedNames = [];
 
@@ -253,8 +254,10 @@ class _CreateGameViewState extends State<CreateGameView> {
                                                 (name) => PlayerTile(
                                                   key: ValueKey(name),
                                                   name: name,
-                                                  onPressed: () =>
-                                                      addPlayer(name),
+                                                  onPressed: () {
+                                                    shouldFocusNewField = false;
+                                                    addPlayer(name);
+                                                  },
                                                 ),
                                               ),
                                               const SizedBox.shrink(),
@@ -428,7 +431,10 @@ class _CreateGameViewState extends State<CreateGameView> {
                           : Padding(
                               padding: const EdgeInsets.fromLTRB(10, 1, 10, 50),
                               child: AddPlayerButton(
-                                onPressed: addPlayerTextfield,
+                                onPressed: () {
+                                  shouldFocusNewField = true;
+                                  addPlayerTextfield();
+                                },
                               ),
                             ),
                     ],
@@ -497,6 +503,8 @@ class _CreateGameViewState extends State<CreateGameView> {
       );
       playerNameFocusNodes.add(FocusNode());
     });
+
+    if (!shouldFocusNewField) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       playerNameFocusNodes.last.requestFocus();
     });
