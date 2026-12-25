@@ -429,10 +429,10 @@ packages:
     dependency: "direct main"
     description:
       name: file_saver
-      sha256: fdb82a10b134b6bd03c48599268eb4ca04d5424029d73b30733327f4957c4037
+      sha256: dc8d2fa2cf6ee163db8cdd47b09efef9822b476f157dc5a33de6d58b5ebb6a71
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.0"
+    version: "0.9.1"
   fixnum:
     dependency: transitive
     description:
@@ -463,10 +463,10 @@ packages:
     dependency: transitive
     description:
       name: flutter_rating_bar
-      sha256: d2af03469eac832c591a1eba47c91ecc871fe5708e69967073c043b2d775ed93
+      sha256: "93bf337db8458abffd1128012a3680988c0da0df6d60e38c2781a5758272e0fa"
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.1"
+    version: "5.0.0"
   flutter_sficon:
     dependency: "direct main"
     description:
@@ -985,10 +985,10 @@ packages:
     dependency: "direct main"
     description:
       name: rate_my_app
-      sha256: f654bfb6651be16a443bf7fef25d4936871a3589c11658b16baebb6b008331eb
+      sha256: "272417ede416c3a5f21c11f6595d0efff363eb259b5f2df10fca44844516acc4"
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.2"
+    version: "3.0.0"
   recase:
     dependency: transitive
     description:
@@ -1558,10 +1558,10 @@ packages:
     dependency: transitive
     description:
       name: xml
-      sha256: e50aca797a31e0cc84de6fad87088c28adc6ea9f0cc41528c4218024e2253f59
+      sha256: cf6694fa75b6b9c360a29240471fd6395ce4516fec8fc9666fed7ab9918ee32b
       url: "https://pub.dev"
     source: hosted
-    version: "7.2.0"
+    version: "7.4.0"
   yaml:
     dependency: transitive
     description:

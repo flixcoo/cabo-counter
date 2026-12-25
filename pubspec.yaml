@@ -13,7 +13,7 @@ dependencies:
   drift: ^2.35.4
   drift_flutter: ^0.3.1
   file_picker: ^13.3.3
-  file_saver: ^0.7.0
+  file_saver: ^0.9.1
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -27,7 +27,7 @@ dependencies:
   package_info_plus: ^10.2.2
   path_provider: ^2.1.6
   provider: ^6.1.5+1
-  rate_my_app: ^2.4.2
+  rate_my_app: ^3.0.0
   sentry_flutter: ^10.4.0
   share_plus: ^13.3.1
   shared_preferences: ^2.5.6
