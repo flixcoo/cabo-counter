@@ -24,7 +24,6 @@
       }
     }
   },
-  "suggestions": "Suggestions",
   "bonus_points_title": "Bonus-Points!",
   "build": "Build No.",
   "cabo_penalty": "Cabo Penalty",
@@ -214,6 +213,7 @@
   "standard_mode": "Default Mode",
   "statistics": "Statistics",
   "submit": "Submit",
+  "suggestions": "Suggestions",
   "support_me": "Support Me",
   "unlimited": "Unlimited",
   "unlimited_description": "The game continues until you decide to stop playing. The game can be ended manually at any time.",
