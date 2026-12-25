@@ -23,7 +23,6 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:uuid/uuid.dart';
 
 /// A view for creating a new game session in the Cabo Counter app.
@@ -51,7 +50,6 @@ class CreateGameView extends StatefulWidget {
 }
 
 class _CreateGameViewState extends State<CreateGameView> {
-  bool isLoading = false;
   bool shouldFocusNewField = false;
 
   List<String> suggestedNames = [];
@@ -238,31 +236,28 @@ class _CreateGameViewState extends State<CreateGameView> {
                                         ),
                                       ),
                                     ),
-                                    Skeletonizer(
-                                      enabled: isLoading,
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 2,
-                                        ),
-                                        child: SingleChildScrollView(
-                                          scrollDirection: Axis.horizontal,
-                                          child: Row(
-                                            spacing: 10,
-                                            children: [
-                                              const SizedBox.shrink(),
-                                              ...displayedSuggestedNames.map(
-                                                (name) => PlayerTile(
-                                                  key: ValueKey(name),
-                                                  name: name,
-                                                  onPressed: () {
-                                                    shouldFocusNewField = false;
-                                                    addPlayer(name);
-                                                  },
-                                                ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 2,
+                                      ),
+                                      child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(
+                                          spacing: 10,
+                                          children: [
+                                            const SizedBox.shrink(),
+                                            ...displayedSuggestedNames.map(
+                                              (name) => PlayerTile(
+                                                key: ValueKey(name),
+                                                name: name,
+                                                onPressed: () {
+                                                  shouldFocusNewField = false;
+                                                  addPlayer(name);
+                                                },
                                               ),
-                                              const SizedBox.shrink(),
-                                            ],
-                                          ),
+                                            ),
+                                            const SizedBox.shrink(),
+                                          ],
                                         ),
                                       ),
                                     ),
@@ -463,7 +458,6 @@ class _CreateGameViewState extends State<CreateGameView> {
 
   /// Loads the data from the database
   Future<void> loadSuggestedPlayers() async {
-    isLoading = true;
     final db = context.read<AppDatabase>();
     final frequencies = await db.gameSessionDao
         .getPlayerNamesFrequencyFromLast30Days();
@@ -475,7 +469,6 @@ class _CreateGameViewState extends State<CreateGameView> {
 
     if (!mounted) return;
     setState(() => suggestedNames = commonNames);
-    isLoading = false;
   }
 
   void initializeController() {
