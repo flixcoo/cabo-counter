@@ -14,6 +14,7 @@ import 'package:cabo_counter/presentation/components/widgets/buttons/animated_ic
 import 'package:cabo_counter/presentation/components/widgets/buttons/animated_text_button.dart';
 import 'package:cabo_counter/presentation/components/widgets/grouped_lists/active_game_list_set.dart';
 import 'package:cabo_counter/presentation/components/widgets/grouped_lists/active_game_list_tile.dart';
+import 'package:cabo_counter/presentation/components/widgets/tiles/player_tile.dart';
 import 'package:cabo_counter/presentation/views/home/active_game/active_game_view.dart';
 import 'package:cabo_counter/presentation/views/home/create_game/mode_selection_view.dart';
 import 'package:cabo_counter/services/config_service.dart';
@@ -623,69 +624,4 @@ class _CreateGameViewState extends State<CreateGameView> {
 
     return AppLocalizations.of(context).standard_game_title(formattedDate);
   }
-}
-
-class PlayerTile extends StatefulWidget {
-  const PlayerTile({super.key, required this.name, this.onPressed});
-
-  final String name;
-  final VoidCallback? onPressed;
-
-  @override
-  State<PlayerTile> createState() => _PlayerTileState();
-}
-
-class _PlayerTileState extends State<PlayerTile>
-    with SingleTickerProviderStateMixin {
-  late AnimationController animationController;
-  late Animation<double> scaleAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-
-    animationController = AnimationController(
-      duration: const Duration(milliseconds: 50),
-      vsync: this,
-    );
-
-    scaleAnimation = Tween<double>(begin: 1.0, end: 0.9).animate(
-      CurvedAnimation(parent: animationController, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) => ScaleTransition(
-    scale: scaleAnimation,
-    child: GestureDetector(
-      onTapDown: (_) {
-        animationController.forward();
-      },
-      onTapUp: (_) async {
-        await Future.delayed(const Duration(milliseconds: 50));
-        await animationController.reverse();
-        if (mounted) {
-          VibrationService.selectionClick();
-          widget.onPressed!();
-        }
-      },
-      onTapCancel: () {
-        animationController.reverse();
-      },
-      child: Container(
-        padding: const EdgeInsets.only(left: 10, right: 5, bottom: 5, top: 5),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.0),
-          color: CustomTheme.tileColor,
-        ),
-        child: Row(
-          spacing: 4,
-          children: [
-            Text(widget.name),
-            AppIcon(Icons.add, size: 18, color: CustomTheme.hintTextColor),
-          ],
-        ),
-      ),
-    ),
-  );
 }
