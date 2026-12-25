@@ -50,8 +50,6 @@ class CreateGameView extends StatefulWidget {
 }
 
 class _CreateGameViewState extends State<CreateGameView> {
-  bool shouldFocusNewField = false;
-
   List<String> suggestedNames = [];
 
   late GameMode selectedGameMode;
@@ -251,7 +249,6 @@ class _CreateGameViewState extends State<CreateGameView> {
                                                 key: ValueKey(name),
                                                 name: name,
                                                 onPressed: () {
-                                                  shouldFocusNewField = false;
                                                   addPlayer(name);
                                                 },
                                               ),
@@ -426,10 +423,7 @@ class _CreateGameViewState extends State<CreateGameView> {
                           : Padding(
                               padding: const EdgeInsets.fromLTRB(10, 1, 10, 50),
                               child: AddPlayerButton(
-                                onPressed: () {
-                                  shouldFocusNewField = true;
-                                  addPlayerTextfield();
-                                },
+                                onPressed: addPlayerTextfield,
                               ),
                             ),
                     ],
@@ -489,7 +483,7 @@ class _CreateGameViewState extends State<CreateGameView> {
       TextEditingController(text: playerName)
         ..addListener(() => setState(() {}));
 
-  void addPlayerTextfield() {
+  void addPlayerTextfield({bool requestFocus = true}) {
     setState(() {
       playerNameControllers.add(
         TextEditingController()..addListener(() => setState(() {})),
@@ -497,7 +491,7 @@ class _CreateGameViewState extends State<CreateGameView> {
       playerNameFocusNodes.add(FocusNode());
     });
 
-    if (!shouldFocusNewField) return;
+    if (!requestFocus) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       playerNameFocusNodes.last.requestFocus();
     });
@@ -528,7 +522,7 @@ class _CreateGameViewState extends State<CreateGameView> {
     }
     // If not reached max players, add a new controller with the name
     if (!hasReachedMaxPlayers) {
-      addPlayerTextfield();
+      addPlayerTextfield(requestFocus: false);
       playerNameControllers[playerNameControllers.length - 1].text = name;
     }
   }
