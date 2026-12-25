@@ -122,8 +122,7 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
   }
 
   /// Retrieves how often each player name occurred in game sessions of the
-  /// last 30 days. Returns a map of player name to frequency,  ordered by
-  /// descending frequency.
+  /// last 30 days. Returns a map of player name to frequency.
   Future<Map<String, int>> getPlayerNamesFrequencyFromLast30Days() async {
     final players = db.playerTable;
     final nameCount = players.name.count();
@@ -134,14 +133,12 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
         gameSessionTable.createdAt.isBiggerThanValue(
           DateTime.now().subtract(const Duration(days: 30)),
         ),
-      )
-      ..orderBy([OrderingTerm.desc(gameSessionTable.createdAt)]);
+      );
 
     final query = selectOnly(players)
       ..addColumns([players.name, nameCount])
       ..where(players.gameSessionId.isInQuery(lastGameIds))
-      ..groupBy([players.name])
-      ..orderBy([OrderingTerm.desc(nameCount)]);
+      ..groupBy([players.name]);
 
     final rows = await query.get();
     return {
