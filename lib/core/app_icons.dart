@@ -6,6 +6,15 @@ import 'package:material_ui/material_ui.dart';
 
 /// A class that provides platform-specific icons for use in the app.
 abstract class AppIcons {
+  /* News Icons */
+  static IconData get newsSuggestions =>
+      Platform.isIOS ? SFIcons.sf_person_fill_badge_plus : Icons.person_add;
+
+  static IconData get newsFeedback =>
+      Platform.isIOS ? SFIcons.sf_text_bubble_fill : Icons.chat;
+
+  /* Normal icons */
+
   static IconData get add => Platform.isIOS ? SFIcons.sf_plus : Icons.add;
 
   static IconData get back =>
