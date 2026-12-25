@@ -246,6 +246,7 @@ class _CreateGameViewState extends State<CreateGameView> {
                                               const SizedBox.shrink(),
                                               ...displayedSuggestedNames.map(
                                                 (name) => PlayerTile(
+                                                  key: ValueKey(name),
                                                   name: name,
                                                   onPressed: () =>
                                                       addPlayer(name),
