@@ -4,7 +4,7 @@ import 'package:cabo_counter/services/vibration_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PlayerTile extends StatefulWidget {
-  const PlayerTile({super.key, required this.name, this.onPressed});
+  const PlayerTile({super.key, required this.name, required this.onPressed});
 
   final String name;
   final VoidCallback? onPressed;
@@ -42,9 +42,7 @@ class _PlayerTileState extends State<PlayerTile>
   Widget build(BuildContext context) => ScaleTransition(
     scale: scaleAnimation,
     child: GestureDetector(
-      onTapDown: (_) {
-        animationController.forward();
-      },
+      onTapDown: (_) => animationController.forward(),
       onTapUp: (_) async {
         await Future.delayed(const Duration(milliseconds: 50));
 
@@ -55,9 +53,7 @@ class _PlayerTileState extends State<PlayerTile>
         VibrationService.selectionClick();
         widget.onPressed!();
       },
-      onTapCancel: () {
-        animationController.reverse();
-      },
+      onTapCancel: () => animationController.reverse(),
       child: Container(
         padding: const EdgeInsets.only(left: 10, right: 5, bottom: 5, top: 5),
         decoration: BoxDecoration(
