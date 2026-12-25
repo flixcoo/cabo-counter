@@ -461,6 +461,7 @@ class _CreateGameViewState extends State<CreateGameView> {
         .where((name) => frequencies[name]! >= nameThreshhold)
         .toList();
 
+    if (!mounted) return;
     setState(() => suggestedNames = commonNames);
     isLoading = false;
   }
