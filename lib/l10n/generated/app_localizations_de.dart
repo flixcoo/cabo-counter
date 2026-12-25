@@ -52,9 +52,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get suggestions => 'Vorschläge';
-
-  @override
   String get bonus_points_title => 'Bonus-Punkte!';
 
   @override
@@ -533,6 +530,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get submit => 'Bestätigen';
+
+  @override
+  String get suggestions => 'Vorschläge';
 
   @override
   String get support_me => 'Unterstütze mich';

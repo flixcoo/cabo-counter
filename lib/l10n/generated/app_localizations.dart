@@ -149,12 +149,6 @@ abstract class AppLocalizations {
     int bonusPoints,
   );
 
-  /// No description provided for @suggestions.
-  ///
-  /// In de, this message translates to:
-  /// **'Vorschläge'**
-  String get suggestions;
-
   /// No description provided for @bonus_points_title.
   ///
   /// In de, this message translates to:
@@ -968,6 +962,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Bestätigen'**
   String get submit;
+
+  /// No description provided for @suggestions.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschläge'**
+  String get suggestions;
 
   /// No description provided for @support_me.
   ///
