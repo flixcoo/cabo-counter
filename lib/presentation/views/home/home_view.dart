@@ -286,9 +286,7 @@ class _HomeViewState extends State<HomeView> {
     Future.wait([
       db.gameSessionDao.getAllGameSessions(),
       Future.delayed(
-        const Duration(
-          milliseconds: Constants.MINIMUM_SKELETON_SCREEN_DURATION,
-        ),
+        const Duration(milliseconds: Constants.minimumSkeletonScreenDuration),
       ),
     ]).then((results) {
       final loadedSessions = results[0] as List<GameSession>;
@@ -417,8 +415,7 @@ class _HomeViewState extends State<HomeView> {
         Future.delayed(
           const Duration(
             milliseconds:
-                Constants.MINIMUM_SKELETON_SCREEN_DURATION +
-                Constants.POP_UP_DELAY,
+                Constants.minimumSkeletonScreenDuration + Constants.popUpDelay,
           ),
           () {
             if (!context.mounted) return;

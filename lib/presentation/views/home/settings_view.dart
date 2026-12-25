@@ -222,7 +222,7 @@ class _SettingsViewState extends State<SettingsView> {
                   prefixText: loc.mail_developer,
                   prefixIcon: AppIcons.e_mail,
                   onPressed: () =>
-                      launchUrl(Uri.parse('mailto:${Constants.CONTACT_EMAIL}')),
+                      launchUrl(Uri.parse('mailto:${Constants.contactEmail}')),
                 ),
 
                 // Report error on GitHub
@@ -230,7 +230,7 @@ class _SettingsViewState extends State<SettingsView> {
                   prefixText: loc.report_error,
                   prefixIcon: AppIcons.brandGithub,
                   onPressed: () =>
-                      launchUrl(Uri.parse(Constants.GITHUB_ISSUE_LINK)),
+                      launchUrl(Uri.parse(Constants.githubIssueLink)),
                 ),
               ],
             ),

@@ -567,7 +567,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     if (nextRoundNumber != null && nextRoundNumber >= 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await Future.delayed(
-          const Duration(milliseconds: Constants.ROUND_VIEW_DELAY),
+          const Duration(milliseconds: Constants.roundViewDelay),
         );
         if (context.mounted) {
           unawaited(openRoundView(context, nextRoundNumber));
@@ -590,7 +590,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     confettiController.play();
     VibrationService.successNotification();
 
-    await Future.delayed(const Duration(milliseconds: Constants.POP_UP_DELAY));
+    await Future.delayed(const Duration(milliseconds: Constants.popUpDelay));
 
     if (context.mounted) {
       unawaited(

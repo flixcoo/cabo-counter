@@ -15,7 +15,7 @@ class RatingService {
     await Constants.rateMyApp.init();
     if (!Constants.rateMyApp.shouldOpenDialog) return;
 
-    await Future.delayed(const Duration(milliseconds: Constants.POP_UP_DELAY));
+    await Future.delayed(const Duration(milliseconds: Constants.popUpDelay));
 
     if (context.mounted) await _startFeedbackDialogProcess(context);
   }
@@ -29,7 +29,7 @@ class RatingService {
     BadRatingDialogDecision? badRatingDecision;
 
     // so that the bad rating dialog is not shown immediately
-    await Future.delayed(const Duration(milliseconds: Constants.POP_UP_DELAY));
+    await Future.delayed(const Duration(milliseconds: Constants.popUpDelay));
 
     switch (preRatingDecision) {
       case PreRatingDialogDecision.yes:
@@ -57,7 +57,7 @@ class RatingService {
     final emailBody = loc.email_body;
     final emailUri = Uri(
       scheme: 'mailto',
-      path: Constants.CONTACT_EMAIL,
+      path: Constants.contactEmail,
       query:
           'subject=$emailSubject'
           '&body=$emailBody',

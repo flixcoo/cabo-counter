@@ -67,8 +67,7 @@ class AboutView extends StatelessWidget {
                   CustomFormRow(
                     prefixText: loc.support_me,
                     prefixIcon: AppIcons.support,
-                    onPressed: () =>
-                        launchUrl(Uri.parse(Constants.DONATE_LINK)),
+                    onPressed: () => launchUrl(Uri.parse(Constants.donateLink)),
                   ),
 
                   // Licenses
@@ -90,7 +89,7 @@ class AboutView extends StatelessWidget {
                     prefixIcon: AppIcons.privacy,
                     onPressed: () => launchUrl(
                       Uri.parse(
-                        '${Constants.PRIVACY_POLICY_LINK}?lang=${loc.localeName}',
+                        '${Constants.privacyPolicyLink}?lang=${loc.localeName}',
                       ),
                     ),
                   ),
@@ -101,7 +100,7 @@ class AboutView extends StatelessWidget {
                     prefixIcon: AppIcons.legal,
                     onPressed: () => launchUrl(
                       Uri.parse(
-                        '${Constants.LEGAL_LINK}?lang=${loc.localeName}',
+                        '${Constants.legalLink}?lang=${loc.localeName}',
                       ),
                     ),
                   ),
@@ -121,7 +120,7 @@ class AboutView extends StatelessWidget {
                       // Website
                       AnimatedIconButton(
                         onPressed: () =>
-                            launchUrl(Uri.parse(Constants.WEBSITE_LINK)),
+                            launchUrl(Uri.parse(Constants.websiteLink)),
                         icon: AppIcons.website,
                         color: CustomTheme.primaryColor,
                       ),
@@ -129,7 +128,7 @@ class AboutView extends StatelessWidget {
                       // Contact
                       AnimatedIconButton(
                         onPressed: () => launchUrl(
-                          Uri.parse('mailto:${Constants.CONTACT_EMAIL}'),
+                          Uri.parse('mailto:${Constants.contactEmail}'),
                         ),
                         icon: AppIcons.e_mail,
                         color: CustomTheme.primaryColor,
@@ -138,7 +137,7 @@ class AboutView extends StatelessWidget {
                       // Github
                       AnimatedIconButton(
                         onPressed: () =>
-                            launchUrl(Uri.parse(Constants.GITHUB_LINK)),
+                            launchUrl(Uri.parse(Constants.githubLink)),
                         icon: AppIcons.brandGithub,
                       ),
                     ],
