@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 
 /// A utility class that holds constant values and configuration settings
@@ -49,18 +48,6 @@ class Constants {
   /// Delay in milliseconds before the round view appears after the previous one is closed.
   static const int roundViewDelay = 600;
 
-  /// Duration in milliseconds for the fade-in animation of texts.
-  static const int fadeInDuration = 300;
-
-  /// Duration in milliseconds for the keyboard to fully disappear.
-  static const int keyboardDelay = 300;
-
   /// Minimum duration in milliseconds that the skeleton screen should be displayed.
   static const int minimumSkeletonScreenDuration = 500;
-
-  /// Size of the icons used on the buttons in the nav bar.
-  static const double navbarIconSize = 28.0;
-
-  /// Standard divider widget for material bottom sheets.
-  static const Widget bottomSheetDivider = Divider(indent: 10, endIndent: 10);
 }

@@ -410,9 +410,8 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     );
   }
 
-  /// Ends a game session if its in unlimited mode.
-  /// Takes a String [id] as input. It finds the index of the game
-  /// session with the matching ID marks it as finished,
+  /// Ends the current game session if it is in unlimited mode and marks it as
+  /// finished in the database.
   void endGame() {
     if (gameSession.isPointsLimitEnabled) return;
     gameSession.endGame();
@@ -464,7 +463,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   }
 
   /// Returns a text widget representing the placement text based on the given placement number.
-  /// [index] is the index of the player in [players] list,
+  /// [index] is the position of the player in the sorted ranking.
   Text getPlacementTextWidget(int index) {
     int placement = denseRanks[index];
     switch (placement) {

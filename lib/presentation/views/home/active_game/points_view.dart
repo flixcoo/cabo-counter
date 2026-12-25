@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// The [PointsView] widget shows a table with all rounds and player scores,
 /// including score updates and highlights for players who said "Cabo".
 ///
-/// Requires a [GameSession] to provide player and round data.
+/// Requires a [GameSessionController] to provide player and round data.
 class PointsView extends StatefulWidget {
   final GameSessionController gameSession;
 

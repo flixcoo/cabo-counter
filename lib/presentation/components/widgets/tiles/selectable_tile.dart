@@ -12,7 +12,8 @@ import 'package:material_ui/material_ui.dart';
 /// - [selected]: Whether the tile is currently selected.
 /// - [onTap]: Called when the tile is tapped.
 /// - [selectionColor]: The color used for the selected tint, border and icon.
-/// - [selectedTintAlpha]: Alpha of the accent tint when selected.
+/// - [description]: Optional text below the title.
+/// - [centerContent]: Whether the content is centered.
 class SelectableTile extends StatefulWidget {
   const SelectableTile({
     super.key,

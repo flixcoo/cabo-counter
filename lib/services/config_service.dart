@@ -177,7 +177,7 @@ class ConfigService {
       _sortingOption == true ? SortOption.date : SortOption.title;
 
   /// Setter for the sorting option.
-  /// [option] is the new value to be set.
+  /// [sortOption] is the new value to be set.
   static Future<void> setSortingOption(SortOption sortOption) async {
     final prefs = await SharedPreferences.getInstance();
     final option = sortOption == SortOption.date;
@@ -191,7 +191,7 @@ class ConfigService {
       : SortDirection.ascending;
 
   /// Setter for the sorting direction.
-  /// [direction] is the new value to be set.
+  /// [sortDirection] is the new value to be set.
   static Future<void> setSortingDirection(SortDirection sortDirection) async {
     final prefs = await SharedPreferences.getInstance();
     final direction = sortDirection == SortDirection.descending;

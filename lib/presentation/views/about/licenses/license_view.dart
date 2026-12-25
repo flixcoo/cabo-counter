@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// See also:
 ///   - [LicenseDetailView] for displaying license details.
-///   - [ossLicenses] for the list of licenses.
+///   - [allDependencies] for the list of licenses.
 class LicenseView extends StatelessWidget {
   const LicenseView({super.key});
 

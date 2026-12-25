@@ -4,7 +4,7 @@ import 'package:cabo_counter/presentation/components/widgets/app_icon.dart';
 import 'package:cabo_counter/services/vibration_service.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A pressable, animated action button used inside [CustomPopup].
+/// A pressable, animated action button used inside `CustomPopup`.
 class CustomPopupAction<T> extends StatefulWidget {
   const CustomPopupAction({
     super.key,
