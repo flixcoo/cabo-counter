@@ -52,6 +52,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get suggestions => 'Suggestions';
+
+  @override
   String get bonus_points_title => 'Bonus-Points!';
 
   @override

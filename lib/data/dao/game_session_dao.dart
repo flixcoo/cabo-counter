@@ -121,6 +121,31 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
     return gameSession;
   }
 
+  /// Retrieves how often each player name occurred in game sessions of the
+  /// last 30 days. Returns a map of player name to frequency.
+  Future<Map<String, int>> getPlayerNamesFrequencyFromLast30Days() async {
+    final players = db.playerTable;
+    final nameCount = players.gameSessionId.count(distinct: true);
+
+    final lastGameIds = selectOnly(gameSessionTable)
+      ..addColumns([gameSessionTable.id])
+      ..where(
+        gameSessionTable.createdAt.isBiggerThanValue(
+          DateTime.now().subtract(const Duration(days: 30)),
+        ),
+      );
+
+    final query = selectOnly(players)
+      ..addColumns([players.name, nameCount])
+      ..where(players.gameSessionId.isInQuery(lastGameIds))
+      ..groupBy([players.name]);
+
+    final rows = await query.get();
+    return {
+      for (final row in rows) row.read(players.name)!: row.read(nameCount)!,
+    };
+  }
+
   /* Update */
 
   /// Updates the game finish status of a specific game session.

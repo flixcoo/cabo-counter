@@ -14,6 +14,7 @@ import 'package:cabo_counter/presentation/components/widgets/buttons/animated_ic
 import 'package:cabo_counter/presentation/components/widgets/buttons/animated_text_button.dart';
 import 'package:cabo_counter/presentation/components/widgets/grouped_lists/active_game_list_set.dart';
 import 'package:cabo_counter/presentation/components/widgets/grouped_lists/active_game_list_tile.dart';
+import 'package:cabo_counter/presentation/components/widgets/tiles/player_tile.dart';
 import 'package:cabo_counter/presentation/views/home/active_game/active_game_view.dart';
 import 'package:cabo_counter/presentation/views/home/create_game/mode_selection_view.dart';
 import 'package:cabo_counter/services/config_service.dart';
@@ -49,8 +50,11 @@ class CreateGameView extends StatefulWidget {
 }
 
 class _CreateGameViewState extends State<CreateGameView> {
-  late final TextEditingController titleController;
+  List<String> suggestedNames = [];
+
   late GameMode selectedGameMode;
+
+  late final TextEditingController titleController;
   List<FocusNode> playerNameFocusNodes = [];
   List<TextEditingController> playerNameControllers = [];
 
@@ -75,10 +79,19 @@ class _CreateGameViewState extends State<CreateGameView> {
       playerNameControllers.length >= 2 &&
       everyPlayerHasAName;
 
+  List<String> get displayedSuggestedNames => suggestedNames
+      .where(
+        (name) => !playerNameControllers
+            .map((controller) => controller.text.trim())
+            .contains(name),
+      )
+      .toList();
+
   @override
   void initState() {
     super.initState();
     selectedGameMode = widget.gameMode;
+    loadSuggestedPlayers();
     initializeController();
   }
 
@@ -193,6 +206,62 @@ class _CreateGameViewState extends State<CreateGameView> {
                         content: const [],
                         subtitle:
                             '${playerNameControllers.length} / $maxPlayers',
+                      ),
+
+                      // Player recommendations
+                      AnimatedSize(
+                        alignment: Alignment.topLeft,
+                        duration: const Duration(milliseconds: 150),
+                        curve: Curves.easeInOutCubicEmphasized,
+                        reverseDuration: const Duration(milliseconds: 100),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child:
+                              displayedSuggestedNames.isNotEmpty &&
+                                  !(hasReachedMaxPlayers && everyPlayerHasAName)
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                      ),
+                                      child: Text(
+                                        loc.suggestions,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: CustomTheme.hintTextColor,
+                                        ),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 2,
+                                      ),
+                                      child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(
+                                          spacing: 10,
+                                          children: [
+                                            const SizedBox.shrink(),
+                                            ...displayedSuggestedNames.map(
+                                              (name) => PlayerTile(
+                                                key: ValueKey(name),
+                                                name: name,
+                                                onPressed: () {
+                                                  addPlayer(name);
+                                                },
+                                              ),
+                                            ),
+                                            const SizedBox.shrink(),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : null,
+                        ),
                       ),
 
                       // Players
@@ -381,6 +450,23 @@ class _CreateGameViewState extends State<CreateGameView> {
     );
   }
 
+  /// Loads the data from the database
+  Future<void> loadSuggestedPlayers() async {
+    final db = context.read<AppDatabase>();
+    final frequencies = await db.gameSessionDao
+        .getPlayerNamesFrequencyFromLast30Days();
+
+    const int nameThreshold = 2;
+    final List<String> commonNames =
+        frequencies.keys
+            .where((name) => frequencies[name]! >= nameThreshold)
+            .toList()
+          ..sort((a, b) => frequencies[b]!.compareTo(frequencies[a]!));
+
+    if (!mounted) return;
+    setState(() => suggestedNames = commonNames);
+  }
+
   void initializeController() {
     titleController = TextEditingController();
     titleController.text = widget.gameTitle ?? '';
@@ -399,25 +485,48 @@ class _CreateGameViewState extends State<CreateGameView> {
       TextEditingController(text: playerName)
         ..addListener(() => setState(() {}));
 
-  void addPlayerTextfield() {
+  void addPlayerTextfield({bool requestFocus = true}) {
     setState(() {
       playerNameControllers.add(
         TextEditingController()..addListener(() => setState(() {})),
       );
       playerNameFocusNodes.add(FocusNode());
     });
+
+    if (!requestFocus) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       playerNameFocusNodes.last.requestFocus();
     });
   }
 
   void removePlayerTextfield(int index) {
-    setState(() {
-      playerNameControllers[index].dispose();
-      playerNameControllers.removeAt(index);
-      playerNameFocusNodes[index].dispose();
-      playerNameFocusNodes.removeAt(index);
-    });
+    if (hasReachedMinPlayers) {
+      playerNameControllers[index].clear();
+    } else {
+      setState(() {
+        playerNameControllers[index].dispose();
+        playerNameControllers.removeAt(index);
+        playerNameFocusNodes[index].dispose();
+        playerNameFocusNodes.removeAt(index);
+      });
+    }
+  }
+
+  /// Adds a player with the given [name] to the first empty controller or
+  /// creates a new one if none is free
+  void addPlayer(String name) {
+    // Add player name in the first empty controller
+    for (final c in playerNameControllers) {
+      if (c.text.trim().isEmpty) {
+        c.text = name;
+        return;
+      }
+    }
+    // If not reached max players, add a new controller with the name
+    if (!hasReachedMaxPlayers) {
+      addPlayerTextfield(requestFocus: false);
+      playerNameControllers[playerNameControllers.length - 1].text = name;
+    }
   }
 
   /// Returns a widget that displays the currently selected game mode in the View.
