@@ -20,6 +20,9 @@ abstract class AppIcons {
   static IconData get cabo_penalty =>
       Platform.isIOS ? SFIcons.sf_bolt_fill : Icons.electric_bolt;
 
+  static IconData get cabo_penalty_outlined =>
+      Platform.isIOS ? SFIcons.sf_bolt : Icons.electric_bolt;
+
   static IconData get chart =>
       Platform.isIOS ? SFIcons.sf_chart_bar_fill : Icons.bar_chart;
 
@@ -31,6 +34,9 @@ abstract class AppIcons {
   static IconData get delete =>
       Platform.isIOS ? SFIcons.sf_trash_fill : Icons.delete;
 
+  static IconData get delete_outlined =>
+      Platform.isIOS ? SFIcons.sf_trash : Icons.delete;
+
   static IconData get drag =>
       Platform.isIOS ? SFIcons.sf_line_3_horizontal : Icons.menu;
 
@@ -40,6 +46,9 @@ abstract class AppIcons {
 
   static IconData get e_mail =>
       Platform.isIOS ? SFIcons.sf_envelope_fill : Icons.mail;
+
+  static IconData get e_mail_outlined =>
+      Platform.isIOS ? SFIcons.sf_envelope : Icons.mail;
 
   static IconData get end_game =>
       Platform.isIOS ? SFIcons.sf_flag_pattern_checkered : Icons.flag_outlined;
@@ -57,7 +66,7 @@ abstract class AppIcons {
       : Icons.feedback_outlined;
 
   static IconData get give_feedback =>
-      Platform.isIOS ? SFIcons.sf_text_bubble_fill : Icons.message;
+      Platform.isIOS ? SFIcons.sf_text_bubble : Icons.message;
 
   static IconData get home =>
       Platform.isIOS ? SFIcons.sf_house_fill : Icons.home;
@@ -84,7 +93,7 @@ abstract class AppIcons {
   static IconData get minus => Platform.isIOS ? SFIcons.sf_minus : Icons.remove;
 
   static IconData get mode =>
-      Platform.isIOS ? SFIcons.sf_square_stack_3d_up_fill : Icons.mode;
+      Platform.isIOS ? SFIcons.sf_square_stack_3d_up : Icons.mode;
 
   static IconData get no_games =>
       Platform.isIOS ? SFIcons.sf_tray_fill : Icons.extension;
@@ -94,6 +103,9 @@ abstract class AppIcons {
 
   static IconData get point_limit =>
       Platform.isIOS ? SFIcons.sf_flag_fill : Icons.flag;
+
+  static IconData get point_limit_outlined =>
+      Platform.isIOS ? SFIcons.sf_flag : Icons.flag;
 
   static IconData get privacy =>
       Platform.isIOS ? SFIcons.sf_lock_shield : Icons.shield_rounded;
@@ -110,9 +122,8 @@ abstract class AppIcons {
   static IconData get share =>
       Platform.isIOS ? SFIcons.sf_square_and_arrow_up_fill : Icons.share;
 
-  static IconData get shuffle_cards => Platform.isIOS
-      ? SFIcons.sf_rectangle_fill_on_rectangle_angled_fill
-      : Icons.casino;
+  static IconData get shuffle_cards =>
+      Platform.isIOS ? SFIcons.sf_rectangle_on_rectangle_angled : Icons.casino;
 
   static IconData get sort =>
       Platform.isIOS ? SFIcons.sf_arrow_up_arrow_down : Icons.swap_vert;
@@ -142,8 +153,7 @@ abstract class AppIcons {
   static IconData get trophy =>
       Platform.isIOS ? SFIcons.sf_trophy_fill : Icons.emoji_events_rounded;
 
-  static IconData get version =>
-      Platform.isIOS ? SFIcons.sf_tag_fill : Icons.label;
+  static IconData get version => Platform.isIOS ? SFIcons.sf_tag : Icons.label;
 
   static IconData get vibration =>
       Platform.isIOS ? SFIcons.sf_iphone : Icons.phone_android;

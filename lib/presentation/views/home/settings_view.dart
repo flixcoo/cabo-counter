@@ -80,7 +80,7 @@ class _SettingsViewState extends State<SettingsView> {
                     // Cabo penalty
                     CustomFormRow(
                       prefixText: loc.cabo_penalty,
-                      prefixIcon: AppIcons.cabo_penalty,
+                      prefixIcon: AppIcons.cabo_penalty_outlined,
                       showChevron: false,
                       suffixWidget: CustomStepper(
                         key: stepperKey1,
@@ -99,7 +99,7 @@ class _SettingsViewState extends State<SettingsView> {
                     // Point limit
                     CustomFormRow(
                       prefixText: loc.point_limit,
-                      prefixIcon: AppIcons.point_limit,
+                      prefixIcon: AppIcons.point_limit_outlined,
                       showChevron: false,
                       suffixWidget: CustomStepper(
                         key: stepperKey2,
@@ -198,7 +198,7 @@ class _SettingsViewState extends State<SettingsView> {
                 // Delete data
                 CustomFormRow(
                   prefixText: loc.delete_data,
-                  prefixIcon: AppIcons.delete,
+                  prefixIcon: AppIcons.delete_outlined,
                   showChevron: false,
                   onPressed: showDeleteAllGamesPopup,
                 ),
@@ -219,7 +219,7 @@ class _SettingsViewState extends State<SettingsView> {
                 // Mail developer
                 CustomFormRow(
                   prefixText: loc.mail_developer,
-                  prefixIcon: AppIcons.e_mail,
+                  prefixIcon: AppIcons.e_mail_outlined,
                   onPressed: () =>
                       launchUrl(Uri.parse('mailto:${Constants.contactEmail}')),
                 ),
