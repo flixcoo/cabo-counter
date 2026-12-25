@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:cabo_counter/core/app_icons.dart';
@@ -106,9 +107,11 @@ class _RoundViewState extends State<RoundView> {
             onPressed: () async {
               if (await showKamikazeSheet(context)) {
                 if (!context.mounted) return;
-                endOfRoundNavigation(
-                  context: context,
-                  navigateToNextRound: true,
+                unawaited(
+                  endOfRoundNavigation(
+                    context: context,
+                    navigateToNextRound: true,
+                  ),
                 );
               }
             },

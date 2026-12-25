@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cabo_counter/core/constants.dart';
 import 'package:cabo_counter/core/enums.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
@@ -31,7 +33,9 @@ class RatingService {
 
     switch (preRatingDecision) {
       case PreRatingDialogDecision.yes:
-        if (context.mounted) Constants.rateMyApp.showStarRateDialog(context);
+        if (context.mounted) {
+          unawaited(Constants.rateMyApp.showStarRateDialog(context));
+        }
         break;
       case PreRatingDialogDecision.no:
         if (!context.mounted) return;

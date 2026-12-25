@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/adaptive_sheet_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
@@ -203,9 +205,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                                         )),
                                 ],
                               ),
-                              onTap: () async {
-                                openRoundView(context, index + 1);
-                              },
+                              onTap: () => openRoundView(context, index + 1),
                             ),
                         ],
                       ),
@@ -332,14 +332,16 @@ class _ActiveGameViewState extends State<ActiveGameView> {
                                     widget.gameSession,
                                   );
                               if (!success && context.mounted) {
-                                PopupService.showInfoPopup(
-                                  context: context,
-                                  icon: AppIcons.error,
-                                  iconColor: CustomTheme.red,
-                                  title: AppLocalizations.of(context)
-                                      .export_error_title,
-                                  message: AppLocalizations.of(context)
-                                      .export_error_message,
+                                unawaited(
+                                  PopupService.showInfoPopup(
+                                    context: context,
+                                    icon: AppIcons.error,
+                                    iconColor: CustomTheme.red,
+                                    title: AppLocalizations.of(context)
+                                        .export_error_title,
+                                    message: AppLocalizations.of(context)
+                                        .export_error_message,
+                                  ),
                                 );
                               }
                             },
@@ -519,12 +521,14 @@ class _ActiveGameViewState extends State<ActiveGameView> {
       Navigator.pop(context);
     } else {
       final loc = AppLocalizations.of(context);
-      PopupService.showInfoPopup(
-        context: context,
-        icon: AppIcons.error,
-        iconColor: CustomTheme.red,
-        title: loc.id_error_title,
-        message: loc.id_error_message,
+      unawaited(
+        PopupService.showInfoPopup(
+          context: context,
+          icon: AppIcons.error,
+          iconColor: CustomTheme.red,
+          title: loc.id_error_title,
+          message: loc.id_error_message,
+        ),
       );
     }
   }
@@ -556,7 +560,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     if (nextRoundNumber == -1) return;
 
     if (widget.gameSession.isGameFinished && context.mounted) {
-      playFinishAnimation(context);
+      unawaited(playFinishAnimation(context));
     }
 
     // If the previous round was not the last one
@@ -566,7 +570,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
           const Duration(milliseconds: Constants.ROUND_VIEW_DELAY),
         );
         if (context.mounted) {
-          openRoundView(context, nextRoundNumber);
+          unawaited(openRoundView(context, nextRoundNumber));
         }
       });
     }
@@ -589,20 +593,22 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     await Future.delayed(const Duration(milliseconds: Constants.POP_UP_DELAY));
 
     if (context.mounted) {
-      PopupService.showInfoPopup(
-        context: context,
-        icon: AppIcons.trophy,
-        iconColor: CustomTheme.kamikazeColor,
-        title: loc.end_of_game_title,
-        message: loc.end_of_game_message(
-          winnerCount,
-          winnerString,
-          winnerPoints,
+      unawaited(
+        PopupService.showInfoPopup(
+          context: context,
+          icon: AppIcons.trophy,
+          iconColor: CustomTheme.kamikazeColor,
+          title: loc.end_of_game_title,
+          message: loc.end_of_game_message(
+            winnerCount,
+            winnerString,
+            winnerPoints,
+          ),
+          onAfterPop: () {
+            confettiController.stop();
+            RatingService.maybeShowRatingDialog(context);
+          },
         ),
-        onAfterPop: () {
-          confettiController.stop();
-          RatingService.maybeShowRatingDialog(context);
-        },
       );
     }
   }

@@ -78,15 +78,15 @@ class ConfigService {
         prefs.getBool(_keyVibrationsEnabled) ?? _defaultVibrationsEnabled;
 
     // Save the initial values to SharedPreferences
-    prefs.setInt(_keyPointLimit, _pointLimit);
-    prefs.setInt(_keyCaboPenalty, _caboPenalty);
-    prefs.setInt(_keyGameMode, _gameMode);
-    prefs.setBool(_keyMigrationDone, _migrationDone);
-    prefs.setBool(_keySortingOption, _sortingOption);
-    prefs.setBool(_keySortingDirection, _sortingDirection);
-    prefs.setBool(_keyShowActiveGamesOnly, _showActiveGamesOnly);
-    prefs.setBool(_keyRotateShuffler, _rotateShuffler);
-    prefs.setBool(_keyVibrationsEnabled, _vibrationsEnabled);
+    await prefs.setInt(_keyPointLimit, _pointLimit);
+    await prefs.setInt(_keyCaboPenalty, _caboPenalty);
+    await prefs.setInt(_keyGameMode, _gameMode);
+    await prefs.setBool(_keyMigrationDone, _migrationDone);
+    await prefs.setBool(_keySortingOption, _sortingOption);
+    await prefs.setBool(_keySortingDirection, _sortingDirection);
+    await prefs.setBool(_keyShowActiveGamesOnly, _showActiveGamesOnly);
+    await prefs.setBool(_keyRotateShuffler, _rotateShuffler);
+    await prefs.setBool(_keyVibrationsEnabled, _vibrationsEnabled);
   }
 
   static bool getVibrationsEnabled() => _vibrationsEnabled;

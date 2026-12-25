@@ -140,7 +140,7 @@ class _SettingsViewState extends State<SettingsView> {
                         setState(() {
                           defaultMode = selectedMode ?? GameMode.none;
                         });
-                        ConfigService.setGameMode(defaultMode);
+                        await ConfigService.setGameMode(defaultMode);
                       },
                     ),
 
