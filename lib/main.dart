@@ -22,9 +22,11 @@ Future<void> main() async {
 
       // Disable sending personal identfiable information
       options.sendDefaultPii = false;
-      // TODO: Maybe decrease, lets see in production
-      options.tracesSampleRate = 1.0;
       options.environment = kDebugMode ? 'development' : 'production';
+
+      // TODO: Maybe decrease, lets see in production
+      options.tracesSampleRate = kDebugMode ? 0.0 : 1.0;
+      options.enableAppHangTracking = !kDebugMode;
 
       // disabled because not supported by glitchtip
       options.enableAutoSessionTracking = false;
