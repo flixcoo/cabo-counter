@@ -457,9 +457,11 @@ class _CreateGameViewState extends State<CreateGameView> {
         .getPlayerNamesFrequencyFromLast30Days();
 
     const int nameThreshold = 2;
-    final List<String> commonNames = frequencies.keys
-        .where((name) => frequencies[name]! >= nameThreshold)
-        .toList();
+    final List<String> commonNames =
+        frequencies.keys
+            .where((name) => frequencies[name]! >= nameThreshold)
+            .toList()
+          ..sort((a, b) => frequencies[b]!.compareTo(frequencies[a]!));
 
     if (!mounted) return;
     setState(() => suggestedNames = commonNames);
