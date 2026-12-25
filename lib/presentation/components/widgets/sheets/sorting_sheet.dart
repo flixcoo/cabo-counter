@@ -41,23 +41,20 @@ class SortingSheet extends StatefulWidget {
     required ValueChanged<SortOption> onOptionChanged,
     required ValueChanged<SortDirection> onDirectionChanged,
     required VoidCallback onFilterChanged,
-  }) {
-    return showModalBottomSheet<void>(
-      context: context,
-      isDismissible: true,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => SortingSheet(
-        currentSortOption: currentSortOption,
-        currentSortDirection: currentSortDirection,
-        showOnlyActiveGames: showOnlyActiveGames,
-        onOptionChanged: onOptionChanged,
-        onDirectionChanged: onDirectionChanged,
-        onFilterChanged: onFilterChanged,
-      ),
-    );
-  }
+  }) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    builder: (context) => SortingSheet(
+      currentSortOption: currentSortOption,
+      currentSortDirection: currentSortDirection,
+      showOnlyActiveGames: showOnlyActiveGames,
+      onOptionChanged: onOptionChanged,
+      onDirectionChanged: onDirectionChanged,
+      onFilterChanged: onFilterChanged,
+    ),
+  );
 
   @override
   State<SortingSheet> createState() => _SortingSheetState();
@@ -229,21 +226,19 @@ class _SortingSheetState extends State<SortingSheet> {
     }
   }
 
-  Widget buildLabel(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 6),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: Text(
-          text.toUpperCase(),
-          style: const TextStyle(
-            color: CustomTheme.subtitleColor,
-            fontSize: 13,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.5,
-          ),
+  Widget buildLabel(String text) => Padding(
+    padding: const EdgeInsets.only(left: 4, bottom: 6),
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        text.toUpperCase(),
+        style: const TextStyle(
+          color: CustomTheme.subtitleColor,
+          fontSize: 13,
+          fontWeight: FontWeight.bold,
+          letterSpacing: 0.5,
         ),
       ),
-    );
-  }
+    ),
+  );
 }

@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:cabo_counter/core/common.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScoreEnterTile extends StatefulWidget {
   /// A tile for entering scores for a player
@@ -71,7 +71,6 @@ class _ScoreEnterTileState extends State<ScoreEnterTile> {
               children: [
                 Row(
                   textBaseline: TextBaseline.alphabetic,
-                  mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   children: [
                     Text(widget.playerName),
@@ -127,10 +126,7 @@ class _ScoreEnterTileState extends State<ScoreEnterTile> {
                     // Even though negative input isnt possible, signed needs
                     // to be true for ios to show the normal keyboard type and
                     // not the numbers input
-                    : const TextInputType.numberWithOptions(
-                        decimal: false,
-                        signed: true,
-                      ),
+                    : const TextInputType.numberWithOptions(signed: true),
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 textInputAction: widget.textInputAction,
                 controller: widget.controller,

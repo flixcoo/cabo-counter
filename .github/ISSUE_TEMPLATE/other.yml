@@ -1,0 +1,14 @@
+name: Other
+description: Anything else, e.g. documentation, dependencies, refactoring, setup or testing
+title: "<enter short title here>"
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe what should be done and why
+      placeholder: |
+        - What should be changed?
+        - Why is it necessary?
+    validations:
+      required: true

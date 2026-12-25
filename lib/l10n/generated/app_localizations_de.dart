@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 
@@ -156,6 +158,55 @@ class AppLocalizationsDe extends AppLocalizations {
   String get end_of_game_title => 'Spiel beendet';
 
   @override
+  String get error_feedback_action => 'Melden';
+
+  @override
+  String get error_feedback_contact => 'Kontakt';
+
+  @override
+  String get error_feedback_description =>
+      'Wenn du einen Fehler entdeckt hast, kannst du ihn hier melden. Eine genaue Fehlerbeschreibung hilft uns den Fehler selbst reproduzieren zu können. Falls du möchtest, kannst du deine Kontaktdaten hinterlassen, damit wir dich im Zweifelsfall noch einmal kontaktieren können, falls wir weitere Fragen haben.';
+
+  @override
+  String get error_feedback_email => 'E-Mail';
+
+  @override
+  String get error_feedback_email_hint => 'name@beispiel.de';
+
+  @override
+  String get error_feedback_email_invalid =>
+      'Bitte gib eine gültige E-Mail-Adresse ein.';
+
+  @override
+  String get error_feedback_message => 'Was ist passiert?';
+
+  @override
+  String get error_feedback_message_hint =>
+      'z. B. Ich wollte gerade eine Runde eintragen, als …';
+
+  @override
+  String get error_feedback_name_hint => 'Dein Name';
+
+  @override
+  String get error_feedback_optional => 'Optional';
+
+  @override
+  String get error_feedback_send => 'Feedback senden';
+
+  @override
+  String get error_feedback_send_failed =>
+      'Dein Feedback konnte nicht gesendet werden. Bitte versuche es erneut.';
+
+  @override
+  String get error_feedback_snackbar => 'Ein Fehler ist aufgetreten.';
+
+  @override
+  String get error_feedback_thanks => 'Danke für dein Feedback!';
+
+  @override
+  String get error_feedback_title => 'Fehler melden';
+
+  @override
   String get export_data => 'Spieldaten exportieren';
 
   @override
@@ -166,6 +217,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get export_game => 'Spiel exportieren';
+
+  @override
+  String get feedback_and_contact => 'Feedback & Kontakt';
+
+  @override
+  String get feedback_description =>
+      'Teile uns deine Ideen, Wünsche oder Probleme mit. Wenn du magst, hinterlasse deine Kontaktdaten für Rückfragen.';
+
+  @override
+  String get feedback_message => 'Dein Feedback';
+
+  @override
+  String get feedback_message_hint => 'z. B. Ich würde mir wünschen, dass …';
 
   @override
   String get filter => 'Filter';
@@ -189,6 +253,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get games => 'Spiele';
 
   @override
+  String get give_feedback => 'Feedback geben';
+
+  @override
   String get haptic_feedback => 'Haptisches Feedback';
 
   @override
@@ -205,6 +272,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get import_data => 'Spieldaten importieren';
 
   @override
+  String get import_duplicates_title => 'Spiele bereits vorhanden';
+
+  @override
   String get import_format_error_message =>
       'Die Datei ist kein gültiges JSON-Format oder enthält ungültige Daten.';
 
@@ -216,6 +286,42 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get import_generic_error_title => 'Import fehlgeschlagen';
+
+  @override
+  String import_more_games(int count) {
+    return '+ $count weitere';
+  }
+
+  @override
+  String import_new_games_message(
+    int allGamesAmount,
+    int importedGamesAmount,
+    int duplicateGamesAmount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      duplicateGamesAmount,
+      locale: localeName,
+      other:
+          '$duplicateGamesAmount Spiele sind bereits vorhanden und konnten nicht importiert werden:',
+      one:
+          'Ein Spiel ist bereits vorhanden und konnte nicht importiert werden:',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      duplicateGamesAmount,
+      locale: localeName,
+      other:
+          'Alle $duplicateGamesAmount Spiele sind bereits vorhanden und konnten nicht importiert werden:',
+      one: 'Dieses Spiel ist bereits vorhanden und konnte nicht importiert werden:',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      importedGamesAmount,
+      locale: localeName,
+      other:
+          '$importedGamesAmount von $allGamesAmount Spielen wurden erfolgreich importiert. $_temp0',
+      zero: '$_temp1',
+    );
+    return '$_temp2';
+  }
 
   @override
   String get import_success_message =>
@@ -251,7 +357,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Längste ununterbrochene Reihe gewonnener Runden';
 
   @override
-  String get mail_developer => 'E-Mail an Entwickler';
+  String get mail_developer => 'Entwickler kontaktieren';
 
   @override
   String get mode => 'Modus';
@@ -300,6 +406,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get overview => 'Übersicht';
 
   @override
+  String get overwrite => 'Überschreiben';
+
+  @override
+  String overwrite_games_message(int duplicateGamesAmount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      duplicateGamesAmount,
+      locale: localeName,
+      other: 'Möchtest du deine lokalen Spiele mit den importierten überschreiben?',
+      one: 'Möchtest du das lokale Spiel mit dem importierten überschreiben?',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get player => 'Spieler:in';
 
   @override
@@ -344,7 +464,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Über das ganze Spiel erhaltene Cabo-Strafen';
 
   @override
-  String get report_error => 'Fehler melden';
+  String get report_error => 'Fehler auf GitHub melden';
 
   @override
   String get reset => 'Zurücksetzen';
@@ -389,6 +509,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settings => 'Einstellungen';
 
   @override
+  String get skip => 'Überspringen';
+
+  @override
   String get sort_by => 'Sortieren nach';
 
   @override
@@ -409,6 +532,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get submit => 'Bestätigen';
 
   @override
+  String get suggestions => 'Vorschläge';
+
+  @override
   String get support_me => 'Unterstütze mich';
 
   @override
@@ -417,6 +543,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get unlimited_description =>
       'Es wird so lange gespielt, bis ihr keine Lust mehr habt. Das Spiel kann jederzeit manuell beendet werden.';
+
+  @override
+  String get unnamed_player => 'Unbenannte:r Spieler:in';
+
+  @override
+  String get untitled_game => 'Unbenanntes Spiel';
 
   @override
   String get version => 'Version';

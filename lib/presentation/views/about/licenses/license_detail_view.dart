@@ -29,7 +29,6 @@ class LicenseDetailView extends StatelessWidget {
         child: SizedBox(
           width: double.infinity,
           child: Column(
-            mainAxisSize: MainAxisSize.max,
             spacing: 10,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -125,12 +124,15 @@ class LicenseDetailView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
                   spacing: 10,
                   children: [
                     // Description
                     if (package.description.isNotEmpty) ...[
-                      Text(package.description, textAlign: TextAlign.center),
+                      Text(
+                        package.description,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 14),
+                      ),
 
                       const Divider(
                         radius: BorderRadius.all(Radius.circular(10)),
@@ -138,7 +140,10 @@ class LicenseDetailView extends StatelessWidget {
                     ],
 
                     // License text
-                    Text(package.license ?? loc.no_license_text),
+                    Text(
+                      package.license ?? loc.no_license_text,
+                      style: const TextStyle(fontSize: 14),
+                    ),
                   ],
                 ),
               ),

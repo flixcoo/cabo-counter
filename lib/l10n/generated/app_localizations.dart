@@ -1,8 +1,9 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -78,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -331,6 +329,96 @@ abstract class AppLocalizations {
   /// **'Spiel beendet'**
   String get end_of_game_title;
 
+  /// No description provided for @error_feedback_action.
+  ///
+  /// In de, this message translates to:
+  /// **'Melden'**
+  String get error_feedback_action;
+
+  /// No description provided for @error_feedback_contact.
+  ///
+  /// In de, this message translates to:
+  /// **'Kontakt'**
+  String get error_feedback_contact;
+
+  /// No description provided for @error_feedback_description.
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn du einen Fehler entdeckt hast, kannst du ihn hier melden. Eine genaue Fehlerbeschreibung hilft uns den Fehler selbst reproduzieren zu können. Falls du möchtest, kannst du deine Kontaktdaten hinterlassen, damit wir dich im Zweifelsfall noch einmal kontaktieren können, falls wir weitere Fragen haben.'**
+  String get error_feedback_description;
+
+  /// No description provided for @error_feedback_email.
+  ///
+  /// In de, this message translates to:
+  /// **'E-Mail'**
+  String get error_feedback_email;
+
+  /// No description provided for @error_feedback_email_hint.
+  ///
+  /// In de, this message translates to:
+  /// **'name@beispiel.de'**
+  String get error_feedback_email_hint;
+
+  /// No description provided for @error_feedback_email_invalid.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte gib eine gültige E-Mail-Adresse ein.'**
+  String get error_feedback_email_invalid;
+
+  /// No description provided for @error_feedback_message.
+  ///
+  /// In de, this message translates to:
+  /// **'Was ist passiert?'**
+  String get error_feedback_message;
+
+  /// No description provided for @error_feedback_message_hint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. Ich wollte gerade eine Runde eintragen, als …'**
+  String get error_feedback_message_hint;
+
+  /// No description provided for @error_feedback_name_hint.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Name'**
+  String get error_feedback_name_hint;
+
+  /// No description provided for @error_feedback_optional.
+  ///
+  /// In de, this message translates to:
+  /// **'Optional'**
+  String get error_feedback_optional;
+
+  /// No description provided for @error_feedback_send.
+  ///
+  /// In de, this message translates to:
+  /// **'Feedback senden'**
+  String get error_feedback_send;
+
+  /// No description provided for @error_feedback_send_failed.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Feedback konnte nicht gesendet werden. Bitte versuche es erneut.'**
+  String get error_feedback_send_failed;
+
+  /// No description provided for @error_feedback_snackbar.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Fehler ist aufgetreten.'**
+  String get error_feedback_snackbar;
+
+  /// No description provided for @error_feedback_thanks.
+  ///
+  /// In de, this message translates to:
+  /// **'Danke für dein Feedback!'**
+  String get error_feedback_thanks;
+
+  /// No description provided for @error_feedback_title.
+  ///
+  /// In de, this message translates to:
+  /// **'Fehler melden'**
+  String get error_feedback_title;
+
   /// No description provided for @export_data.
   ///
   /// In de, this message translates to:
@@ -354,6 +442,30 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Spiel exportieren'**
   String get export_game;
+
+  /// No description provided for @feedback_and_contact.
+  ///
+  /// In de, this message translates to:
+  /// **'Feedback & Kontakt'**
+  String get feedback_and_contact;
+
+  /// No description provided for @feedback_description.
+  ///
+  /// In de, this message translates to:
+  /// **'Teile uns deine Ideen, Wünsche oder Probleme mit. Wenn du magst, hinterlasse deine Kontaktdaten für Rückfragen.'**
+  String get feedback_description;
+
+  /// No description provided for @feedback_message.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Feedback'**
+  String get feedback_message;
+
+  /// No description provided for @feedback_message_hint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. Ich würde mir wünschen, dass …'**
+  String get feedback_message_hint;
 
   /// No description provided for @filter.
   ///
@@ -397,6 +509,12 @@ abstract class AppLocalizations {
   /// **'Spiele'**
   String get games;
 
+  /// No description provided for @give_feedback.
+  ///
+  /// In de, this message translates to:
+  /// **'Feedback geben'**
+  String get give_feedback;
+
   /// No description provided for @haptic_feedback.
   ///
   /// In de, this message translates to:
@@ -427,6 +545,12 @@ abstract class AppLocalizations {
   /// **'Spieldaten importieren'**
   String get import_data;
 
+  /// No description provided for @import_duplicates_title.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiele bereits vorhanden'**
+  String get import_duplicates_title;
+
   /// No description provided for @import_format_error_message.
   ///
   /// In de, this message translates to:
@@ -450,6 +574,22 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Import fehlgeschlagen'**
   String get import_generic_error_title;
+
+  /// No description provided for @import_more_games.
+  ///
+  /// In de, this message translates to:
+  /// **'+ {count} weitere'**
+  String import_more_games(int count);
+
+  /// No description provided for @import_new_games_message.
+  ///
+  /// In de, this message translates to:
+  /// **'{importedGamesAmount, plural, =0{{duplicateGamesAmount, plural, =1{Dieses Spiel ist bereits vorhanden und konnte nicht importiert werden:} other{Alle {duplicateGamesAmount} Spiele sind bereits vorhanden und konnten nicht importiert werden:}}} other{{importedGamesAmount} von {allGamesAmount} Spielen wurden erfolgreich importiert. {duplicateGamesAmount, plural, =1{Ein Spiel ist bereits vorhanden und konnte nicht importiert werden:} other{{duplicateGamesAmount} Spiele sind bereits vorhanden und konnten nicht importiert werden:}}}}'**
+  String import_new_games_message(
+    int allGamesAmount,
+    int importedGamesAmount,
+    int duplicateGamesAmount,
+  );
 
   /// No description provided for @import_success_message.
   ///
@@ -514,7 +654,7 @@ abstract class AppLocalizations {
   /// No description provided for @mail_developer.
   ///
   /// In de, this message translates to:
-  /// **'E-Mail an Entwickler'**
+  /// **'Entwickler kontaktieren'**
   String get mail_developer;
 
   /// No description provided for @mode.
@@ -607,6 +747,18 @@ abstract class AppLocalizations {
   /// **'Übersicht'**
   String get overview;
 
+  /// No description provided for @overwrite.
+  ///
+  /// In de, this message translates to:
+  /// **'Überschreiben'**
+  String get overwrite;
+
+  /// No description provided for @overwrite_games_message.
+  ///
+  /// In de, this message translates to:
+  /// **'{duplicateGamesAmount, plural, =1{Möchtest du das lokale Spiel mit dem importierten überschreiben?} other{Möchtest du deine lokalen Spiele mit den importierten überschreiben?}}'**
+  String overwrite_games_message(int duplicateGamesAmount);
+
   /// No description provided for @player.
   ///
   /// In de, this message translates to:
@@ -688,7 +840,7 @@ abstract class AppLocalizations {
   /// No description provided for @report_error.
   ///
   /// In de, this message translates to:
-  /// **'Fehler melden'**
+  /// **'Fehler auf GitHub melden'**
   String get report_error;
 
   /// No description provided for @reset.
@@ -769,6 +921,12 @@ abstract class AppLocalizations {
   /// **'Einstellungen'**
   String get settings;
 
+  /// No description provided for @skip.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get skip;
+
   /// No description provided for @sort_by.
   ///
   /// In de, this message translates to:
@@ -805,6 +963,12 @@ abstract class AppLocalizations {
   /// **'Bestätigen'**
   String get submit;
 
+  /// No description provided for @suggestions.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschläge'**
+  String get suggestions;
+
   /// No description provided for @support_me.
   ///
   /// In de, this message translates to:
@@ -822,6 +986,18 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Es wird so lange gespielt, bis ihr keine Lust mehr habt. Das Spiel kann jederzeit manuell beendet werden.'**
   String get unlimited_description;
+
+  /// No description provided for @unnamed_player.
+  ///
+  /// In de, this message translates to:
+  /// **'Unbenannte:r Spieler:in'**
+  String get unnamed_player;
+
+  /// No description provided for @untitled_game.
+  ///
+  /// In de, this message translates to:
+  /// **'Unbenanntes Spiel'**
+  String get untitled_game;
 
   /// No description provided for @version.
   ///

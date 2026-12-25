@@ -1,4 +1,5 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/widgets/tiles/license_tile.dart';
 import 'package:cabo_counter/presentation/views/about/licenses/license_detail_view.dart';
@@ -11,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// See also:
 ///   - [LicenseDetailView] for displaying license details.
-///   - [ossLicenses] for the list of licenses.
+///   - [allDependencies] for the list of licenses.
 class LicenseView extends StatelessWidget {
   const LicenseView({super.key});
 
@@ -29,20 +30,22 @@ class LicenseView extends StatelessWidget {
           ),
           physics: const BouncingScrollPhysics(),
           itemCount: allDependencies.length,
-          itemBuilder: (_, index) {
-            return LicenseTile(
-              package: allDependencies[index],
-              onTap: () {
-                Navigator.push(
-                  context,
-                  adaptivePageRoute(
-                    builder: (_) =>
-                        LicenseDetailView(package: allDependencies[index]),
+          itemBuilder: (_, index) => LicenseTile(
+            package: allDependencies[index],
+            onTap: () {
+              Navigator.push(
+                context,
+                adaptivePageRoute(
+                  settings: RouteSettings(
+                    name: AppRoutes.licenseDetail,
+                    arguments: {'package': allDependencies[index].name},
                   ),
-                );
-              },
-            );
-          },
+                  builder: (_) =>
+                      LicenseDetailView(package: allDependencies[index]),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

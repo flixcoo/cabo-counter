@@ -1,0 +1,57 @@
+#!/bin/sh
+# Validates branch names before a new branch is pushed (see CONTRIBUTING.md).
+# Format: <type>/<issue>-<short-description>, e.g. feature/123-new-thing
+
+types="bug|dependencies|documentation|enhancement|feature|hotfix|refactoring|setup|testing"
+chars="abcdefghijklmnopqrstuvwxyz0123456789"
+pattern="^($types)/([0-9]+-)?[$chars]+(-[$chars]+)*$"
+version_pattern="^(release|version)/[0-9]+\.[0-9]+\.[0-9]+$"
+zero="0000000000000000000000000000000000000000"
+
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in refs/heads/*) ;; *) continue ;; esac
+  branch="${remote_ref#refs/heads/}"
+
+  # Only check branches that are new on the remote; skip deletions
+  [ "$remote_sha" = "$zero" ] || continue
+  [ "$local_sha" = "$zero" ] && continue
+
+  # Long-lived and bot branches
+  case "$branch" in
+    main|development|renovate/*) continue ;;
+  esac
+
+  printf '%s' "$branch" | LC_ALL=C grep -Eq "$pattern" && continue
+  printf '%s' "$branch" | LC_ALL=C grep -Eq "$version_pattern" && continue
+
+  hint=""
+  if printf '%s' "$branch" | LC_ALL=C grep -q '[^ -~]'; then
+    hint="
+  Contains special characters, use plain ASCII letters instead."
+  fi
+
+  cat >&2 <<EOF
+Branch name does not follow the branch guidelines:
+
+    $branch
+
+  Expected: <type>/<issue>-<short-description>
+  Types:    bug, dependencies, documentation, enhancement, feature,
+            hotfix, refactoring, release, setup, testing
+  Use lowercase English letters (a-z), digits and hyphens only.$hint
+
+  Example:  feature/123-timer-mode
+
+  For release and version branches use the following pattern:
+
+  release/<major>.<minor>.<patch>
+  version/<major>.<minor>.<patch>
+
+  Rename:   git branch -m <new-name>
+  See Branch Guidelines in CONTRIBUTING.md for further information.
+EOF
+  status=1
+done
+
+exit $status

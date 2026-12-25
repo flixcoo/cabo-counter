@@ -2,7 +2,6 @@ import 'package:cabo_counter/data/db/database.dart';
 import 'package:cabo_counter/data/models/game_session.dart';
 import 'package:cabo_counter/data/models/player.dart';
 import 'package:cabo_counter/data/models/round.dart';
-import 'package:collection/collection.dart';
 import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,9 +19,6 @@ void main() {
   late Round round3Replacement;
   late Round round4;
   late Round round5;
-
-  // Helper function to compare lists
-  Function areListsEqual = const ListEquality().equals;
 
   setUp(() {
     database = AppDatabase(
@@ -139,19 +135,10 @@ void main() {
           fetchedRounds[i].kamikazePlayerIndex,
           gameSession.roundList[i].kamikazePlayerIndex,
         );
+        expect(fetchedRounds[i].scores, gameSession.roundList[i].scores);
         expect(
-          areListsEqual(
-            fetchedRounds[i].scores,
-            gameSession.roundList[i].scores,
-          ),
-          true,
-        );
-        expect(
-          areListsEqual(
-            fetchedRounds[i].scoreUpdates,
-            gameSession.roundList[i].scoreUpdates,
-          ),
-          true,
+          fetchedRounds[i].scoreUpdates,
+          gameSession.roundList[i].scoreUpdates,
         );
       }
     });
@@ -176,11 +163,8 @@ void main() {
           expect(round.gameSessionId, expectedRound.gameSessionId);
           expect(round.caboPlayerIndex, expectedRound.caboPlayerIndex);
           expect(round.kamikazePlayerIndex, expectedRound.kamikazePlayerIndex);
-          expect(areListsEqual(round.scores, expectedRound.scores), true);
-          expect(
-            areListsEqual(round.scoreUpdates, expectedRound.scoreUpdates),
-            true,
-          );
+          expect(round.scores, expectedRound.scores);
+          expect(round.scoreUpdates, expectedRound.scoreUpdates);
         }
       }
     });
@@ -206,8 +190,8 @@ void main() {
         expect(round.gameSessionId, round4.gameSessionId);
         expect(round.caboPlayerIndex, round4.caboPlayerIndex);
         expect(round.kamikazePlayerIndex, round4.kamikazePlayerIndex);
-        expect(areListsEqual(round.scores, round4.scores), true);
-        expect(areListsEqual(round.scoreUpdates, round4.scoreUpdates), true);
+        expect(round.scores, round4.scores);
+        expect(round.scoreUpdates, round4.scoreUpdates);
       }
     });
 
@@ -226,8 +210,8 @@ void main() {
         expect(round.gameSessionId, round3.gameSessionId);
         expect(round.caboPlayerIndex, round3.caboPlayerIndex);
         expect(round.kamikazePlayerIndex, round3.kamikazePlayerIndex);
-        expect(areListsEqual(round.scores, round3.scores), true);
-        expect(areListsEqual(round.scoreUpdates, round3.scoreUpdates), true);
+        expect(round.scores, round3.scores);
+        expect(round.scoreUpdates, round3.scoreUpdates);
       }
 
       await database.roundDao.replaceRound(
@@ -252,11 +236,8 @@ void main() {
           round.kamikazePlayerIndex,
           round3Replacement.kamikazePlayerIndex,
         );
-        expect(areListsEqual(round.scores, round3Replacement.scores), true);
-        expect(
-          areListsEqual(round.scoreUpdates, round3Replacement.scoreUpdates),
-          true,
-        );
+        expect(round.scores, round3Replacement.scores);
+        expect(round.scoreUpdates, round3Replacement.scoreUpdates);
       }
     });
 
@@ -285,17 +266,8 @@ void main() {
           fetchedRounds[i].kamikazePlayerIndex,
           newRounds[i].kamikazePlayerIndex,
         );
-        expect(
-          areListsEqual(fetchedRounds[i].scores, newRounds[i].scores),
-          true,
-        );
-        expect(
-          areListsEqual(
-            fetchedRounds[i].scoreUpdates,
-            newRounds[i].scoreUpdates,
-          ),
-          true,
-        );
+        expect(fetchedRounds[i].scores, newRounds[i].scores);
+        expect(fetchedRounds[i].scoreUpdates, newRounds[i].scoreUpdates);
       }
     });
 

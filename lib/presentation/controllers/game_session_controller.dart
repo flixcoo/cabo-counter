@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:cabo_counter/data/db/database.dart';
 import 'package:cabo_counter/data/models/game_session.dart';
 import 'package:cabo_counter/data/models/player.dart';
 import 'package:cabo_counter/data/models/round.dart';
 import 'package:flutter/foundation.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 /// Controller for a single [GameSession].
@@ -26,7 +29,10 @@ class GameSessionController extends ChangeNotifier {
       Object error,
       StackTrace stackTrace,
     ) {
-      debugPrint('GameSessionController database write failed: $error');
+      if (kDebugMode) {
+        debugPrint('GameSessionController database write failed: $error');
+      }
+      unawaited(Sentry.captureException(error, stackTrace: stackTrace));
     });
   }
 
@@ -54,6 +60,8 @@ class GameSessionController extends ChangeNotifier {
 
   List<Round> get roundList => session.roundList;
 
+  Map<String, Object?> get routeArguments => session.routeArguments;
+
   List<int> getPlayerScoresAsList() => session.getScoresList;
 
   List<String> getPlayerNamesAsList() => session.getPlayerNamesList;
@@ -62,6 +70,10 @@ class GameSessionController extends ChangeNotifier {
   /// Every other player receives half of the session's point limit, or 50
   /// points in unlimited mode. The kamikaze player receives 0 points.
   void applyKamikaze(int roundNum, int kamikazePlayerIndex) {
+    assert(
+      kamikazePlayerIndex >= 0 && kamikazePlayerIndex < players.length,
+      'kamikazePlayerIndex is out of range',
+    );
     List<int> roundScores = List.generate(players.length, (_) => 0);
     List<int> scoreUpdates = List.generate(players.length, (_) => 0);
     for (int i = 0; i < scoreUpdates.length; i++) {
@@ -98,6 +110,15 @@ class GameSessionController extends ChangeNotifier {
     List<int> roundScores,
     int caboPlayerIndex,
   ) {
+    assert(
+      roundScores.length == players.length,
+      'roundScores must contain a score for every player',
+    );
+    assert(
+      caboPlayerIndex >= 0 && caboPlayerIndex < players.length,
+      'caboPlayerIndex is out of range',
+    );
+
     /// List of the index of the player(s) with the lowest score
     List<int> lowestScoreIndex = _getLowestScoreIndex(roundScores);
 
@@ -126,6 +147,7 @@ class GameSessionController extends ChangeNotifier {
   /// multiple players with the same lowest score, all of them are returned.
   /// [roundScores] is a list of the scores of all players in the current round.
   List<int> _getLowestScoreIndex(List<int> roundScores) {
+    assert(roundScores.isNotEmpty, 'roundScores must not be empty');
     int lowestScore = roundScores[0];
     List<int> lowestScoreIndex = [0];
 
@@ -171,7 +193,7 @@ class GameSessionController extends ChangeNotifier {
     /// List of the updates for every player score
     List<int> scoreUpdates = [...roundScores];
 
-    for (int i in winnerIndex) {
+    for (final int i in winnerIndex) {
       scoreUpdates[i] = 0;
     }
     if (loserIndex != null) {
@@ -192,6 +214,18 @@ class GameSessionController extends ChangeNotifier {
     int caboPlayerIndex, [
     int? kamikazePlayerIndex,
   ]) {
+    assert(
+      roundScores.length == players.length,
+      'roundScores must contain a score for every player',
+    );
+    assert(
+      scoreUpdates.length == players.length,
+      'scoreUpdates must contain an update for every player',
+    );
+    assert(
+      roundNum >= 1 && roundNum <= roundList.length + 1,
+      'roundNum must reference an existing round or the next new round',
+    );
     const uuid = Uuid();
     Round newRound = Round(
       roundId: uuid.v4(),
@@ -232,7 +266,7 @@ class GameSessionController extends ChangeNotifier {
   /// Afterwards it checks if any player has exceeded the point limit. If so,
   /// it sets isGameFinished to true.
   /// It returns a list of player indices who reached the point limit
-  /// (bonus players) in the current round for the [RoundView] to show a popup.
+  /// (bonus players) in the current round for the RoundView to show a popup.
   List<int> updatePoints() {
     List<int> bonusPlayers = [];
     _sumPoints();

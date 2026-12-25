@@ -1,0 +1,36 @@
+#!/bin/sh
+# Validates commit messages against Conventional Commits (see CONTRIBUTING.md).
+
+msg_file="$1"
+
+# First line that is not a comment
+header=$(grep -v '^#' "$msg_file" | head -n 1)
+
+# Allow git-generated messages (merges, reverts, fixup/squash for autosquash)
+case "$header" in
+  "Merge "*|"Revert \""*|"Reapply \""*|"fixup! "*|"squash! "*|"amend! "*) exit 0 ;;
+esac
+
+types="feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert"
+scope="[a-z0-9]+([ -][a-z0-9]+)*"
+pattern="^($types)(\\($scope\\))?!?: [^ ].*[^.]$"
+
+if printf '%s' "$header" | grep -Eq "$pattern"; then
+  exit 0
+fi
+
+cat >&2 <<EOF
+✖ Commit message does not follow Conventional Commits:
+
+    $header
+
+  Expected: <type>[optional scope][!]: <description>
+  Types:    feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+  Scope:    lowercase, e.g. (scoring) or (round view)
+  Description must not end with a period.
+
+  Example:  feat(round view): add option to edit a finished round
+
+  See CONTRIBUTING.md for more details
+EOF
+exit 1

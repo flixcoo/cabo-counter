@@ -78,20 +78,18 @@ class ConfigService {
         prefs.getBool(_keyVibrationsEnabled) ?? _defaultVibrationsEnabled;
 
     // Save the initial values to SharedPreferences
-    prefs.setInt(_keyPointLimit, _pointLimit);
-    prefs.setInt(_keyCaboPenalty, _caboPenalty);
-    prefs.setInt(_keyGameMode, _gameMode);
-    prefs.setBool(_keyMigrationDone, _migrationDone);
-    prefs.setBool(_keySortingOption, _sortingOption);
-    prefs.setBool(_keySortingDirection, _sortingDirection);
-    prefs.setBool(_keyShowActiveGamesOnly, _showActiveGamesOnly);
-    prefs.setBool(_keyRotateShuffler, _rotateShuffler);
-    prefs.setBool(_keyVibrationsEnabled, _vibrationsEnabled);
+    await prefs.setInt(_keyPointLimit, _pointLimit);
+    await prefs.setInt(_keyCaboPenalty, _caboPenalty);
+    await prefs.setInt(_keyGameMode, _gameMode);
+    await prefs.setBool(_keyMigrationDone, _migrationDone);
+    await prefs.setBool(_keySortingOption, _sortingOption);
+    await prefs.setBool(_keySortingDirection, _sortingDirection);
+    await prefs.setBool(_keyShowActiveGamesOnly, _showActiveGamesOnly);
+    await prefs.setBool(_keyRotateShuffler, _rotateShuffler);
+    await prefs.setBool(_keyVibrationsEnabled, _vibrationsEnabled);
   }
 
-  static bool getVibrationsEnabled() {
-    return _vibrationsEnabled;
-  }
+  static bool getVibrationsEnabled() => _vibrationsEnabled;
 
   static Future<void> setVibrationsEnabled(bool enabled) async {
     final prefs = await SharedPreferences.getInstance();
@@ -175,12 +173,11 @@ class ConfigService {
   }
 
   /// Getter for the sorting option.
-  static SortOption getSortingOption() {
-    return _sortingOption == true ? SortOption.date : SortOption.title;
-  }
+  static SortOption getSortingOption() =>
+      _sortingOption == true ? SortOption.date : SortOption.title;
 
   /// Setter for the sorting option.
-  /// [option] is the new value to be set.
+  /// [sortOption] is the new value to be set.
   static Future<void> setSortingOption(SortOption sortOption) async {
     final prefs = await SharedPreferences.getInstance();
     final option = sortOption == SortOption.date;
@@ -189,14 +186,12 @@ class ConfigService {
   }
 
   /// Getter for the sorting direction.
-  static SortDirection getSortingDirection() {
-    return _sortingDirection == true
-        ? SortDirection.descending
-        : SortDirection.ascending;
-  }
+  static SortDirection getSortingDirection() => _sortingDirection == true
+      ? SortDirection.descending
+      : SortDirection.ascending;
 
   /// Setter for the sorting direction.
-  /// [direction] is the new value to be set.
+  /// [sortDirection] is the new value to be set.
   static Future<void> setSortingDirection(SortDirection sortDirection) async {
     final prefs = await SharedPreferences.getInstance();
     final direction = sortDirection == SortDirection.descending;

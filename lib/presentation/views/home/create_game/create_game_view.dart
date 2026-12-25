@@ -1,5 +1,6 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/app_routes.dart';
 import 'package:cabo_counter/core/common.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/core/enums.dart';
@@ -13,10 +14,12 @@ import 'package:cabo_counter/presentation/components/widgets/buttons/animated_ic
 import 'package:cabo_counter/presentation/components/widgets/buttons/animated_text_button.dart';
 import 'package:cabo_counter/presentation/components/widgets/grouped_lists/active_game_list_set.dart';
 import 'package:cabo_counter/presentation/components/widgets/grouped_lists/active_game_list_tile.dart';
+import 'package:cabo_counter/presentation/components/widgets/tiles/player_tile.dart';
 import 'package:cabo_counter/presentation/views/home/active_game/active_game_view.dart';
 import 'package:cabo_counter/presentation/views/home/create_game/mode_selection_view.dart';
 import 'package:cabo_counter/services/config_service.dart';
 import 'package:cabo_counter/services/vibration_service.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -47,40 +50,58 @@ class CreateGameView extends StatefulWidget {
 }
 
 class _CreateGameViewState extends State<CreateGameView> {
-  final TextEditingController titleController = TextEditingController();
+  List<String> suggestedNames = [];
+
+  late GameMode selectedGameMode;
+
+  late final TextEditingController titleController;
+  List<FocusNode> playerNameFocusNodes = [];
+  List<TextEditingController> playerNameControllers = [];
 
   final int minPlayers = 2;
   final int maxPlayers = 5;
 
-  List<FocusNode> playerNameFocusNodes = [];
-  List<TextEditingController> playerNameControllers = [];
-
-  /// Variable to hold the selected game mode.
-  late GameMode selectedGameMode;
-
   bool get hasReachedMaxPlayers => playerNameControllers.length >= maxPlayers;
+
   bool get hasReachedMinPlayers => playerNameControllers.length <= minPlayers;
+
+  // Empty title or title with text excluding only whitespaces
+  bool get isValidTitle =>
+      titleController.text.isEmpty || titleController.text.trim().isNotEmpty;
+
+  bool get everyPlayerHasAName => playerNameControllers.every(
+    (controller) => controller.text.trim().isNotEmpty,
+  );
+
   bool get isValidGame =>
       selectedGameMode != GameMode.none &&
+      isValidTitle &&
       playerNameControllers.length >= 2 &&
       everyPlayerHasAName;
+
+  List<String> get displayedSuggestedNames => suggestedNames
+      .where(
+        (name) => !playerNameControllers
+            .map((controller) => controller.text.trim())
+            .contains(name),
+      )
+      .toList();
 
   @override
   void initState() {
     super.initState();
     selectedGameMode = widget.gameMode;
-    titleController.text = widget.gameTitle ?? '';
-
+    loadSuggestedPlayers();
     initializeController();
   }
 
   @override
   void dispose() {
     titleController.dispose();
-    for (var controller in playerNameControllers) {
+    for (final controller in playerNameControllers) {
       controller.dispose();
     }
-    for (var focusnode in playerNameFocusNodes) {
+    for (final focusnode in playerNameFocusNodes) {
       focusnode.dispose();
     }
 
@@ -114,7 +135,6 @@ class _CreateGameViewState extends State<CreateGameView> {
                     bottom: MediaQuery.of(context).viewInsets.bottom,
                   ),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 10),
@@ -131,6 +151,12 @@ class _CreateGameViewState extends State<CreateGameView> {
                                 maxLength: 24,
                                 textAlign: TextAlign.right,
                                 controller: titleController,
+                                // Prevents whitespace-only titles
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.deny(
+                                    RegExp(r'^\s+'),
+                                  ),
+                                ],
                                 decoration: InputDecoration(
                                   counterText: '',
                                   hint: Text(
@@ -156,6 +182,9 @@ class _CreateGameViewState extends State<CreateGameView> {
                                 final result = await Navigator.push(
                                   context,
                                   adaptivePageRoute(
+                                    settings: const RouteSettings(
+                                      name: AppRoutes.createGameMode,
+                                    ),
                                     builder: (context) => ModeSelectionView(
                                       pointLimit: ConfigService.getPointLimit(),
                                       showDeselection: false,
@@ -177,6 +206,62 @@ class _CreateGameViewState extends State<CreateGameView> {
                         content: const [],
                         subtitle:
                             '${playerNameControllers.length} / $maxPlayers',
+                      ),
+
+                      // Player recommendations
+                      AnimatedSize(
+                        alignment: Alignment.topLeft,
+                        duration: const Duration(milliseconds: 150),
+                        curve: Curves.easeInOutCubicEmphasized,
+                        reverseDuration: const Duration(milliseconds: 100),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child:
+                              displayedSuggestedNames.isNotEmpty &&
+                                  !(hasReachedMaxPlayers && everyPlayerHasAName)
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                      ),
+                                      child: Text(
+                                        loc.suggestions,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: CustomTheme.hintTextColor,
+                                        ),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 2,
+                                      ),
+                                      child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(
+                                          spacing: 10,
+                                          children: [
+                                            const SizedBox.shrink(),
+                                            ...displayedSuggestedNames.map(
+                                              (name) => PlayerTile(
+                                                key: ValueKey(name),
+                                                name: name,
+                                                onPressed: () {
+                                                  addPlayer(name);
+                                                },
+                                              ),
+                                            ),
+                                            const SizedBox.shrink(),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : null,
+                        ),
                       ),
 
                       // Players
@@ -201,144 +286,137 @@ class _CreateGameViewState extends State<CreateGameView> {
                             }
                           });
                         },
-                        itemBuilder: (context, index) {
-                          return Padding(
-                            key: ValueKey(index),
-                            padding: const EdgeInsets.symmetric(vertical: 5.0),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: CustomTheme.tileColor,
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              child: Row(
-                                spacing: 4,
-                                children: [
-                                  // Remove button
-                                  AnimatedIconButton(
-                                    icon: AppIcons.remove_player,
-                                    color: CustomTheme.red,
-                                    onPressed: () =>
-                                        removePlayerTextfield(index),
-                                  ),
-
-                                  // Name field
-                                  Expanded(
-                                    child: TextField(
-                                      controller: playerNameControllers[index],
-                                      focusNode: playerNameFocusNodes[index],
-                                      maxLength: 12,
-                                      style: const TextStyle(
-                                        color: CustomTheme.textColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                      cursorColor: CustomTheme.primaryColor,
-                                      decoration: InputDecoration(
-                                        isCollapsed: true,
-                                        hint: Text(
-                                          '${loc.player} ${index + 1}',
-                                          style: TextStyle(
-                                            color: CustomTheme.hintTextColor,
-                                          ),
-                                        ),
-                                        counterText: '',
-                                        border: InputBorder.none,
-                                      ),
-                                      textInputAction:
-                                          index + 1 <
-                                              playerNameControllers.length
-                                          ? TextInputAction.next
-                                          : TextInputAction.done,
-                                      onSubmitted: (_) {
-                                        if (index + 1 <
-                                            playerNameFocusNodes.length) {
-                                          final nextNode =
-                                              playerNameFocusNodes[index + 1];
-                                          nextNode.requestFocus();
-                                          WidgetsBinding.instance
-                                              .addPostFrameCallback((_) {
-                                                final nextContext =
-                                                    nextNode.context;
-                                                if (nextContext != null) {
-                                                  Scrollable.ensureVisible(
-                                                    nextContext,
-                                                    alignment: 0.5,
-                                                    duration: const Duration(
-                                                      milliseconds: 200,
-                                                    ),
-                                                    curve: Curves.easeInOut,
-                                                  );
-                                                }
-                                              });
-                                        } else {
-                                          FocusScope.of(context).unfocus();
-                                        }
-                                      },
-                                    ),
-                                  ),
-
-                                  // Drag handle
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 6.0,
-                                    ),
-                                    child: ReorderableDragStartListener(
-                                      index: index,
-                                      child: AppIcon(
-                                        AppIcons.drag,
-                                        color: CustomTheme.subtitleColor,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                        itemBuilder: (context, index) => Padding(
+                          key: ValueKey(index),
+                          padding: const EdgeInsets.symmetric(vertical: 5.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: CustomTheme.tileColor,
+                              borderRadius: BorderRadius.circular(14),
                             ),
-                          );
-                        },
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Row(
+                              spacing: 4,
+                              children: [
+                                // Remove button
+                                AnimatedIconButton(
+                                  icon: AppIcons.remove_player,
+                                  color: CustomTheme.red,
+                                  onPressed: () => removePlayerTextfield(index),
+                                ),
+
+                                // Name field
+                                Expanded(
+                                  child: TextField(
+                                    controller: playerNameControllers[index],
+                                    focusNode: playerNameFocusNodes[index],
+                                    maxLength: 12,
+                                    style: const TextStyle(
+                                      color: CustomTheme.textColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    cursorColor: CustomTheme.primaryColor,
+                                    decoration: InputDecoration(
+                                      isCollapsed: true,
+                                      hint: Text(
+                                        '${loc.player} ${index + 1}',
+                                        style: TextStyle(
+                                          color: CustomTheme.hintTextColor,
+                                        ),
+                                      ),
+                                      counterText: '',
+                                      border: InputBorder.none,
+                                    ),
+                                    textInputAction:
+                                        index + 1 < playerNameControllers.length
+                                        ? TextInputAction.next
+                                        : TextInputAction.done,
+                                    onSubmitted: (_) {
+                                      if (index + 1 <
+                                          playerNameFocusNodes.length) {
+                                        final nextNode =
+                                            playerNameFocusNodes[index + 1];
+                                        nextNode.requestFocus();
+                                        WidgetsBinding.instance
+                                            .addPostFrameCallback((_) {
+                                              final nextContext =
+                                                  nextNode.context;
+                                              if (nextContext != null) {
+                                                Scrollable.ensureVisible(
+                                                  nextContext,
+                                                  alignment: 0.5,
+                                                  duration: const Duration(
+                                                    milliseconds: 200,
+                                                  ),
+                                                  curve: Curves.easeInOut,
+                                                );
+                                              }
+                                            });
+                                      } else {
+                                        FocusScope.of(context).unfocus();
+                                      }
+                                    },
+                                  ),
+                                ),
+
+                                // Drag handle
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6.0,
+                                  ),
+                                  child: ReorderableDragStartListener(
+                                    index: index,
+                                    child: AppIcon(
+                                      AppIcons.drag,
+                                      color: CustomTheme.subtitleColor,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                         proxyDecorator:
                             (
                               Widget child,
                               int index,
                               Animation<double> animation,
-                            ) {
-                              return AnimatedBuilder(
-                                animation: animation,
-                                builder: (context, _) {
-                                  final overlayOpacity = 0.08 * animation.value;
-                                  return Material(
-                                    color: Colors.transparent,
-                                    elevation: 6.0,
-                                    shadowColor: Colors.black,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                    ),
-                                    child: Stack(
-                                      children: [
-                                        child,
-                                        Positioned.fill(
-                                          child: IgnorePointer(
-                                            child: Container(
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                    vertical: 5.0,
-                                                  ),
-                                              decoration: BoxDecoration(
-                                                color: Colors.white.withValues(
-                                                  alpha: overlayOpacity,
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(14),
+                            ) => AnimatedBuilder(
+                              animation: animation,
+                              builder: (context, _) {
+                                final overlayOpacity = 0.08 * animation.value;
+                                return Material(
+                                  color: Colors.transparent,
+                                  elevation: 6.0,
+                                  shadowColor: Colors.black,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                  child: Stack(
+                                    children: [
+                                      child,
+                                      Positioned.fill(
+                                        child: IgnorePointer(
+                                          child: Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              vertical: 5.0,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.white.withValues(
+                                                alpha: overlayOpacity,
                                               ),
+                                              borderRadius:
+                                                  BorderRadius.circular(14),
                                             ),
                                           ),
                                         ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              );
-                            },
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
                       ),
                       hasReachedMaxPlayers
                           ? const SizedBox(width: double.infinity)
@@ -372,43 +450,83 @@ class _CreateGameViewState extends State<CreateGameView> {
     );
   }
 
-  void initializeController() {
-    // Prefill player
-    if (widget.players != null) {
-      for (var player in widget.players!) {
-        final controller = TextEditingController(text: player);
-        controller.addListener(() => setState(() {}));
-        playerNameControllers.add(controller);
-        playerNameFocusNodes.add(FocusNode());
-      }
-    } else {
-      playerNameControllers = List.generate(
-        minPlayers,
-        (index) => TextEditingController()..addListener(() => setState(() {})),
-      );
-      playerNameFocusNodes = List.generate(minPlayers, (index) => FocusNode());
-    }
+  /// Loads the data from the database
+  Future<void> loadSuggestedPlayers() async {
+    final db = context.read<AppDatabase>();
+    final frequencies = await db.gameSessionDao
+        .getPlayerNamesFrequencyFromLast30Days();
+
+    const int nameThreshold = 2;
+    final List<String> commonNames =
+        frequencies.keys
+            .where((name) => frequencies[name]! >= nameThreshold)
+            .toList()
+          ..sort((a, b) => frequencies[b]!.compareTo(frequencies[a]!));
+
+    if (!mounted) return;
+    setState(() => suggestedNames = commonNames);
   }
 
-  void addPlayerTextfield() {
+  void initializeController() {
+    titleController = TextEditingController();
+    titleController.text = widget.gameTitle ?? '';
+    titleController.addListener(() => setState(() {}));
+
+    // Prefill player
+    final names = widget.players ?? List.filled(minPlayers, '');
+    playerNameControllers = [
+      for (final name in names) createPlayerController(name),
+    ];
+    playerNameFocusNodes = [for (final _ in names) FocusNode()];
+  }
+
+  /// Creates a player controller with an optional prefilled [playerName]
+  TextEditingController createPlayerController([String playerName = '']) =>
+      TextEditingController(text: playerName)
+        ..addListener(() => setState(() {}));
+
+  void addPlayerTextfield({bool requestFocus = true}) {
     setState(() {
       playerNameControllers.add(
         TextEditingController()..addListener(() => setState(() {})),
       );
       playerNameFocusNodes.add(FocusNode());
     });
+
+    if (!requestFocus) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       playerNameFocusNodes.last.requestFocus();
     });
   }
 
   void removePlayerTextfield(int index) {
-    setState(() {
-      playerNameControllers[index].dispose();
-      playerNameControllers.removeAt(index);
-      playerNameFocusNodes[index].dispose();
-      playerNameFocusNodes.removeAt(index);
-    });
+    if (hasReachedMinPlayers) {
+      playerNameControllers[index].clear();
+    } else {
+      setState(() {
+        playerNameControllers[index].dispose();
+        playerNameControllers.removeAt(index);
+        playerNameFocusNodes[index].dispose();
+        playerNameFocusNodes.removeAt(index);
+      });
+    }
+  }
+
+  /// Adds a player with the given [name] to the first empty controller or
+  /// creates a new one if none is free
+  void addPlayer(String name) {
+    // Add player name in the first empty controller
+    for (final c in playerNameControllers) {
+      if (c.text.trim().isEmpty) {
+        c.text = name;
+        return;
+      }
+    }
+    // If not reached max players, add a new controller with the name
+    if (!hasReachedMaxPlayers) {
+      addPlayerTextfield(requestFocus: false);
+      playerNameControllers[playerNameControllers.length - 1].text = name;
+    }
   }
 
   /// Returns a widget that displays the currently selected game mode in the View.
@@ -431,11 +549,6 @@ class _CreateGameViewState extends State<CreateGameView> {
     }
   }
 
-  /// Checks if every player has a name.
-  /// Returns true if all players have a name, false otherwise.
-  bool get everyPlayerHasAName =>
-      playerNameControllers.every((controller) => controller.text != '');
-
   /// Creates a new gameSession and navigates to the active game view.
   /// This method creates a new gameSession object with the provided attributes in the text fields.
   /// It then adds the game session to the game manager and navigates to the active game view.
@@ -445,8 +558,8 @@ class _CreateGameViewState extends State<CreateGameView> {
 
     // Collect player names from the text controllers.
     List<String> playerNames = [];
-    for (var controller in playerNameControllers) {
-      playerNames.add(controller.text);
+    for (final controller in playerNameControllers) {
+      playerNames.add(controller.text.trim());
     }
 
     // Create a list of Player objects with unique IDs and the corresponding attributes
@@ -463,9 +576,10 @@ class _CreateGameViewState extends State<CreateGameView> {
       );
     }
 
-    final String title = titleController.text == ''
+    final String trimmedTitle = titleController.text.trim();
+    final String title = trimmedTitle.isEmpty
         ? getFallbackGameTitle()
-        : titleController.text;
+        : trimmedTitle;
 
     final bool isPointsLimitEnabled = selectedGameMode == GameMode.pointLimit;
 
@@ -486,6 +600,10 @@ class _CreateGameViewState extends State<CreateGameView> {
     Navigator.pushAndRemoveUntil(
       context,
       adaptivePageRoute(
+        settings: RouteSettings(
+          name: AppRoutes.game,
+          arguments: gameSession.routeArguments,
+        ),
         builder: (context) => ActiveGameView(
           gameSession: gameSession,
           onSessionsUpdated: widget.onSessionsUpdated,

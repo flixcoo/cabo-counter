@@ -42,15 +42,18 @@ class PlayerDao extends DatabaseAccessor<AppDatabase> with _$PlayerDaoMixin {
       ..where((tbl) => tbl.gameSessionId.equals(gameSessionId));
     final playerResults = await query.get();
 
-    return playerResults.map((row) {
-      return Player(
-        id: row.id,
-        gameSessionId: row.gameSessionId,
-        name: row.name,
-        position: row.position,
-        totalScore: row.totalScore,
-      );
-    }).toList()..sort((a, b) => a.position.compareTo(b.position));
+    return playerResults
+        .map(
+          (row) => Player(
+            id: row.id,
+            gameSessionId: row.gameSessionId,
+            name: row.name,
+            position: row.position,
+            totalScore: row.totalScore,
+          ),
+        )
+        .toList()
+      ..sort((a, b) => a.position.compareTo(b.position));
   }
 
   /// Retrieves a players position by its id

@@ -27,7 +27,11 @@ class CustomStepper extends StatefulWidget {
     required this.step,
     required this.onChanged,
     this.initialValue,
-  });
+  }) : assert(
+         minValue <= maxValue,
+         'minValue must not be greater than maxValue',
+       ),
+       assert(step > 0, 'step must be greater than 0');
 
   @override
   State<CustomStepper> createState() => _CustomStepperState();
@@ -44,31 +48,29 @@ class _CustomStepperState extends State<CustomStepper> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        OpacityButton.icon(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          onPressed: _decrement,
-          icon: AppIcons.minus,
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    mainAxisAlignment: MainAxisAlignment.end,
+    children: [
+      OpacityButton.icon(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        onPressed: _decrement,
+        icon: AppIcons.minus,
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12.0),
+        child: Text(
+          '$value',
+          style: const TextStyle(fontSize: 18, color: CustomTheme.white),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-          child: Text(
-            '$value',
-            style: const TextStyle(fontSize: 18, color: CustomTheme.white),
-          ),
-        ),
-        OpacityButton.icon(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          onPressed: _increment,
-          icon: AppIcons.add,
-        ),
-      ],
-    );
-  }
+      ),
+      OpacityButton.icon(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        onPressed: _increment,
+        icon: AppIcons.add,
+      ),
+    ],
+  );
 
   void _increment() {
     if (value + widget.step <= widget.maxValue) {

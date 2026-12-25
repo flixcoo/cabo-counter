@@ -12,13 +12,11 @@ class HapticBackButton extends StatefulWidget {
 
 class _HapticBackButtonState extends State<HapticBackButton> {
   @override
-  Widget build(BuildContext context) {
-    return AnimatedIconButton(
-      icon: AppIcons.back,
-      onPressed: () async {
-        VibrationService.selectionClick();
-        Navigator.of(context).maybePop();
-      },
-    );
-  }
+  Widget build(BuildContext context) => AnimatedIconButton(
+    icon: AppIcons.back,
+    onPressed: () async {
+      VibrationService.selectionClick();
+      Navigator.of(context).maybePop();
+    },
+  );
 }

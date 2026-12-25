@@ -39,7 +39,24 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
+  /// Inserts all given [gameSessions] into the database.
+  Future<void> addGameSessionsAsList(List<GameSession> gameSessions) async {
+    await transaction(() async {
+      for (final gameSession in gameSessions) {
+        await addGameSession(gameSession);
+      }
+    });
+  }
+
   /* Read */
+
+  /// Retrieves the IDs of all game sessions in the database.
+  Future<Set<String>> getAllGameSessionIds() async {
+    final query = selectOnly(gameSessionTable)
+      ..addColumns([gameSessionTable.id]);
+    final rows = await query.get();
+    return rows.map((row) => row.read(gameSessionTable.id)!).toSet();
+  }
 
   /// Retrieves all game sessions from the database.
   Future<List<GameSession>> getAllGameSessions() async {
@@ -104,6 +121,31 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
     return gameSession;
   }
 
+  /// Retrieves how often each player name occurred in game sessions of the
+  /// last 30 days. Returns a map of player name to frequency.
+  Future<Map<String, int>> getPlayerNamesFrequencyFromLast30Days() async {
+    final players = db.playerTable;
+    final nameCount = players.gameSessionId.count(distinct: true);
+
+    final lastGameIds = selectOnly(gameSessionTable)
+      ..addColumns([gameSessionTable.id])
+      ..where(
+        gameSessionTable.createdAt.isBiggerThanValue(
+          DateTime.now().subtract(const Duration(days: 30)),
+        ),
+      );
+
+    final query = selectOnly(players)
+      ..addColumns([players.name, nameCount])
+      ..where(players.gameSessionId.isInQuery(lastGameIds))
+      ..groupBy([players.name]);
+
+    final rows = await query.get();
+    return {
+      for (final row in rows) row.read(players.name)!: row.read(nameCount)!,
+    };
+  }
+
   /* Update */
 
   /// Updates the game finish status of a specific game session.
@@ -120,6 +162,18 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
     return rowsAffected > 0;
   }
 
+  /// Replaces the stored game sessions with the given [gameSessions].
+  /// Existing sessions with the same ID are deleted including their players
+  /// and rounds before the new data is inserted.
+  Future<void> replaceGameSessions(List<GameSession> gameSessions) async {
+    await transaction(() async {
+      for (final gameSession in gameSessions) {
+        await deleteGameSession(gameSessionId: gameSession.id);
+      }
+      await addGameSessionsAsList(gameSessions);
+    });
+  }
+
   /* Delete */
 
   /// Deletes the game session with the given [gameSessionId].
@@ -134,7 +188,6 @@ class GameSessionDao extends DatabaseAccessor<AppDatabase>
   /// Deletes all game sessions from the database.
   /// This method removes all entries from the [gameSessionTable].
   /// Returns `true` if any rows were deleted, `false` otherwise.
-  Future<bool> deleteAllGames() async {
-    return (await delete(gameSessionTable).go() > 0);
-  }
+  Future<bool> deleteAllGames() async =>
+      (await delete(gameSessionTable).go() > 0);
 }

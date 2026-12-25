@@ -74,10 +74,29 @@
     }
   },
   "end_of_game_title": "Spiel beendet",
+  "error_feedback_action": "Melden",
+  "error_feedback_contact": "Kontakt",
+  "error_feedback_description": "Wenn du einen Fehler entdeckt hast, kannst du ihn hier melden. Eine genaue Fehlerbeschreibung hilft uns den Fehler selbst reproduzieren zu können. Falls du möchtest, kannst du deine Kontaktdaten hinterlassen, damit wir dich im Zweifelsfall noch einmal kontaktieren können, falls wir weitere Fragen haben.",
+  "error_feedback_email": "E-Mail",
+  "error_feedback_email_hint": "name@beispiel.de",
+  "error_feedback_email_invalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
+  "error_feedback_message": "Was ist passiert?",
+  "error_feedback_message_hint": "z. B. Ich wollte gerade eine Runde eintragen, als …",
+  "error_feedback_name_hint": "Dein Name",
+  "error_feedback_optional": "Optional",
+  "error_feedback_send": "Feedback senden",
+  "error_feedback_send_failed": "Dein Feedback konnte nicht gesendet werden. Bitte versuche es erneut.",
+  "error_feedback_snackbar": "Ein Fehler ist aufgetreten.",
+  "error_feedback_thanks": "Danke für dein Feedback!",
+  "error_feedback_title": "Fehler melden",
   "export_data": "Spieldaten exportieren",
   "export_error_message": "Datei konnte nicht exportiert werden",
   "export_error_title": "Fehler",
   "export_game": "Spiel exportieren",
+  "feedback_and_contact": "Feedback & Kontakt",
+  "feedback_description": "Teile uns deine Ideen, Wünsche oder Probleme mit. Wenn du magst, hinterlasse deine Kontaktdaten für Rückfragen.",
+  "feedback_message": "Dein Feedback",
+  "feedback_message_hint": "z. B. Ich würde mir wünschen, dass …",
   "filter": "Filter",
   "game": "Spiel",
   "game_data": "Spieldaten",
@@ -85,15 +104,39 @@
   "game_name": "Spielname",
   "gamemode": "Spielmodus",
   "games": "Spiele",
+  "give_feedback": "Feedback geben",
   "haptic_feedback": "Haptisches Feedback",
   "home": "Home",
   "id_error_message": "Das Spiel hat bisher noch keine ID zugewiesen bekommen. Falls du das Spiel löschen möchtest, mache das bitte über das Hauptmenü. Alle neu erstellten Spiele haben eine ID.",
   "id_error_title": "ID Fehler",
   "import_data": "Spieldaten importieren",
+  "import_duplicates_title": "Spiele bereits vorhanden",
   "import_format_error_message": "Die Datei ist kein gültiges JSON-Format oder enthält ungültige Daten.",
   "import_format_error_title": "Falsches Format",
   "import_generic_error_message": "Der Import ist fehlgeschlagen.",
   "import_generic_error_title": "Import fehlgeschlagen",
+  "import_more_games": "+ {count} weitere",
+  "@import_more_games": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "import_new_games_message": "{importedGamesAmount, plural, =0{{duplicateGamesAmount, plural, =1{Dieses Spiel ist bereits vorhanden und konnte nicht importiert werden:} other{Alle {duplicateGamesAmount} Spiele sind bereits vorhanden und konnten nicht importiert werden:}}} other{{importedGamesAmount} von {allGamesAmount} Spielen wurden erfolgreich importiert. {duplicateGamesAmount, plural, =1{Ein Spiel ist bereits vorhanden und konnte nicht importiert werden:} other{{duplicateGamesAmount} Spiele sind bereits vorhanden und konnten nicht importiert werden:}}}}",
+  "@import_new_games_message": {
+    "placeholders": {
+      "allGamesAmount": {
+        "type": "int"
+      },
+      "importedGamesAmount": {
+        "type": "int"
+      },
+      "duplicateGamesAmount": {
+        "type": "int"
+      }
+    }
+  },
   "import_success_message": "Die Spieldaten wurden erfolgreich importiert.",
   "import_success_title": "Import erfolgreich",
   "import_validation_error_message": "Es wurden keine Cabo-Counter Spieldaten gefunden. Bitte stellen Sie sicher, dass es sich um eine gültige Cabo-Counter Exportdatei handelt.",
@@ -104,7 +147,7 @@
   "licenses": "Lizenzen",
   "longest_win_streak": "Längste Siegesserie",
   "longest_win_streak_description": "Längste ununterbrochene Reihe gewonnener Runden",
-  "mail_developer": "E-Mail an Entwickler",
+  "mail_developer": "Entwickler kontaktieren",
   "mode": "Modus",
   "name": "Name",
   "new_game": "Neues Spiel",
@@ -120,6 +163,15 @@
   "only_active_game_title": "Nur aktive Spiele",
   "only_active_games": "Nur aktive Spiele werden angezeigt",
   "overview": "Übersicht",
+  "overwrite": "Überschreiben",
+  "overwrite_games_message": "{duplicateGamesAmount, plural, =1{Möchtest du das lokale Spiel mit dem importierten überschreiben?} other{Möchtest du deine lokalen Spiele mit den importierten überschreiben?}}",
+  "@overwrite_games_message": {
+    "placeholders": {
+      "duplicateGamesAmount": {
+        "type": "int"
+      }
+    }
+  },
   "player": "Spieler:in",
   "players": "Spieler:innen",
   "point": "Punkt",
@@ -140,7 +192,7 @@
   "privacy_policy": "Datenschutzerklärung",
   "received_cabo_penalties": "Erhaltene Cabo-Strafen",
   "received_cabo_penalties_description": "Über das ganze Spiel erhaltene Cabo-Strafen",
-  "report_error": "Fehler melden",
+  "report_error": "Fehler auf GitHub melden",
   "reset": "Zurücksetzen",
   "reset_config_message": "Möchtest du deine Einstellungen zurücksetzen?",
   "reset_config_title": "Einstellungen zurücksetzen",
@@ -154,15 +206,19 @@
   "rounds_won_description": "Anzahl an Runden, die mit 0 Punkten gewertet wurden",
   "score_table": "Punktetabelle",
   "settings": "Einstellungen",
+  "skip": "Überspringen",
   "sort_by": "Sortieren nach",
   "sort_order": "Reihenfolge",
   "standard_game_title": "Spiel vom {date}",
   "standard_mode": "Standard-Modus",
   "statistics": "Statistiken",
   "submit": "Bestätigen",
+  "suggestions": "Vorschläge",
   "support_me": "Unterstütze mich",
   "unlimited": "Unbegrenzt",
   "unlimited_description": "Es wird so lange gespielt, bis ihr keine Lust mehr habt. Das Spiel kann jederzeit manuell beendet werden.",
+  "unnamed_player": "Unbenannte:r Spieler:in",
+  "untitled_game": "Unbenanntes Spiel",
   "version": "Version",
   "whats_new": "Was ist Neu?",
   "who_has_kamikaze": "Wer hat Kamikaze?",

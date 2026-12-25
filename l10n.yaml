@@ -4,3 +4,4 @@ untranslated-messages-file: lib/l10n/arb/untranslated_messages.json
 nullable-getter: false
 output-localization-file: app_localizations.dart
 output-dir: lib/l10n/generated
+header: "// ignore_for_file: deprecated_member_use"

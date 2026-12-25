@@ -176,7 +176,7 @@ void main() {
 
         expect(fetchedSessions.length, expected.length);
 
-        for (var session in fetchedSessions) {
+        for (final session in fetchedSessions) {
           final expectedSession = expected[session.id];
           if (expectedSession == null) {
             fail('Unexpected game session ID: ${session.id}');
@@ -245,6 +245,33 @@ void main() {
       },
     );
 
+    test('Inserting multiple game sessions works correctly', () async {
+      final newSessions = [gameSession, gameSession2];
+
+      await database.gameSessionDao.addGameSessionsAsList(newSessions);
+
+      final fetchedSessions = await database.gameSessionDao
+          .getAllGameSessions();
+
+      expect(fetchedSessions.length, newSessions.length);
+
+      // getAllGameSessions doesn't guarantee an order, so match by ID.
+      final expected = {for (final s in newSessions) s.id: s};
+
+      for (final session in fetchedSessions) {
+        final expectedSession = expected[session.id];
+        if (expectedSession == null) {
+          fail('Unexpected game session ID: ${session.id}');
+        }
+        expect(session.title, expectedSession.title);
+        expect(session.pointLimit, expectedSession.pointLimit);
+        expect(session.caboPenalty, expectedSession.caboPenalty);
+        expect(session.isGameFinished, expectedSession.isGameFinished);
+        expect(session.players.length, expectedSession.players.length);
+        expect(session.roundList.length, expectedSession.roundList.length);
+      }
+    });
+
     test('Deleting a game session works correctly', () async {
       await database.gameSessionDao.addGameSession(gameSession);
       var session = await database.gameSessionDao.getGameSessionById(
@@ -299,6 +326,55 @@ void main() {
       );
       expect(updatedSession, isNotNull);
       expect(updatedSession!.isGameFinished, isFalse);
+    });
+
+    group('Player name frequency', () {
+      Future<void> addGame(String id, List<String> names, {int daysAgo = 0}) =>
+          database.gameSessionDao.addGameSession(
+            GameSession(
+              id: id,
+              createdAt: DateTime.now().subtract(Duration(days: daysAgo)),
+              isGameFinished: false,
+              title: id,
+              pointLimit: 100,
+              caboPenalty: 5,
+              players: [
+                for (final (index, name) in names.indexed)
+                  Player(gameSessionId: id, name: name, position: index),
+              ],
+              roundList: [],
+            ),
+          );
+
+      test('Counts the games each player name occurred in', () async {
+        await addGame('game1', ['Anna', 'Ben']);
+        await addGame('game2', ['Anna', 'Ben']);
+        await addGame('game3', ['Anna', 'Cara']);
+
+        final frequencies = await database.gameSessionDao
+            .getPlayerNamesFrequencyFromLast30Days();
+
+        expect(frequencies, {'Anna': 3, 'Ben': 2, 'Cara': 1});
+      });
+
+      test('Counts a duplicate name within one game only once', () async {
+        await addGame('game1', ['Max', 'Max']);
+
+        final frequencies = await database.gameSessionDao
+            .getPlayerNamesFrequencyFromLast30Days();
+
+        expect(frequencies, {'Max': 1});
+      });
+
+      test('Ignores games older than 30 days', () async {
+        await addGame('recent', ['Anna', 'Ben'], daysAgo: 29);
+        await addGame('old', ['Anna', 'Cara'], daysAgo: 31);
+
+        final frequencies = await database.gameSessionDao
+            .getPlayerNamesFrequencyFromLast30Days();
+
+        expect(frequencies, {'Anna': 1, 'Ben': 1});
+      });
     });
   });
 }
