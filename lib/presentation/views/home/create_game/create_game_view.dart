@@ -456,9 +456,9 @@ class _CreateGameViewState extends State<CreateGameView> {
     final frequencies = await db.gameSessionDao
         .getPlayerNamesFrequencyFromLast30Days();
 
-    const int nameThreshhold = 2;
+    const int nameThreshold = 2;
     final List<String> commonNames = frequencies.keys
-        .where((name) => frequencies[name]! >= nameThreshhold)
+        .where((name) => frequencies[name]! >= nameThreshold)
         .toList();
 
     if (!mounted) return;
