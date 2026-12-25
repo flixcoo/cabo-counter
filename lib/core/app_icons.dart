@@ -120,7 +120,7 @@ abstract class AppIcons {
       Platform.isIOS ? SFIcons.sf_gear : Icons.settings;
 
   static IconData get share =>
-      Platform.isIOS ? SFIcons.sf_square_and_arrow_up_fill : Icons.share;
+      Platform.isIOS ? SFIcons.sf_square_and_arrow_up : Icons.share;
 
   static IconData get shuffle_cards =>
       Platform.isIOS ? SFIcons.sf_rectangle_on_rectangle_angled : Icons.casino;
