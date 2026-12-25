@@ -127,13 +127,7 @@ class _HomeViewState extends State<HomeView> {
                 duration: const Duration(milliseconds: 800),
               ),
               enableSwitchAnimation: true,
-              switchAnimationConfig: const SwitchAnimationConfig(
-                duration: Duration(milliseconds: 300),
-                switchInCurve: Curves.linear,
-                switchOutCurve: Curves.linear,
-                transitionBuilder: AnimatedSwitcher.defaultTransitionBuilder,
-                layoutBuilder: AnimatedSwitcher.defaultLayoutBuilder,
-              ),
+              switchAnimationConfig: const SwitchAnimationConfig(),
               child: ListView.builder(
                 padding: EdgeInsets.only(
                   bottom: MediaQuery.paddingOf(context).bottom + 80,
@@ -327,7 +321,6 @@ class _HomeViewState extends State<HomeView> {
           iconColor: CustomTheme.red,
           actions: [
             CustomPopupAction(
-              style: CustomPopupActionStyle.primary,
               returnValue: true,
               isDestructive: true,
               label: loc.delete,

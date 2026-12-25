@@ -125,7 +125,6 @@ class _RoundViewState extends State<RoundView> {
               padding: EdgeInsets.only(bottom: 20 + bottomInset, top: 40),
               child: SafeArea(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     // Round number
                     Padding(
@@ -255,7 +254,6 @@ class _RoundViewState extends State<RoundView> {
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Row(
                 spacing: 10,
-                mainAxisSize: MainAxisSize.max,
                 children: [
                   Expanded(
                     child: AnimtedTextButton(

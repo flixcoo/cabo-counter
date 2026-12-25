@@ -107,11 +107,7 @@ class _CustomPopupActionState<T> extends State<CustomPopupAction<T>>
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            width: 2,
-            color: borderColor,
-            strokeAlign: BorderSide.strokeAlignInside,
-          ),
+          border: Border.all(width: 2, color: borderColor),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         child: Row(

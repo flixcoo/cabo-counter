@@ -23,7 +23,6 @@ class KamikazeSheet extends StatefulWidget {
     GameSessionController gameSession,
   ) async => await showModalBottomSheet<int?>(
     context: context,
-    isDismissible: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,

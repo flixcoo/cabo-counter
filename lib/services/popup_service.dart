@@ -29,13 +29,7 @@ class PopupService {
       message: message,
       icon: icon,
       iconColor: iconColor,
-      actions: [
-        CustomPopupAction<void>(
-          label: loc.ok,
-          style: CustomPopupActionStyle.primary,
-          onPressed: onAfterPop,
-        ),
-      ],
+      actions: [CustomPopupAction<void>(label: loc.ok, onPressed: onAfterPop)],
     );
   }
 

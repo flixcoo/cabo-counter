@@ -122,7 +122,6 @@ class _CreateGameViewState extends State<CreateGameView> {
                     bottom: MediaQuery.of(context).viewInsets.bottom,
                   ),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 10),

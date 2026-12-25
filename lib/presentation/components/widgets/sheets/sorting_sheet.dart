@@ -43,7 +43,6 @@ class SortingSheet extends StatefulWidget {
     required VoidCallback onFilterChanged,
   }) => showModalBottomSheet<void>(
     context: context,
-    isDismissible: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,

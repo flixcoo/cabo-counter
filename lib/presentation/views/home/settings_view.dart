@@ -68,7 +68,6 @@ class _SettingsViewState extends State<SettingsView> {
         padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         child: Column(
           spacing: 10,
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Column(
@@ -267,7 +266,6 @@ class _SettingsViewState extends State<SettingsView> {
                 CustomFormRow(
                   prefixText: loc.build,
                   prefixIcon: AppIcons.number,
-                  onPressed: null,
                   suffixWidget: Text(
                     VersionService.getBuildNumber(),
                     style: const TextStyle(color: CustomTheme.primaryColor),
@@ -290,7 +288,6 @@ class _SettingsViewState extends State<SettingsView> {
     final db = Provider.of<AppDatabase>(context, listen: false);
     final dialogActions = [
       CustomPopupAction<void>(
-        style: CustomPopupActionStyle.primary,
         isDestructive: true,
         onPressed: () async {
           await db.gameSessionDao.deleteAllGames();
@@ -383,8 +380,6 @@ class _SettingsViewState extends State<SettingsView> {
                 ),
               ),
               Column(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final game in result.duplicates.take(
@@ -476,7 +471,6 @@ class _SettingsViewState extends State<SettingsView> {
     final loc = AppLocalizations.of(context);
     final dialogActions = [
       CustomPopupAction<void>(
-        style: CustomPopupActionStyle.primary,
         label: loc.reset,
         onPressed: () {
           ConfigService.resetUserConfig();

@@ -37,7 +37,6 @@ linter:
     use_named_constants: true
 
     # Style
-    avoid_redundant_argument_values: true
     comment_references: true
     directives_ordering: true
     prefer_expression_function_bodies: true

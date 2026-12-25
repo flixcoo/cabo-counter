@@ -356,15 +356,12 @@ class _ActiveGameViewState extends State<ActiveGameView> {
           },
         ),
         Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Center(
               child: ConfettiWidget(
                 blastDirectionality: BlastDirectionality.explosive,
                 particleDrag: 0.07,
                 emissionFrequency: 0.1,
-                numberOfParticles: 10,
                 minBlastForce: 5,
                 maxBlastForce: 20,
                 confettiController: confettiController,
@@ -382,7 +379,6 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     final loc = AppLocalizations.of(context);
 
     final endGameAction = CustomPopupAction<bool>(
-      style: CustomPopupActionStyle.primary,
       isDestructive: true,
       label: loc.end_game,
       returnValue: true,
@@ -492,7 +488,6 @@ class _ActiveGameViewState extends State<ActiveGameView> {
           message: loc.delete_game_message(gameSession.title),
           actions: [
             CustomPopupAction(
-              style: CustomPopupActionStyle.primary,
               isDestructive: true,
               label: loc.delete,
               returnValue: true,

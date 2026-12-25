@@ -71,7 +71,6 @@ class _ScoreEnterTileState extends State<ScoreEnterTile> {
               children: [
                 Row(
                   textBaseline: TextBaseline.alphabetic,
-                  mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   children: [
                     Text(widget.playerName),
@@ -127,10 +126,7 @@ class _ScoreEnterTileState extends State<ScoreEnterTile> {
                     // Even though negative input isnt possible, signed needs
                     // to be true for ios to show the normal keyboard type and
                     // not the numbers input
-                    : const TextInputType.numberWithOptions(
-                        decimal: false,
-                        signed: true,
-                      ),
+                    : const TextInputType.numberWithOptions(signed: true),
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 textInputAction: widget.textInputAction,
                 controller: widget.controller,

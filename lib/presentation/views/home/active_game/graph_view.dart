@@ -72,7 +72,6 @@ class _GraphViewState extends State<GraphView> {
           visible: isGraphAvailable,
           replacement: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
             spacing: 10,
             children: [
               Center(child: AppIcon(AppIcons.chart, size: 60)),
@@ -89,7 +88,6 @@ class _GraphViewState extends State<GraphView> {
           child: SfCartesianChart(
             key: key,
             backgroundColor: CustomTheme.backgroundColor,
-            enableAxisAnimation: false,
             /*zoomPanBehavior: zoomPanBehavior,
             onZoomEnd: (ZoomPanArgs args) {
               if (args.axis?.name != 'rounds') return;
@@ -106,7 +104,6 @@ class _GraphViewState extends State<GraphView> {
             },*/
             legend: const Legend(
               alignment: ChartAlignment.near,
-              overflowMode: LegendItemOverflowMode.scroll,
               isVisible: true,
               position: LegendPosition.bottom,
             ),
@@ -118,7 +115,6 @@ class _GraphViewState extends State<GraphView> {
             ),
             primaryYAxis: NumericAxis(
               labelStyle: const TextStyle(fontWeight: FontWeight.bold),
-              labelAlignment: LabelAlignment.center,
               labelPosition: ChartDataLabelPosition.inside,
               anchorRangeToVisiblePoints: false,
               rangePadding: ChartRangePadding.round,
