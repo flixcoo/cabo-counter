@@ -478,6 +478,7 @@ class _SettingsViewState extends State<SettingsView> {
             stepperKey1 = UniqueKey();
             stepperKey2 = UniqueKey();
             defaultMode = ConfigService.getGameMode();
+            pointLimit = ConfigService.getPointLimit();
             rotateShuffler = ConfigService.getRotateShuffler();
           });
         },
