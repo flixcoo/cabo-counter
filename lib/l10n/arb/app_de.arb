@@ -24,6 +24,7 @@
       }
     }
   },
+  "suggestions": "Vorschläge",
   "bonus_points_title": "Bonus-Punkte!",
   "build": "Build-Nr.",
   "cabo_penalty": "Cabo-Strafe",

@@ -22,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:uuid/uuid.dart';
 
 /// A view for creating a new game session in the Cabo Counter app.
@@ -49,8 +50,13 @@ class CreateGameView extends StatefulWidget {
 }
 
 class _CreateGameViewState extends State<CreateGameView> {
-  late final TextEditingController titleController;
+  bool isLoading = false;
+
+  List<String> suggestedNames = [];
+
   late GameMode selectedGameMode;
+
+  late final TextEditingController titleController;
   List<FocusNode> playerNameFocusNodes = [];
   List<TextEditingController> playerNameControllers = [];
 
@@ -75,10 +81,15 @@ class _CreateGameViewState extends State<CreateGameView> {
       playerNameControllers.length >= 2 &&
       everyPlayerHasAName;
 
+  List<String> get displayedSuggestedNames => suggestedNames
+      .where((name) => !playerNameControllers.map((c) => c.text).contains(name))
+      .toList();
+
   @override
   void initState() {
     super.initState();
     selectedGameMode = widget.gameMode;
+    loadSuggestedPlayers();
     initializeController();
   }
 
@@ -193,6 +204,63 @@ class _CreateGameViewState extends State<CreateGameView> {
                         content: const [],
                         subtitle:
                             '${playerNameControllers.length} / $maxPlayers',
+                      ),
+
+                      // Player recommendations
+                      AnimatedSize(
+                        alignment: Alignment.topLeft,
+                        duration: const Duration(milliseconds: 150),
+                        curve: Curves.easeInOutCubicEmphasized,
+                        reverseDuration: const Duration(milliseconds: 100),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child:
+                              displayedSuggestedNames.isNotEmpty &&
+                                  !hasReachedMaxPlayers
+                              ? Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                      ),
+                                      child: Text(
+                                        loc.suggestions,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: CustomTheme.hintTextColor,
+                                        ),
+                                      ),
+                                    ),
+                                    Skeletonizer(
+                                      enabled: isLoading,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          vertical: 2,
+                                        ),
+                                        child: SingleChildScrollView(
+                                          scrollDirection: Axis.horizontal,
+                                          child: Row(
+                                            spacing: 10,
+                                            children: [
+                                              const SizedBox.shrink(),
+                                              ...displayedSuggestedNames.map(
+                                                (name) => PlayerTile(
+                                                  name: name,
+                                                  onPressed: () =>
+                                                      addPlayer(name),
+                                                ),
+                                              ),
+                                              const SizedBox.shrink(),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : null,
+                        ),
                       ),
 
                       // Players
@@ -381,6 +449,22 @@ class _CreateGameViewState extends State<CreateGameView> {
     );
   }
 
+  /// Loads the data from the database
+  Future<void> loadSuggestedPlayers() async {
+    isLoading = true;
+    final db = context.read<AppDatabase>();
+    final frequencies = await db.gameSessionDao
+        .getPlayerNamesFrequencyFromLast30Days();
+
+    const int nameThreshhold = 2;
+    final List<String> commonNames = frequencies.keys
+        .where((name) => frequencies[name]! >= nameThreshhold)
+        .toList();
+
+    setState(() => suggestedNames = commonNames);
+    isLoading = false;
+  }
+
   void initializeController() {
     titleController = TextEditingController();
     titleController.text = widget.gameTitle ?? '';
@@ -421,6 +505,23 @@ class _CreateGameViewState extends State<CreateGameView> {
         playerNameFocusNodes[index].dispose();
         playerNameFocusNodes.removeAt(index);
       });
+    }
+  }
+
+  /// Adds a player with the given [name] to the first empty controller or
+  /// creates a new one if none is free
+  void addPlayer(String name) {
+    // Add player name in the first empty controller
+    for (final c in playerNameControllers) {
+      if (c.text.isEmpty) {
+        c.text = name;
+        return;
+      }
+    }
+    // If not reached max players, add a new controller with the name
+    if (!hasReachedMaxPlayers) {
+      addPlayerTextfield();
+      playerNameControllers[playerNameControllers.length - 1].text = name;
     }
   }
 
@@ -520,4 +621,69 @@ class _CreateGameViewState extends State<CreateGameView> {
 
     return AppLocalizations.of(context).standard_game_title(formattedDate);
   }
+}
+
+class PlayerTile extends StatefulWidget {
+  const PlayerTile({super.key, required this.name, this.onPressed});
+
+  final String name;
+  final VoidCallback? onPressed;
+
+  @override
+  State<PlayerTile> createState() => _PlayerTileState();
+}
+
+class _PlayerTileState extends State<PlayerTile>
+    with SingleTickerProviderStateMixin {
+  late AnimationController animationController;
+  late Animation<double> scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    animationController = AnimationController(
+      duration: const Duration(milliseconds: 50),
+      vsync: this,
+    );
+
+    scaleAnimation = Tween<double>(begin: 1.0, end: 0.9).animate(
+      CurvedAnimation(parent: animationController, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ScaleTransition(
+    scale: scaleAnimation,
+    child: GestureDetector(
+      onTapDown: (_) {
+        animationController.forward();
+      },
+      onTapUp: (_) async {
+        await Future.delayed(const Duration(milliseconds: 50));
+        await animationController.reverse();
+        if (mounted) {
+          VibrationService.selectionClick();
+          widget.onPressed!();
+        }
+      },
+      onTapCancel: () {
+        animationController.reverse();
+      },
+      child: Container(
+        padding: const EdgeInsets.only(left: 10, right: 5, bottom: 5, top: 5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.0),
+          color: CustomTheme.tileColor,
+        ),
+        child: Row(
+          spacing: 4,
+          children: [
+            Text(widget.name),
+            AppIcon(Icons.add, size: 18, color: CustomTheme.hintTextColor),
+          ],
+        ),
+      ),
+    ),
+  );
 }
