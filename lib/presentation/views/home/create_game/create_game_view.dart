@@ -230,10 +230,18 @@ class _CreateGameViewState extends State<CreateGameView> {
                               spacing: 4,
                               children: [
                                 // Remove button
-                                AnimatedIconButton(
-                                  icon: AppIcons.remove_player,
-                                  color: CustomTheme.red,
-                                  onPressed: () => removePlayerTextfield(index),
+                                IgnorePointer(
+                                  ignoring: hasReachedMinPlayers,
+                                  child: AnimatedOpacity(
+                                    duration: const Duration(milliseconds: 200),
+                                    opacity: hasReachedMinPlayers ? 0.4 : 1.0,
+                                    child: AnimatedIconButton(
+                                      icon: AppIcons.remove_player,
+                                      color: CustomTheme.red,
+                                      onPressed: () =>
+                                          removePlayerTextfield(index),
+                                    ),
+                                  ),
                                 ),
 
                                 // Name field
