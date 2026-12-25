@@ -83,7 +83,11 @@ class _CreateGameViewState extends State<CreateGameView> {
       everyPlayerHasAName;
 
   List<String> get displayedSuggestedNames => suggestedNames
-      .where((name) => !playerNameControllers.map((c) => c.text).contains(name))
+      .where(
+        (name) => !playerNameControllers
+            .map((controller) => controller.text.trim())
+            .contains(name),
+      )
       .toList();
 
   @override
@@ -217,7 +221,7 @@ class _CreateGameViewState extends State<CreateGameView> {
                           width: double.infinity,
                           child:
                               displayedSuggestedNames.isNotEmpty &&
-                                  !hasReachedMaxPlayers
+                                  !(hasReachedMaxPlayers && everyPlayerHasAName)
                               ? Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -516,7 +520,7 @@ class _CreateGameViewState extends State<CreateGameView> {
   void addPlayer(String name) {
     // Add player name in the first empty controller
     for (final c in playerNameControllers) {
-      if (c.text.isEmpty) {
+      if (c.text.trim().isEmpty) {
         c.text = name;
         return;
       }
