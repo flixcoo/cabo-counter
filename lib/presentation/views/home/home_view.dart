@@ -265,11 +265,6 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  void loadSessions() {
-    setState(() {
-      isLoading = true;
-      sessions = skeletonSessions;
-    });
 
     final db = Provider.of<AppDatabase>(context, listen: false);
 
