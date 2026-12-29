@@ -382,12 +382,9 @@ class _ActiveGameViewState extends State<ActiveGameView> {
       label: loc.end_game,
       returnValue: true,
       onPressed: () {
-        if (mounted) {
-          setState(() {
-            endGame();
-            playFinishAnimation(context);
-          });
-        }
+        if (!mounted) return;
+        setState(() => unawaited(endGame()));
+        playFinishAnimation(context);
       },
     );
     final cancelAction = CustomPopupAction<bool>(
@@ -407,14 +404,15 @@ class _ActiveGameViewState extends State<ActiveGameView> {
 
   /// Ends the current game session if it is in unlimited mode and marks it as
   /// finished in the database.
-  void endGame() {
+  Future<void> endGame() async {
     if (gameSession.isPointsLimitEnabled) return;
     gameSession.endGame();
 
-    db.gameSessionDao.updateGameFinished(
+    await db.gameSessionDao.updateGameFinished(
       gameId: gameSession.id,
       isFinished: true,
     );
+    widget.onSessionsUpdated();
   }
 
   /// Returns a list of player indices sorted by their scores in
