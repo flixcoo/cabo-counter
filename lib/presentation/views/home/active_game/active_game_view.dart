@@ -50,6 +50,7 @@ class ActiveGameView extends StatefulWidget {
 }
 
 class _ActiveGameViewState extends State<ActiveGameView> {
+  late final AppDatabase db;
   late final GameSessionController gameSession;
 
   /// A list of the ranks for each player corresponding to their index in sortedPlayerIndices
@@ -69,10 +70,8 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   @override
   void initState() {
     super.initState();
-    gameSession = GameSessionController(
-      session: widget.gameSession,
-      db: Provider.of<AppDatabase>(context, listen: false),
-    );
+    db = context.read<AppDatabase>();
+    gameSession = GameSessionController(session: widget.gameSession, db: db);
   }
 
   @override
@@ -412,7 +411,6 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     if (gameSession.isPointsLimitEnabled) return;
     gameSession.endGame();
 
-    final db = context.read<AppDatabase>();
     db.gameSessionDao.updateGameFinished(
       gameId: gameSession.id,
       isFinished: true,
@@ -505,7 +503,6 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   /// Removes the game session in the game manager and navigates back to the previous screen.
   /// If the game session does not exist in the game list, it shows an error dialog.
   Future<void> removeGameSession(GameSession gameSession) async {
-    final db = context.read<AppDatabase>();
     final deleted = await db.gameSessionDao.deleteGameSession(
       gameSessionId: gameSession.id,
     );
