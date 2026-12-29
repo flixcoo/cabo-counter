@@ -504,9 +504,10 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     final deleted = await db.gameSessionDao.deleteGameSession(
       gameSessionId: gameSession.id,
     );
+    widget.onSessionsUpdated.call();
+
     if (!mounted) return;
     if (deleted) {
-      widget.onSessionsUpdated.call();
       Navigator.pop(context);
     } else {
       final loc = AppLocalizations.of(context);
