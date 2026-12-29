@@ -457,7 +457,6 @@ class _CreateGameViewState extends State<CreateGameView> {
 
   /// Loads the data from the database
   Future<void> loadSuggestedPlayers() async {
-    final db = context.read<AppDatabase>();
     final frequencies = await db.gameSessionDao
         .getPlayerNamesFrequencyFromLast30Days();
 
