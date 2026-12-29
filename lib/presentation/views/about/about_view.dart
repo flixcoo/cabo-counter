@@ -16,7 +16,7 @@ import 'package:url_launcher/url_launcher.dart';
 class AboutView extends StatelessWidget {
   const AboutView({super.key});
 
-  static const logo = AssetImage('assets/app-logo-1000.jpg');
+  static const logo = AssetImage('assets/app-logo-1000.png');
 
   @override
   Widget build(BuildContext context) {
