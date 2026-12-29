@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cabo_counter/core/app_icons.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
@@ -24,6 +26,12 @@ class CustomNavigationBar extends StatefulWidget {
 
 class _CustomNavigationBarState extends State<CustomNavigationBar> {
   int tabIndex = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    unawaited(precacheImage(AboutView.logo, context));
+  }
 
   @override
   Widget build(BuildContext context) {

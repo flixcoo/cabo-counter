@@ -52,6 +52,6 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/app-logo.jpg
+    - assets/app-logo-600.webp
     - assets/game_list-schema.json
     - assets/game-schema.json

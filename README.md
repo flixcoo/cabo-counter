@@ -1,5 +1,5 @@
 <p align="center">
-    <img alt="Cabo Counter Logo" src="/artefacts/app-logo.webp" width="200"/>
+    <img alt="Cabo Counter Logo" src="/artefacts/app-logo-600.webp" width="200"/>
     <h2 align="center">Cabo Counter</h2>
 </p>
 <p align="center">
