@@ -92,10 +92,6 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
-    sortGames(
-      sortOption: currentSortOption,
-      sortDirection: currentSortDirection,
-    );
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -265,24 +261,24 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-
-    final db = Provider.of<AppDatabase>(context, listen: false);
-
-    Future.wait([
+  Future<void> loadSessions() async {
+    final (loadedSessions, _) = await (
       db.gameSessionDao.getAllGameSessions(),
       Future.delayed(
         const Duration(milliseconds: Constants.minimumSkeletonScreenDuration),
       ),
-    ]).then((results) {
-      final loadedSessions = results[0] as List<GameSession>;
-      sessions = [...loadedSessions]
-        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      if (mounted) {
-        setState(() {
-          displaySessions = [...sessions];
-          isLoading = false;
-        });
-      }
+    ).wait;
+
+    sessions = List.from(loadedSessions);
+
+    if (!mounted) return;
+    setState(() {
+      displaySessions = List.from(sessions);
+      sortGames(
+        sortOption: currentSortOption,
+        sortDirection: currentSortDirection,
+      );
+      isLoading = false;
     });
   }
 
