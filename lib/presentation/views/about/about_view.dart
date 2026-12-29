@@ -55,7 +55,7 @@ class AboutView extends StatelessWidget {
                 height: 200,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(20),
-                  child: Image.asset('assets/app-logo.jpg'),
+                  child: Image.asset('assets/app-logo-1000.jpg'),
                 ),
               ),
 
