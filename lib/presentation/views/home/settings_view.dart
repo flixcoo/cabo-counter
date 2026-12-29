@@ -285,7 +285,7 @@ class _SettingsViewState extends State<SettingsView> {
   /// When confirmed, it deletes all game data from local storage.
   void showDeleteAllGamesPopup() {
     final loc = AppLocalizations.of(context);
-    final db = Provider.of<AppDatabase>(context, listen: false);
+    final db = context.read<AppDatabase>();
     final dialogActions = [
       CustomPopupAction<void>(
         isDestructive: true,
