@@ -264,16 +264,21 @@ class _HomeViewState extends State<HomeView> {
   Future<void> loadSessions() async {
     final (loadedSessions, _) = await (
       db.gameSessionDao.getAllGameSessions(),
-      Future.delayed(
-        const Duration(milliseconds: Constants.minimumSkeletonScreenDuration),
-      ),
+
+      // Only apply when skeleton is shown
+      isLoading
+          ? Future.delayed(
+              const Duration(
+                milliseconds: Constants.minimumSkeletonScreenDuration,
+              ),
+            )
+          : Future.value(),
     ).wait;
 
-    sessions = List.from(loadedSessions);
-
     if (!mounted) return;
+
     setState(() {
-      displaySessions = List.from(sessions);
+      sessions = List.from(loadedSessions);
       sortGames(
         sortOption: currentSortOption,
         sortDirection: currentSortDirection,
