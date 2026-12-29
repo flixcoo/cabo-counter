@@ -44,6 +44,7 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  late final AppDatabase db;
   bool isLoading = true;
 
   List<GameSession> skeletonSessions = List.filled(
@@ -75,6 +76,7 @@ class _HomeViewState extends State<HomeView> {
   @override
   initState() {
     super.initState();
+    db = context.read<AppDatabase>();
     loadSessions();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -90,10 +92,6 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
-    sortGames(
-      sortOption: currentSortOption,
-      sortDirection: currentSortDirection,
-    );
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -195,13 +193,7 @@ class _HomeViewState extends State<HomeView> {
                                 ),
                             onDismissed: (direction) {
                               setState(() {
-                                deleteSession(
-                                  session.id,
-                                  Provider.of<AppDatabase>(
-                                    context,
-                                    listen: false,
-                                  ),
-                                );
+                                deleteSession(session.id);
                               });
                             },
                             dismissThresholds: const {
@@ -269,34 +261,34 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  void loadSessions() {
-    setState(() {
-      isLoading = true;
-      sessions = skeletonSessions;
-    });
-
-    final db = Provider.of<AppDatabase>(context, listen: false);
-
-    Future.wait([
+  Future<void> loadSessions() async {
+    final (loadedSessions, _) = await (
       db.gameSessionDao.getAllGameSessions(),
-      Future.delayed(
-        const Duration(milliseconds: Constants.minimumSkeletonScreenDuration),
-      ),
-    ]).then((results) {
-      final loadedSessions = results[0] as List<GameSession>;
-      sessions = [...loadedSessions]
-        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      if (mounted) {
-        setState(() {
-          displaySessions = [...sessions];
-          isLoading = false;
-        });
-      }
+
+      // Only apply when skeleton is shown
+      isLoading
+          ? Future.delayed(
+              const Duration(
+                milliseconds: Constants.minimumSkeletonScreenDuration,
+              ),
+            )
+          : Future.value(),
+    ).wait;
+
+    if (!mounted) return;
+
+    setState(() {
+      sessions = List.from(loadedSessions);
+      sortGames(
+        sortOption: currentSortOption,
+        sortDirection: currentSortDirection,
+      );
+      isLoading = false;
     });
   }
 
   /// Deletes a game session with the given [gameSessionId] from the local list and the database.
-  Future<void> deleteSession(String gameSessionId, AppDatabase db) async {
+  Future<void> deleteSession(String gameSessionId) async {
     sessions = sessions..removeWhere((session) => session.id == gameSessionId);
     sortGames(
       sortOption: currentSortOption,

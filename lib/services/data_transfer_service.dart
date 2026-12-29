@@ -18,7 +18,7 @@ class DataTransferService {
   /// Writes the game session list to a JSON file and returns it as string.
   @visibleForTesting
   static Future<String> getGameDataAsJsonFile(BuildContext context) async {
-    final db = Provider.of<AppDatabase>(context, listen: false);
+    final db = context.read<AppDatabase>();
     final sessions = await db.gameSessionDao.getAllGameSessions();
 
     final jsonFile = sessions.map((session) => session.toJson()).toList();
@@ -65,7 +65,7 @@ class DataTransferService {
   /// Game sessions whose IDs already exist locally are not imported but
   /// returned as [ImportResult.duplicates].
   static Future<ImportResult> importJsonFile(BuildContext context) async {
-    final db = Provider.of<AppDatabase>(context, listen: false);
+    final db = context.read<AppDatabase>();
     final file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['json'],
@@ -160,7 +160,7 @@ class DataTransferService {
     BuildContext context,
     List<GameSession> sessions,
   ) async {
-    final db = Provider.of<AppDatabase>(context, listen: false);
+    final db = context.read<AppDatabase>();
     try {
       await db.gameSessionDao.replaceGameSessions(sessions);
       return true;

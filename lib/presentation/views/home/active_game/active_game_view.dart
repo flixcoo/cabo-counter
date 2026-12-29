@@ -50,6 +50,7 @@ class ActiveGameView extends StatefulWidget {
 }
 
 class _ActiveGameViewState extends State<ActiveGameView> {
+  late final AppDatabase db;
   late final GameSessionController gameSession;
 
   /// A list of the ranks for each player corresponding to their index in sortedPlayerIndices
@@ -69,10 +70,8 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   @override
   void initState() {
     super.initState();
-    gameSession = GameSessionController(
-      session: widget.gameSession,
-      db: Provider.of<AppDatabase>(context, listen: false),
-    );
+    db = context.read<AppDatabase>();
+    gameSession = GameSessionController(session: widget.gameSession, db: db);
   }
 
   @override
@@ -383,12 +382,9 @@ class _ActiveGameViewState extends State<ActiveGameView> {
       label: loc.end_game,
       returnValue: true,
       onPressed: () {
-        if (mounted) {
-          setState(() {
-            endGame();
-            playFinishAnimation(context);
-          });
-        }
+        if (!mounted) return;
+        setState(() => unawaited(endGame()));
+        playFinishAnimation(context);
       },
     );
     final cancelAction = CustomPopupAction<bool>(
@@ -408,15 +404,15 @@ class _ActiveGameViewState extends State<ActiveGameView> {
 
   /// Ends the current game session if it is in unlimited mode and marks it as
   /// finished in the database.
-  void endGame() {
+  Future<void> endGame() async {
     if (gameSession.isPointsLimitEnabled) return;
     gameSession.endGame();
 
-    final db = Provider.of<AppDatabase>(context, listen: false);
-    db.gameSessionDao.updateGameFinished(
+    await db.gameSessionDao.updateGameFinished(
       gameId: gameSession.id,
       isFinished: true,
     );
+    widget.onSessionsUpdated();
   }
 
   /// Returns a list of player indices sorted by their scores in
@@ -505,13 +501,13 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   /// Removes the game session in the game manager and navigates back to the previous screen.
   /// If the game session does not exist in the game list, it shows an error dialog.
   Future<void> removeGameSession(GameSession gameSession) async {
-    final db = Provider.of<AppDatabase>(context, listen: false);
     final deleted = await db.gameSessionDao.deleteGameSession(
       gameSessionId: gameSession.id,
     );
+    widget.onSessionsUpdated.call();
+
     if (!mounted) return;
     if (deleted) {
-      widget.onSessionsUpdated.call();
       Navigator.pop(context);
     } else {
       final loc = AppLocalizations.of(context);

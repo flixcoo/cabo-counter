@@ -50,11 +50,13 @@ class CreateGameView extends StatefulWidget {
 }
 
 class _CreateGameViewState extends State<CreateGameView> {
-  List<String> suggestedNames = [];
+  late final AppDatabase db;
+  late final TextEditingController titleController;
 
   late GameMode selectedGameMode;
 
-  late final TextEditingController titleController;
+  List<String> suggestedNames = [];
+
   List<FocusNode> playerNameFocusNodes = [];
   List<TextEditingController> playerNameControllers = [];
 
@@ -90,6 +92,7 @@ class _CreateGameViewState extends State<CreateGameView> {
   @override
   void initState() {
     super.initState();
+    db = context.read<AppDatabase>();
     selectedGameMode = widget.gameMode;
     loadSuggestedPlayers();
     initializeController();
@@ -440,7 +443,9 @@ class _CreateGameViewState extends State<CreateGameView> {
                 ),
                 child: AnimtedTextButton(
                   text: loc.create_game,
-                  onPressed: isValidGame ? () async => createGame() : null,
+                  onPressed: isValidGame
+                      ? () async => await createGame()
+                      : null,
                 ),
               ),
             ],
@@ -452,7 +457,6 @@ class _CreateGameViewState extends State<CreateGameView> {
 
   /// Loads the data from the database
   Future<void> loadSuggestedPlayers() async {
-    final db = context.read<AppDatabase>();
     final frequencies = await db.gameSessionDao
         .getPlayerNamesFrequencyFromLast30Days();
 
@@ -552,7 +556,7 @@ class _CreateGameViewState extends State<CreateGameView> {
   /// Creates a new gameSession and navigates to the active game view.
   /// This method creates a new gameSession object with the provided attributes in the text fields.
   /// It then adds the game session to the game manager and navigates to the active game view.
-  void createGame() {
+  Future<void> createGame() async {
     var uuid = const Uuid();
     final String gameSessionId = uuid.v4();
 
@@ -593,9 +597,10 @@ class _CreateGameViewState extends State<CreateGameView> {
       isGameFinished: false,
     );
 
-    final db = Provider.of<AppDatabase>(context, listen: false);
-    db.gameSessionDao.addGameSession(gameSession);
+    await db.gameSessionDao.addGameSession(gameSession);
     widget.onSessionsUpdated();
+
+    if (!mounted) return;
 
     Navigator.pushAndRemoveUntil(
       context,
