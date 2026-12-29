@@ -593,7 +593,7 @@ class _CreateGameViewState extends State<CreateGameView> {
       isGameFinished: false,
     );
 
-    final db = Provider.of<AppDatabase>(context, listen: false);
+    final db = context.read<AppDatabase>();
     db.gameSessionDao.addGameSession(gameSession);
     widget.onSessionsUpdated();
 

@@ -412,7 +412,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
     if (gameSession.isPointsLimitEnabled) return;
     gameSession.endGame();
 
-    final db = Provider.of<AppDatabase>(context, listen: false);
+    final db = context.read<AppDatabase>();
     db.gameSessionDao.updateGameFinished(
       gameId: gameSession.id,
       isFinished: true,
@@ -505,7 +505,7 @@ class _ActiveGameViewState extends State<ActiveGameView> {
   /// Removes the game session in the game manager and navigates back to the previous screen.
   /// If the game session does not exist in the game list, it shows an error dialog.
   Future<void> removeGameSession(GameSession gameSession) async {
-    final db = Provider.of<AppDatabase>(context, listen: false);
+    final db = context.read<AppDatabase>();
     final deleted = await db.gameSessionDao.deleteGameSession(
       gameSessionId: gameSession.id,
     );
