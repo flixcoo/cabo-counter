@@ -38,7 +38,7 @@ An open-source app to track your Cabo games, manage rounds and get detailed stat
 - Statistics and a graph showing the score progression per game
 - Detailed analytics: rounds won, average points, Cabo penalties and win streaks
 - Configurable settings for penalty, point limit and default mode
-- Import and export of your game data as JSON
+- Import and export of your game data to your file system
 - Available in English and German
 
 ## Screenshots
