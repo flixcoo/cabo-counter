@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:cabo_counter/core/app_icons.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
+import 'package:cabo_counter/core/enums.dart';
 import 'package:cabo_counter/data/db/database.dart';
+import 'package:cabo_counter/data/dto/import_result.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/widgets/app_icon.dart';
 import 'package:cabo_counter/presentation/views/about/about_view.dart';
@@ -61,10 +63,13 @@ class _CustomNavigationBarState extends State<CustomNavigationBar> {
   Future<void> importOpenedFile(String? path) async {
     if (path == null || !mounted) return;
 
-    final result = await DataTransferService.importFromBytes(
-      context.read<AppDatabase>(),
-      File(path).readAsBytes(),
-    );
+    // Android also opens other unknown file types
+    final result = DataTransferService.isForeignFile(path)
+        ? ImportResult(status: ImportStatus.validationError)
+        : await DataTransferService.importFromBytes(
+            context.read<AppDatabase>(),
+            File(path).readAsBytes(),
+          );
     if (result.importedAmount > 0) DataTransferService.gamesImported.value++;
 
     if (!mounted) return;

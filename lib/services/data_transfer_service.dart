@@ -80,6 +80,13 @@ class DataTransferService {
     return importFromBytes(db, file.readAsBytes());
   }
 
+  /// Whether the file at [path] has a different extension than `.cabo`.
+  /// Names without an extension are accepted, as some apps omit it.
+  static bool isForeignFile(String path) {
+    final name = path.split('/').last.toLowerCase();
+    return name.contains('.') && !name.contains('.$fileExtension');
+  }
+
   /// Imports the games from the content of a `.cabo` file.
   /// Game sessions whose IDs already exist locally are not imported but
   /// returned as [ImportResult.duplicates].
