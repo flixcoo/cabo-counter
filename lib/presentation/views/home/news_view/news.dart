@@ -11,6 +11,22 @@ final localizedNews = [
     icon: AppIcons.newsSuggestions,
   ),
   NewsItem(
+    localizedTitle: {'de': 'Neues App-Icon', 'en': 'New App Icon'},
+    localizedText: {
+      'de': 'Das App-Icon hat ein neues Design bekommen. Außerdem passt es sich jetzt an, wenn du auf deinem Homescreen dunkle oder eingefärbte Icons verwendest.',
+      'en': 'The app icon has a new design. It now also adapts if you use dark or tinted icons on your home screen.',
+    },
+    icon: AppIcons.newsAppIcon,
+  ),
+  NewsItem(
+    localizedTitle: {'de': 'Eigene Dateiendung', 'en': 'Custom File Extension'},
+    localizedText: {
+      'de': 'Exportierte Spiele werden jetzt als .cabo-Datei gespeichert. Wenn du eine solche Datei auf deinem Gerät öffnest, werden die Spiele direkt in die App importiert.',
+      'en': 'Exported games are now saved as .cabo files. When you open one of these files on your device, the games are imported straight into the app.',
+    },
+    icon: AppIcons.newsFileExtension,
+  ),
+  NewsItem(
     localizedTitle: {'de': 'Fehler & Feedback', 'en': 'Errors & Feedback'},
     localizedText: {
       'de': 'Die Fehlerbehandlung wurde verbessert. Außerdem hast du jetzt direkt in der App die Möglichkeit Feedback zu hinterlassen. Gehe dazu in die Einstellungen unter "Feedback & Kontakt" und wähle "Feedback geben".',
