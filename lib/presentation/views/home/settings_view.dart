@@ -6,7 +6,6 @@ import 'package:cabo_counter/core/constants.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/core/enums.dart';
 import 'package:cabo_counter/data/db/database.dart';
-import 'package:cabo_counter/data/dto/import_result.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/widgets/adaptive_switch.dart';
 import 'package:cabo_counter/presentation/components/widgets/custom_stepper.dart';
@@ -17,6 +16,7 @@ import 'package:cabo_counter/presentation/views/home/create_game/mode_selection_
 import 'package:cabo_counter/services/config_service.dart';
 import 'package:cabo_counter/services/data_transfer_service.dart';
 import 'package:cabo_counter/services/error_feedback_service.dart';
+import 'package:cabo_counter/services/import_feedback_service.dart';
 import 'package:cabo_counter/services/popup_service.dart';
 import 'package:cabo_counter/services/version_service.dart';
 import 'package:cabo_counter/services/vibration_service.dart';
@@ -191,7 +191,12 @@ class _SettingsViewState extends State<SettingsView> {
                       context,
                     );
                     widget.onSessionsUpdated.call();
-                    if (mounted) showImportFeedbackDialog(result);
+                    if (!context.mounted) return;
+                    await ImportFeedbackService.show(
+                      context,
+                      result,
+                      onSessionsUpdated: widget.onSessionsUpdated,
+                    );
                   },
                 ),
 
@@ -310,160 +315,6 @@ class _SettingsViewState extends State<SettingsView> {
       message: loc.delete_data_message,
       actions: dialogActions,
     );
-  }
-
-  /// Displays a feedback dialog for import operations based on the [ImportResult].
-  /// If the import was canceled, no dialog is shown. If duplicates were found,
-  /// the user is asked whether the local games should be overwritten.
-  void showImportFeedbackDialog(ImportResult result) {
-    final status = result.status;
-    if (status == ImportStatus.canceled) return;
-    if (status == ImportStatus.duplicatesFound) {
-      showImportDuplicatesPopup(result);
-      return;
-    }
-
-    final (title, message) = getDialogContent(result);
-    final success = result.status == ImportStatus.success;
-
-    final IconData icon;
-    final Color iconColor;
-
-    if (success) {
-      icon = AppIcons.success;
-      iconColor = CustomTheme.primaryColor;
-      VibrationService.successNotification();
-    } else {
-      icon = AppIcons.error;
-      iconColor = CustomTheme.red;
-      VibrationService.errorNotification();
-    }
-
-    PopupService.showInfoPopup(
-      context: context,
-      icon: icon,
-      iconColor: iconColor,
-      title: title,
-      message: message,
-    );
-  }
-
-  /// Shows a popup listing the imported games that already exist locally and
-  /// lets the user decide whether to overwrite the local games with them.
-  Future<void> showImportDuplicatesPopup(ImportResult result) async {
-    final loc = AppLocalizations.of(context);
-
-    const displayedGamesAmount = 3;
-
-    final duplicateGamesAmount = result.duplicates.length;
-    final allGamesAmount = result.importedAmount + duplicateGamesAmount;
-    final hiddenGamesAmount = duplicateGamesAmount - displayedGamesAmount;
-    final hiddenGamesText = hiddenGamesAmount > 0
-        ? loc.import_more_games(hiddenGamesAmount)
-        : '';
-
-    VibrationService.warningNotification();
-    final shouldOverwrite =
-        await PopupService.showSelectionPopup<bool>(
-          context: context,
-          icon: AppIcons.duplicate,
-          iconColor: CustomTheme.kamikazeColor,
-          title: loc.import_duplicates_title,
-          content: Column(
-            spacing: 20,
-            children: [
-              Text(
-                loc.import_new_games_message(
-                  allGamesAmount,
-                  result.importedAmount,
-                  duplicateGamesAmount,
-                ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final game in result.duplicates.take(
-                    displayedGamesAmount,
-                  ))
-                    Text(
-                      game.title.trim(),
-                      textAlign: TextAlign.start,
-                      style: const TextStyle(fontSize: 14),
-                    ),
-                  if (hiddenGamesText.isNotEmpty)
-                    Text(
-                      hiddenGamesText,
-                      textAlign: TextAlign.start,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: CustomTheme.textColor.withAlpha(150),
-                      ),
-                    ),
-                ],
-              ),
-              Text(loc.overwrite_games_message(duplicateGamesAmount)),
-            ],
-          ),
-          actions: [
-            CustomPopupAction(
-              label: loc.overwrite,
-              isDestructive: true,
-              returnValue: true,
-            ),
-            CustomPopupAction(
-              label: loc.skip,
-              style: CustomPopupActionStyle.secondary,
-              returnValue: false,
-            ),
-          ],
-        ) ??
-        false;
-    if (!shouldOverwrite || !mounted) return;
-
-    final success = await DataTransferService.overwriteGameSessionsInDb(
-      context,
-      result.duplicates,
-    );
-    widget.onSessionsUpdated.call();
-
-    if (!mounted) return;
-    showImportFeedbackDialog(
-      ImportResult(
-        status: success ? ImportStatus.success : ImportStatus.genericError,
-      ),
-    );
-  }
-
-  /// Returns the dialog title and message based on the [ImportResult].
-  /// [result] The result of the import operation.
-  /// Returns a tuple containing the title and message for the dialog.
-  (String, String) getDialogContent(ImportResult result) {
-    final loc = AppLocalizations.of(context);
-    switch (result.status) {
-      case ImportStatus.success:
-        return (loc.import_success_title, loc.import_success_message);
-
-      case ImportStatus.validationError:
-        return (
-          loc.import_validation_error_title,
-          loc.import_validation_error_message,
-        );
-
-      case ImportStatus.formatError:
-        return (loc.import_format_error_title, loc.import_format_error_message);
-
-      case ImportStatus.genericError:
-        return (
-          loc.import_generic_error_title,
-          loc.import_generic_error_message,
-        );
-
-      // Canceled imports show no dialog and
-      // duplicates are handled by [showImportDuplicatesPopup].
-      case ImportStatus.canceled:
-      case ImportStatus.duplicatesFound:
-        return ('', '');
-    }
   }
 
   /// Shows a popup for the user to confirm the reset of their settings
