@@ -23,9 +23,9 @@ An open-source app to track your Cabo games, manage rounds and get detailed stat
 -->
 </p>
 
-![Version](https://img.shields.io/badge/App--Version-1.1.8-orange)
-![Flutter](https://img.shields.io/badge/Flutter-3.47.2-027DFD?logo=flutter)
-![iOS26](https://img.shields.io/badge/iOS-26-white?logo=apple)
+![Version](https://img.shields.io/badge/App--Version-1.1.10-orange)
+![Flutter](https://img.shields.io/badge/Flutter-3.50.4-027DFD?logo=flutter)
+![iOS26](https://img.shields.io/badge/iOS-27-white?logo=apple)
 ![GitHub Last Commit](https://img.shields.io/github/last-commit/flixcoo/Cabo-Counter?logo=github)
 [![Push Pipeline](https://github.com/flixcoo/cabo-counter/actions/workflows/push.yml/badge.svg)](https://github.com/flixcoo/cabo-counter/actions/workflows/push.yml)
 <!--![Android17](https://img.shields.io/badge/Android-17-3DDC84?logo=android)-->
