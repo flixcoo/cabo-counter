@@ -1,13 +1,21 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cabo_counter/core/app_icons.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
+import 'package:cabo_counter/core/enums.dart';
+import 'package:cabo_counter/data/db/database.dart';
+import 'package:cabo_counter/data/dto/import_result.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/widgets/app_icon.dart';
 import 'package:cabo_counter/presentation/views/about/about_view.dart';
 import 'package:cabo_counter/presentation/views/home/home_view.dart';
+import 'package:cabo_counter/services/data_transfer_service.dart';
+import 'package:cabo_counter/services/import_feedback_service.dart';
 import 'package:cabo_counter/services/vibration_service.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:open_with_app/open_with_app.dart';
+import 'package:provider/provider.dart';
 
 /// TabBar for navigating between the main menu and about section.
 ///
@@ -26,11 +34,52 @@ class CustomNavigationBar extends StatefulWidget {
 
 class _CustomNavigationBarState extends State<CustomNavigationBar> {
   int tabIndex = 0;
+  late final StreamSubscription<void> fileSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    final openWithApp = OpenWithApp();
+    fileSubscription = openWithApp
+        .getFileStream()
+        .asyncMap(importOpenedFile)
+        .listen(null);
+    unawaited(openWithApp.getInitialFile().then(importOpenedFile));
+  }
+
+  @override
+  void dispose() {
+    unawaited(fileSubscription.cancel());
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     unawaited(precacheImage(AboutView.logo, context));
+  }
+
+  /// Imports the games of a file which was opened with the app.
+  Future<void> importOpenedFile(String? path) async {
+    if (path == null || !mounted) return;
+
+    // Android also opens other unknown file types
+    final result = DataTransferService.isForeignFile(path)
+        ? ImportResult(status: ImportStatus.validationError)
+        : await DataTransferService.importFromBytes(
+            context.read<AppDatabase>(),
+            File(path).readAsBytes(),
+          );
+    if (result.importedAmount > 0) DataTransferService.gamesImported.value++;
+
+    if (!mounted) return;
+    await ImportFeedbackService.show(
+      context,
+      result,
+      onSessionsUpdated: () => DataTransferService.gamesImported.value++,
+      onBeforeOverwrite: () =>
+          Navigator.of(context).popUntil((route) => route.isFirst),
+    );
   }
 
   @override

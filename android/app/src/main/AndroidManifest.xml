@@ -8,7 +8,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:taskAffinity=""
             android:screenOrientation="portrait"
             android:theme="@style/LaunchTheme"
@@ -27,6 +27,29 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- .cabo files, if the URI contains the file name -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:host="*"/>
+                <data android:mimeType="*/*"/>
+                <!-- Every additional dot in the path needs its own pattern -->
+                <data android:pathPattern=".*\\.cabo"/>
+                <data android:pathPattern=".*\\..*\\.cabo"/>
+                <data android:pathPattern=".*\\..*\\..*\\.cabo"/>
+            </intent-filter>
+            <!-- .cabo files, if the URI only provides the type for unknown files -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="application/octet-stream"/>
+            </intent-filter>
+            <!-- Prevents Flutter from using the URI of a file as route -->
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="false" />
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

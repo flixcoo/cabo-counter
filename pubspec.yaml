@@ -24,6 +24,7 @@ dependencies:
   json_schema: ^5.2.2
   material_ui: ^1.11.0
   once: ^1.8.1
+  open_with_app: ^0.2.0
   package_info_plus: ^10.2.2
   path_provider: ^2.1.6
   provider: ^6.1.5+1

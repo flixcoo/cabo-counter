@@ -13,7 +13,7 @@ abstract final class AppRoutes {
 
   // About
   static const licenses = '/about/licenses';
-  static const licenseDetail = '/about/licenses/:package';
+  static const licenseDetail = '/about/licenses/{package}';
 
   // Game creation
   static const createGame = '/games/new';
@@ -25,5 +25,5 @@ abstract final class AppRoutes {
   static const gameEvaluation = '/games/{id}/evaluation';
   static const gameGraph = '/games/{id}/graph';
   static const gamePoints = '/games/{id}/points';
-  static const gameRound = '/games/{id}/rounds/:round';
+  static const gameRound = '/games/{id}/rounds/{round}';
 }

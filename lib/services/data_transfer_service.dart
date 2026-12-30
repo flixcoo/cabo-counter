@@ -15,6 +15,12 @@ import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 class DataTransferService {
+  /// File extension of exported games. The content is JSON.
+  static const fileExtension = 'cabo';
+
+  /// Notifies its listeners when a file opened with the app changed the games.
+  static final gamesImported = ValueNotifier(0);
+
   /// Writes the game session list to a JSON file and returns it as string.
   @visibleForTesting
   static Future<String> getGameDataAsJsonFile(BuildContext context) async {
@@ -25,9 +31,7 @@ class DataTransferService {
     return json.encode(jsonFile);
   }
 
-  /// Opens the file picker to export game data as a JSON file.
-  /// This method will export the given [jsonString] as a JSON file. It opens
-  /// the file picker with the choosen [fileName].
+  /// Opens the file picker to save the [jsonString] as a `.cabo` file.
   static Future<bool> _exportJsonData(
     String jsonString,
     String fileName,
@@ -37,8 +41,8 @@ class DataTransferService {
       await FileSaver.instance.saveAs(
         name: fileName,
         bytes: bytes,
-        mimeType: MimeType.json,
-        fileExtension: 'json',
+        mimeType: MimeType.other,
+        fileExtension: fileExtension,
       );
       return true;
     } catch (e, stack) {
@@ -47,36 +51,51 @@ class DataTransferService {
     }
   }
 
-  /// Opens the file picker to export all game sessions as a JSON file.
+  /// Opens the file picker to export all game sessions as a `.cabo` file.
   static Future<bool> exportGameData(BuildContext context) async {
     String jsonString = await getGameDataAsJsonFile(context);
     String fileName = 'cabo_counter';
     return _exportJsonData(jsonString, fileName);
   }
 
-  /// Opens the file picker to save a single game session as a JSON file.
+  /// Opens the file picker to save a single game session as a `.cabo` file.
   static Future<bool> exportSingleGameSession(GameSession session) async {
     String jsonString = json.encode(session.toJson());
     String fileName = session.title.toSafeFilename();
     return _exportJsonData(jsonString, fileName);
   }
 
-  /// Opens the file picker to import a JSON file and loads the game data from it.
-  /// Game sessions whose IDs already exist locally are not imported but
-  /// returned as [ImportResult.duplicates].
+  /// Opens the file picker to import a `.cabo` file.
   static Future<ImportResult> importJsonFile(BuildContext context) async {
     final db = context.read<AppDatabase>();
     final file = await FilePicker.pickFile(
       type: FileType.custom,
-      allowedExtensions: ['json'],
+      allowedExtensions: [fileExtension],
     );
 
     if (file == null) {
       return ImportResult(status: ImportStatus.canceled);
     }
 
+    return importFromBytes(db, file.readAsBytes());
+  }
+
+  /// Whether the file at [path] has a different extension than `.cabo`.
+  /// Names without an extension are accepted, as some apps omit it.
+  static bool isForeignFile(String path) {
+    final name = path.split('/').last.toLowerCase();
+    return name.contains('.') && !name.contains('.$fileExtension');
+  }
+
+  /// Imports the games from the content of a `.cabo` file.
+  /// Game sessions whose IDs already exist locally are not imported but
+  /// returned as [ImportResult.duplicates].
+  static Future<ImportResult> importFromBytes(
+    AppDatabase db,
+    FutureOr<Uint8List> bytes,
+  ) async {
     try {
-      final jsonString = utf8.decode(await file.readAsBytes());
+      final jsonString = utf8.decode(await bytes);
       final List<GameSession> importedList;
 
       // Checks if the JSON String is in the gameList format
