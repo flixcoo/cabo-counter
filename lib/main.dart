@@ -24,10 +24,6 @@ Future<void> main() async {
       options.sendDefaultPii = false;
       options.environment = kDebugMode ? 'development' : 'production';
 
-      // TODO: Maybe decrease, lets see in production
-      options.tracesSampleRate = kDebugMode ? 0.0 : 1.0;
-      options.enableAppHangTracking = !kDebugMode;
-
       // disabled because not supported by glitchtip
       options.enableAutoSessionTracking = false;
 

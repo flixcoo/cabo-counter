@@ -24,6 +24,7 @@ import 'package:cabo_counter/presentation/views/home/create_game/create_game_vie
 import 'package:cabo_counter/presentation/views/home/news_view/news_view.dart';
 import 'package:cabo_counter/presentation/views/home/settings_view.dart';
 import 'package:cabo_counter/services/config_service.dart';
+import 'package:cabo_counter/services/data_transfer_service.dart';
 import 'package:cabo_counter/services/popup_service.dart';
 import 'package:cabo_counter/services/vibration_service.dart';
 import 'package:material_ui/material_ui.dart';
@@ -78,6 +79,7 @@ class _HomeViewState extends State<HomeView> {
     super.initState();
     db = context.read<AppDatabase>();
     loadSessions();
+    DataTransferService.gamesImported.addListener(loadSessions);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       showNewsView(context);
@@ -86,6 +88,7 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   void dispose() {
+    DataTransferService.gamesImported.removeListener(loadSessions);
     super.dispose();
   }
 

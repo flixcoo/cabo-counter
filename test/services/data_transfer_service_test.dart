@@ -118,6 +118,15 @@ void main() {
   });
 
   group('DataTransferService Tests', () {
+    test('Detects foreign files by their name', () {
+      for (final name in ['game.cabo', 'Game.CABO', 'a.b.cabo.bin', 'msf:42']) {
+        expect(DataTransferService.isForeignFile('/a.b/$name'), isFalse);
+      }
+      for (final name in ['firmware.bin', 'cabo.zip']) {
+        expect(DataTransferService.isForeignFile('/a.cabo/$name'), isTrue);
+      }
+    });
+
     test('Validate single GameSession', () async {
       var jsonString = json.encode(gameSession1.toJson());
       var result = await DataTransferService.validateJsonSchema(

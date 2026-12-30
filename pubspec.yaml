@@ -1,5 +1,5 @@
 name: cabo_counter
-version: 1.1.10+1379
+version: 1.1.11+1384
 publish_to: none
 
 environment:
@@ -24,6 +24,7 @@ dependencies:
   json_schema: ^5.2.2
   material_ui: ^1.11.0
   once: ^1.8.1
+  open_with_app: ^0.2.0
   package_info_plus: ^10.2.2
   path_provider: ^2.1.6
   provider: ^6.1.5+1
@@ -52,6 +53,6 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/app-logo.jpg
+    - assets/app-logo-600.webp
     - assets/game_list-schema.json
     - assets/game-schema.json
