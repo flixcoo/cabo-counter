@@ -38,6 +38,8 @@ jobs:
       - name: Summary
         env:
           TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'none' }}
+          TRIGGER: ${{ github.event_name == 'workflow_dispatch' && 'Workflow Dispatch' || 'Tag' }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
           PUBLISHING: ${{ vars.STORE_DEPLOY_ENABLED == 'true' }}
         run: |
           VERSION="${{ steps.version.outputs.version }}"
@@ -50,7 +52,8 @@ jobs:
             echo "| :--- | :--- |"
             echo "| Build | \`${BUILD}\` |"
             echo "| Tag | \`${TAG}\` |"
-            echo "| Trigger | \`${{ github.event_name }}\` |"
+            echo "| Trigger | ${TRIGGER} |"
+            echo "| Commit | [\`${GITHUB_SHA::7}\`](${COMMIT_URL}) |"
             if [ "$PUBLISHING" = "true" ]; then
               echo "| Publishing | App Store (TestFlight + draft) |"
             else
