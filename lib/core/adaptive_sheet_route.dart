@@ -10,6 +10,7 @@ Route<T> adaptiveSheetRoute<T>({
   if (Platform.isIOS) {
     return CupertinoSheetRoute(
       settings: settings,
+      enableDrag: false,
       scrollableBuilder: (context, controller) => builder(context),
     );
   } else {
