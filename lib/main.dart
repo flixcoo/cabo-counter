@@ -24,6 +24,8 @@ Future<void> main() async {
       options.sendDefaultPii = false;
       options.environment = kDebugMode ? 'development' : 'production';
 
+      options.enableAppHangTracking = false;
+
       // disabled because not supported by glitchtip
       options.enableAutoSessionTracking = false;
 

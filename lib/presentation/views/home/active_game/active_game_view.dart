@@ -541,7 +541,9 @@ class _ActiveGameViewState extends State<ActiveGameView> {
             builder: (context) => RoundView(
               gameSession: gameSession,
               roundNumber: roundNumber,
-              onRoundSubmitted: () => setState(() {}),
+              onRoundSubmitted: () {
+                if (mounted) setState(() {});
+              },
             ),
           ),
         );
