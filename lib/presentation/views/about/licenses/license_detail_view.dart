@@ -1,10 +1,10 @@
 import 'package:cabo_counter/core/app_icons.dart';
+import 'package:cabo_counter/core/common.dart';
 import 'package:cabo_counter/core/custom_theme.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/widgets/app_icon.dart';
 import 'package:cabo_counter/presentation/views/about/licenses/oss_licenses.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class LicenseDetailView extends StatelessWidget {
   /// Displays the details of a specific open source software license.
@@ -95,7 +95,7 @@ class LicenseDetailView extends StatelessWidget {
 
                       if (package.homepage != null)
                         GestureDetector(
-                          onTap: () => launchUrl(Uri.parse(package.homepage!)),
+                          onTap: () => openLink(package.homepage!),
                           child: Text(
                             package.homepage!,
                             textAlign: TextAlign.center,
