@@ -1,6 +1,7 @@
 import 'package:cabo_counter/core/adaptive_page_route.dart';
 import 'package:cabo_counter/core/app_icons.dart';
 import 'package:cabo_counter/core/app_routes.dart';
+import 'package:cabo_counter/core/common.dart';
 import 'package:cabo_counter/core/constants.dart';
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
 import 'package:cabo_counter/presentation/components/widgets/buttons/animated_icon_button.dart';
@@ -67,7 +68,7 @@ class AboutView extends StatelessWidget {
                   CustomFormRow(
                     prefixText: loc.support_me,
                     prefixIcon: AppIcons.support,
-                    onPressed: () => launchUrl(Uri.parse(Constants.donateLink)),
+                    onPressed: () => openLink(Constants.donateLink),
                   ),
 
                   // Licenses
@@ -87,10 +88,8 @@ class AboutView extends StatelessWidget {
                   CustomFormRow(
                     prefixText: loc.privacy_policy,
                     prefixIcon: AppIcons.privacy,
-                    onPressed: () => launchUrl(
-                      Uri.parse(
-                        '${Constants.privacyPolicyLink}?lang=${loc.localeName}',
-                      ),
+                    onPressed: () => openLink(
+                      '${Constants.privacyPolicyLink}?lang=${loc.localeName}',
                     ),
                   ),
 
@@ -98,10 +97,8 @@ class AboutView extends StatelessWidget {
                   CustomFormRow(
                     prefixText: loc.legal_notice,
                     prefixIcon: AppIcons.legal,
-                    onPressed: () => launchUrl(
-                      Uri.parse(
-                        '${Constants.legalLink}?lang=${loc.localeName}',
-                      ),
+                    onPressed: () => openLink(
+                      '${Constants.legalLink}?lang=${loc.localeName}',
                     ),
                   ),
                 ],
@@ -119,8 +116,7 @@ class AboutView extends StatelessWidget {
                     children: [
                       // Website
                       AnimatedIconButton(
-                        onPressed: () =>
-                            launchUrl(Uri.parse(Constants.websiteLink)),
+                        onPressed: () => openLink(Constants.websiteLink),
                         icon: AppIcons.website,
                       ),
 
@@ -134,8 +130,7 @@ class AboutView extends StatelessWidget {
 
                       // Github
                       AnimatedIconButton(
-                        onPressed: () =>
-                            launchUrl(Uri.parse(Constants.githubLink)),
+                        onPressed: () => openLink(Constants.githubLink),
                         icon: AppIcons.brandGithub,
                       ),
                     ],

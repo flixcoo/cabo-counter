@@ -1,4 +1,6 @@
 import 'package:cabo_counter/l10n/generated/app_localizations.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 String getPointLabel(AppLocalizations loc, int points) {
   if (points == 1 || points == -1) {
@@ -48,5 +50,15 @@ String concatenateNames(List<String> names) {
       return '${names[0]} & ${names[1]}';
     default:
       return '${names.sublist(0, names.length - 1).join(', ')} & ${names.last}';
+  }
+}
+
+/// Opens the website [url]. Pages that fail to load, e.g. when offline, are
+/// ignored, because the in-app browser already shows an error page.
+Future<void> openLink(String url) async {
+  try {
+    await launchUrl(Uri.parse(url));
+  } on PlatformException catch (e) {
+    if (e.code != 'Error') rethrow;
   }
 }
